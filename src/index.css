@@ -140,6 +140,9 @@ button.danger { color: #ffc4c9; border-color: rgba(255, 95, 109, 0.45); }
 .chart-toolbar button { padding: 4px 10px; font-size: 12px; }
 .hint-text { margin-left: auto; font-size: 11.5px; opacity: 0.75; }
 .chart-stage { flex: 1; min-height: 0; position: relative; }
+.chart-canvas { position: absolute; inset: 0; }
+.orb-stage { background: #06070d; user-select: none; }
+.orb-stage canvas { cursor: grab; touch-action: none; }
 .fan-svg { width: 100%; height: 100%; display: block; }
 .timeline-scroll { overflow: auto; }
 .timeline-svg { display: block; }

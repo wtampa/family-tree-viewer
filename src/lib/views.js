@@ -8,4 +8,5 @@ export const VIEWS = [
   { id: "sources", label: "Sources", key: "7", desc: "citations and confidence" },
   { id: "hints", label: "Hints", key: "8", desc: "what to research next" },
   { id: "history", label: "History", key: "9", desc: "saved edits on My tree" },
+  { id: "orb", label: "Circle", key: "0", desc: "glowing circle and 3D orbs" },
 ];

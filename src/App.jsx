@@ -13,6 +13,7 @@ import Portrait from "./components/Portrait.jsx";
 const FanView = lazy(() => import("./views/FanView.jsx"));
 const TimelineView = lazy(() => import("./views/TimelineView.jsx"));
 const HiveView = lazy(() => import("./views/HiveView.jsx"));
+const OrbView = lazy(() => import("./views/OrbView.jsx"));
 const SourcesView = lazy(() => import("./views/SourcesView.jsx"));
 const HintsView = lazy(() => import("./views/HintsView.jsx"));
 const HistoryView = lazy(() => import("./views/HistoryView.jsx"));
@@ -478,6 +479,7 @@ export default function App() {
               ) : (
                 <Suspense fallback={<BootFallback />}>
                   {view === "fan" ? <FanView model={model} rootId={rootId} onSelect={onSelect} onHover={setHover} onLeave={() => setHover(null)} exportRef={exportRef} /> : null}
+                  {view === "orb" ? <OrbView model={model} rootId={rootId} query={query} onSelect={onSelect} onHover={setHover} onLeave={() => setHover(null)} exportRef={exportRef} selectedId={selected} settings={chartSettings} onSettings={(s) => setChartSettings((c) => ({ ...c, ...s }))} /> : null}
                   {view === "timeline" ? <TimelineView model={model} rootId={rootId} onSelect={onSelect} onHover={setHover} onLeave={() => setHover(null)} exportRef={exportRef} /> : null}
                   {view === "sources" ? <SourcesView model={model} onOpen={openPerson} editable={editable && editing} onEdit={editTree} /> : null}
                   {view === "hints" ? <HintsView model={model} hints={hints} total={hintsMeta.total} scope={hintsScope} onScope={setHintsScope} loading={hintsLoading} onState={hintState} onOpen={openPerson} onHoverLink={setLinkHover} onLeaveLink={() => setLinkHover(null)} onRefresh={() => loadHints((hintsScope === "all" || (selected && model.generations[selected] === undefined)) ? "all" : "ancestors")} onToast={setToast} /> : null}

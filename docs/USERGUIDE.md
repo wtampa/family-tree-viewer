@@ -83,6 +83,7 @@ Number keys switch views. The current **root** is the person the chart is center
 | 7 | Sources | Evidence table and citations. |
 | 8 | Hints | Research dashboard. Pin, mark done, or dismiss — those choices go to `hints-state.json`, not the Gramps file. **Export log** writes pinned hints to markdown in the research folder. |
 | 9 | History | Saved edits on My tree. Undo marks a row undone. **Export log** writes `research/edit-log/`. |
+| 0 | Circle | Glowing dots packed into color clouds by ancestral line, or the same people on a spinning sphere (**3D orbs**). The root’s generation is the bright core. Parents and children sit on the equator. Toolbar: Circle / 3D orbs, motion, speed, color, scope, ancestor and descendant sliders, Fit. Drag pans. Scroll zooms. A rim hex filters to that surname. A **red halo** is a brick wall. A **gold ring** is pedigree collapse. This is **not** a birth-year plot. |
 
 **Click a card** to re-root the tree and open the person drawer. **Shift-click** opens details only (root stays put). Unknown parents stay labeled unknown.
 
