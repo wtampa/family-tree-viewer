@@ -83,7 +83,7 @@ Coming from Ancestry with a `.ged` file: [docs/START.md](docs/START.md).
 
 ### Your own tree
 
-Copy `settings.example.json` to `settings.json` (gitignored). Set `personalRoot` to the folder that contains `data/data.gramps` or `data/data.ged`. The first load imports that file into `data/tree.db` and never writes the source file again.
+Copy `settings.example.json` to `settings.json` (gitignored). Set `personalRoot` to the folder that contains `data/data.gramps` or `data/data.ged`. The first load imports that file into `data/tree.db` and never writes the source file again. Do not put a real family file (`.gramps`, `.ged`, or `tree.db`) or portraits on GitHub.
 
 ## Sample trees
 
@@ -115,7 +115,7 @@ This app is the overlay: generation views, an evidence score, and a hint dashboa
 
 **Share view** on the desktop writes a frozen pack. Living people are already labeled **Living**. Relatives do not install Node.
 
-Hosting is optional. A common path is Cloudflare Pages plus Access (an email allowlist): lock the door before you upload, and never put `tree.db` on GitHub. The click-by-click lock-then-upload steps are in [docs/FAMILY.md](docs/FAMILY.md).
+Hosting is optional. A common path is Cloudflare Pages plus Access (an email allowlist): lock the door before you upload, and never put `tree.db` or a real family file (`.gramps` or `.ged`) on GitHub. The click-by-click lock-then-upload steps are in [docs/FAMILY.md](docs/FAMILY.md).
 
 ## Data model
 
@@ -146,7 +146,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Behavior toward other people: [CODE_OF_C
 
 ## Security
 
-Localhost only. Reporting a leak or a bind-address bug: [SECURITY.md](SECURITY.md).
+Localhost only. Do not put a real family file (`.gramps`, `.ged`, or `tree.db`) or portraits on GitHub. Reporting a leak or a bind-address bug: [SECURITY.md](SECURITY.md).
 
 ## License and acknowledgments
 

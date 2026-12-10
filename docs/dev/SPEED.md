@@ -3,7 +3,7 @@
 Point a new chat at this file: `docs/dev/SPEED.md`  
 Also read `AGENTS.md` (local, gitignored) — public summary in [CONTRIBUTING.md](../../CONTRIBUTING.md) — and `NEXT.md`.
 
-This is the **implementation** brief. A prior review measured the bottlenecks ([speed review](e770b56f-6756-42b0-be4d-6cedc13acb7f)); a second pass agreed with the numbers and **reordered** the work. Follow **this** order, not the canvas / old trace.
+This is the **implementation** brief. A prior review measured the bottlenecks; a second pass agreed with the numbers and **reordered** the work. Follow **this** order, not an older trace.
 
 Do **not** re-scaffold. Do **not** edit `{personalRoot}/data/data.gramps`. Do **not** invent names. Do **not** add gzip. Do **not** use `cursor-ide-browser` or `browser_lock` (those chats hang). Verify with `curl`, `npm run build`, and the desktop app / Edge window.
 
@@ -11,7 +11,7 @@ Do **not** re-scaffold. Do **not** edit `{personalRoot}/data/data.gramps`. Do **
 
 ## Why (one paragraph)
 
-`settings.json` is still on the **queen** sample (4,668 people). That tree’s `/api/tree` is ~15.6 MB uncompressed and `/api/hints` is ~10.6 MB / 10,790 rows, both fetched on boot. The personal tree is ~229 people / 43 ms parse / ~917 KB JSON — already fast. The main JS chunk is 1.9 MB (`dist/assets/index-BLCY9P_G.js`) because `App.jsx` statically imports Hive (Three.js + force-graph), Fan/Timeline (full `d3`), Sources, and Hints even when the first view is pedigree. Gzip is **not** worth doing: the server is `127.0.0.1` only; loopback bandwidth is not the cost — `JSON.stringify` / `JSON.parse` / JS compile are.
+`settings.json` may still point at the **queen** sample (4,668 people). That tree’s `/api/tree` is ~15.6 MB uncompressed and `/api/hints` is ~10.6 MB / 10,790 rows, both fetched on boot. A personal tree is already small. The main JS chunk is 1.9 MB (`dist/assets/index-BLCY9P_G.js`) because `App.jsx` statically imports Hive (Three.js + force-graph), Fan/Timeline (full `d3`), Sources, and Hints even when the first view is pedigree. Gzip is **not** worth doing: the server is `127.0.0.1` only; loopback bandwidth is not the cost — `JSON.stringify` / `JSON.parse` / JS compile are.
 
 ---
 
@@ -34,7 +34,7 @@ Set:
 
 Keep `personalRoot`, `homeByTree`, `hideLivingByTree`. Do not invent a `homeId` if `homeByTree.personal` is already set. Do not touch the Gramps file.
 
-**Check:** restart `Open Family Tree.bat` (port 5180). Top bar should show ~229 people and **My tree (local)** in the tree picker. `GET http://127.0.0.1:5180/api/version` → `treeId: "personal"`.
+**Check:** restart `Open Family Tree.bat` (port 5180). Top bar should show **My tree (local)** in the tree picker. `GET http://127.0.0.1:5180/api/version` → `treeId: "personal"`.
 
 Do not commit `settings.json`.
 
@@ -130,20 +130,19 @@ Do **not** send the full hint array inside `/api/tree`.
 ## Do not do in this chat
 
 - Gzip / `Content-Encoding` in `send()` (localhost; adds CPU)
-- Windowed / “visible only” `toF3()` (ChartView already windows the chart; `toF3()` is cheap on 229 people)
+- Windowed / “visible only” `toF3()` (ChartView already windows the chart; `toF3()` is cheap on a personal tree)
 - Defer note bodies or slim confidence to score/tier
 - Rebuild Hive layout / caps / pause-when-hidden (already done)
 - Places map, particle names, hints-export (those are `NEXT.md` feature items)
 - Publish / first commit / screenshots (separate; `QAQC.md` before any public commit)
 - `0.0.0.0`, public/cloud upload, committing sidecars / `.gramps` / `notes/`
-- Resume hung chats `48768c32`, `aeebeb6e`, `3c837bd7`, `6606ec58`, `f0c8fafd`, `80d8a9c9`, `3b8f0579`
 
 ---
 
 ## Verify (no Cursor browser MCP)
 
 1. `npm run build` — confirm extra chunks; note main `index-*.js` size vs 1,969,152 bytes.
-2. `curl -s http://127.0.0.1:5180/api/version` — `personal`, ~229 people.
+2. `curl -s http://127.0.0.1:5180/api/version` — `treeId` is `personal`.
 3. `curl -s -o NUL -w "%{size_download}\n" http://127.0.0.1:5180/api/tree` — no `handleToId` in the JSON; size down vs queen.
 4. DevTools or server log: `/api/hints` only after Hints tab or drawer.
 5. Click-check in the **desktop Family Tree window** (not Cursor’s browser): pedigree first paint, hover peek kinship, Hints badge, drawer hints, then Fan / Hive once (lazy chunk).
@@ -168,5 +167,4 @@ Leave `src/lib/hiveLayout.js`, `src/views/HiveView.jsx` internals, and parsers a
 
 - Leave `settings.json` on **personal**.
 - Do not commit unless asked.
-- Update the work-hive board item `family-tree-viewer` when this slice is done.
-- Feature work after this is `NEXT.md` item 6 (export pinned hints). Item 5 (two-surname / particle names) shipped 2026-09-19.
+- Feature work after this is `NEXT.md` (export pinned hints). Two-surname / particle names shipped 2026-09-19.

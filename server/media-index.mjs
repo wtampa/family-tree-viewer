@@ -39,7 +39,7 @@ export function buildFileIndex(roots, { maxFiles = 40000 } = {}) {
   return { files, byKey };
 }
 
-/** Prefer portraits folders, then sources, then 00_Data_In; prefer non-"copy" variants only if exact. */
+/** Prefer earlier entries in preferRoots; prefer non-"copy" variants only if exact. */
 function rank(f, preferRoots) {
   let r = 0;
   const low = f.full.toLowerCase();

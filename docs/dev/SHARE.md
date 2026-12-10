@@ -22,7 +22,7 @@ The honest product is **not** this Node server on the internet. It is a **frozen
 - Timestamped exports already go under `{personalRoot}/data/exports/` ([server/db.mjs](../../server/db.mjs) `personalExportDir`). Gramps/GEDCOM export pattern: [server/gramps-export.mjs](../../server/gramps-export.mjs), [server/gedcom-export.mjs](../../server/gedcom-export.mjs).
 - Sample trees for QA: **British royal (`queen`)** after `npm run fetch-samples`. Never QA a share pack by committing the personal tree.
 
-**Personal tree size (order of magnitude):** ~229 people, `/api/tree` well under 1 MB. Fine as a static `tree.json`.
+A personal tree fits as a static `tree.json`. Use the British royal sample to time a large pack.
 
 ## Product rules (lock these)
 

@@ -1,4 +1,7 @@
 // Estimated years widen search links. They stay out of titles.
+import nodeFs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { compareHints, computeHints, recordSuggestions } from "./hints.mjs";
 
 function ok(cond, msg) {
@@ -59,6 +62,21 @@ export function selftestHintLinks() {
   const burial = hints.find((h) => h.id?.endsWith(":burial<death"));
   check(burial?.title === "Burial before death for Ada Example", "burial before death");
   check(!hints.some((h) => h.title.includes("about ")), "estimated years stay out of titles");
+
+  const cuba = recordSuggestions("Matanzas, Cuba", 1840, name);
+  check(!cuba.links.some((l) => l.local || /00_Data_In/.test(l.url)), "parish index PDFs stay off without a research folder");
+
+  const root = nodeFs.mkdtempSync(path.join(os.tmpdir(), "ft-cgc-"));
+  const overview = path.join(root, "00_Data_In", "cgc_matanzas_baptism_indexes", "Index-Matanzas.pdf");
+  nodeFs.mkdirSync(path.dirname(overview), { recursive: true });
+  nodeFs.writeFileSync(overview, "%PDF");
+  try {
+    const withFile = recordSuggestions("Matanzas, Cuba", 1840, name, root);
+    check(withFile.links.some((l) => l.local && l.url.includes("Index-Matanzas.pdf")), "parish index PDF appears when the file exists");
+    check(!withFile.links.some((l) => l.url.includes("Book_1-10")), "a missing letter index is omitted");
+  } finally {
+    nodeFs.rmSync(root, { recursive: true, force: true });
+  }
 
   return { tests: n };
 }

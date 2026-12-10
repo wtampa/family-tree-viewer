@@ -17,6 +17,8 @@ The app reads Gramps XML and GEDCOM. It writes a SQLite database only for **My t
 
 `personalRoot` is a folder you set in `settings.json`. It is the research library, not the app folder.
 
+Optional folders under that library are used only when they exist: `sources/portraits`, `sources/people`, `sources`, `00_Data_In`, and `research` for media, plus `brick-walls/OPEN.md` for hint cross-references. A hint card calls a matched row an open wall. Parish-index PDF links are added only for My tree, and only when that PDF is on the machine. `settings.json` may set `mediaRoots` and `openWallsFile` to use different relative paths.
+
 ## SQLite
 
 `server/db.mjs` uses Node's built-in `node:sqlite`. One row per object, the Gramps-shaped record in a `json` column.

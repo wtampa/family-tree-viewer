@@ -1,7 +1,8 @@
 /**
  * Normalized model → GEDCOM 5.5.1 (UTF-8).
  * Writes a NEW file under data/exports/. Refuses data.ged / data.gramps.
- * Local FILE/OBJE paths are omitted — Ancestry cannot see them.
+ * Local FILE/OBJE paths are omitted unless includeMedia is set. The Ancestry
+ * export leaves them off. A research copy on this machine can keep them.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -153,7 +154,54 @@ function nameLine(n) {
   return `${first} /${surname}/${suffix ? ` ${suffix}` : ""}`.replace(/\s+/g, " ").trim();
 }
 
-function emitPerson(model, p) {
+function formOf(src) {
+  const ext = String(src || "").toLowerCase().split(".").pop();
+  if (ext === "png") return "png";
+  if (ext === "gif") return "gif";
+  if (ext === "pdf") return "pdf";
+  if (ext === "tif" || ext === "tiff") return "tiff";
+  return "jpg";
+}
+
+function mediaId(item) {
+  return item?.id || item?.ref || "";
+}
+
+function pushMediaId(ids, item) {
+  const id = mediaId(item);
+  if (id && !ids.includes(id)) ids.push(id);
+}
+
+function personMediaIds(model, p) {
+  const ids = [];
+  for (const item of p.media || []) pushMediaId(ids, item);
+  const citeIds = [...(p.citations || [])];
+  for (const ref of p.events || []) {
+    const ev = model.events[ref.id];
+    if (!ev || FAMILY_TYPES.has(ev.type) || ref.role === "Family") continue;
+    for (const cid of ev.citations || []) citeIds.push(cid);
+  }
+  for (const cid of citeIds) {
+    const c = model.citations[cid];
+    for (const item of c?.media || []) pushMediaId(ids, item);
+  }
+  return ids;
+}
+
+function objeLines(model, ids) {
+  const out = [];
+  for (const id of ids) {
+    const m = model.media[id];
+    if (!m?.src) continue;
+    out.push("1 OBJE");
+    out.push(`2 FILE ${m.src}`);
+    out.push(`3 FORM ${formOf(m.src)}`);
+    if (m.description) out.push(...emitChunked(2, "TITL", m.description));
+  }
+  return out;
+}
+
+function emitPerson(model, p, includeMedia) {
   const lines = [`0 ${xref(p.id)} INDI`];
   const names = p.names?.length ? p.names : [{ first: p.first, surname: p.surname, suffix: p.suffix }];
   names.forEach((n, i) => {
@@ -172,6 +220,7 @@ function emitPerson(model, p) {
   for (const fid of p.families || []) lines.push(`1 FAMS ${xref(fid)}`);
   lines.push(...citeLines(model, p.citations, 1));
   lines.push(...noteLines(model, p.notes, 1));
+  if (includeMedia) lines.push(...objeLines(model, personMediaIds(model, p)));
   return lines;
 }
 
@@ -205,7 +254,8 @@ function todayGed(d = new Date()) {
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth() + 1]} ${d.getUTCFullYear()}`;
 }
 
-export function modelToGedcom(model) {
+export function modelToGedcom(model, options = {}) {
+  const includeMedia = options.includeMedia === true;
   const people = Object.values(model.people || {}).sort((a, b) => String(a.id).localeCompare(String(b.id)));
   const families = Object.values(model.families || {}).sort((a, b) => String(a.id).localeCompare(String(b.id)));
   const sources = Object.values(model.sources || {}).sort((a, b) => String(a.id).localeCompare(String(b.id)));
@@ -221,7 +271,7 @@ export function modelToGedcom(model) {
     `1 DATE ${todayGed()}`,
   ];
   if (model.meta?.researcher) lines.push(`1 NOTE Exported from a local Family Tree database. Researcher: ${model.meta.researcher}`);
-  for (const p of people) lines.push(...emitPerson(model, p));
+  for (const p of people) lines.push(...emitPerson(model, p, includeMedia));
   for (const f of families) lines.push(...emitFamily(model, f));
   for (const s of sources) lines.push(...emitSource(s));
   lines.push("0 TRLR");
@@ -233,9 +283,9 @@ export function exportGedcomStampName(prefix = "tree") {
   return `${prefix}-${stamp}.ged`;
 }
 
-export function writeGedcomExport(model, destPath) {
+export function writeGedcomExport(model, destPath, options) {
   assertSafeExportPath(destPath);
-  const text = modelToGedcom(model);
+  const text = modelToGedcom(model, options);
   fs.mkdirSync(path.dirname(destPath), { recursive: true });
   const tmp = `${destPath}.tmp`;
   fs.writeFileSync(tmp, text, "utf8");

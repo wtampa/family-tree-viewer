@@ -33,7 +33,7 @@ export default function HintCard({ hint, model, onState, onOpenPerson, onHoverLi
           <div className="hint-why">{hint.why}</div>
           {hint.wall ? (
             <div className="hint-wall">
-              <b>brick-walls/OPEN.md #{hint.wall.n}</b> · {hint.wall.status}
+              <b>Open wall #{hint.wall.n}</b> · {hint.wall.status}
               {hint.wall.nextRecord ? <div><span className="muted">Next record:</span> {hint.wall.nextRecord}</div> : null}
               {hint.wall.missing ? <div><span className="muted">Missing:</span> {hint.wall.missing}</div> : null}
             </div>

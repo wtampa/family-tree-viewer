@@ -204,6 +204,15 @@ button.danger { color: #ffc4c9; border-color: rgba(255, 95, 109, 0.45); }
 .ft-years { font-size: 12px; color: var(--muted); }
 .ft-place { font-size: 11px; color: #6f789a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ft-badge { position: absolute; right: 8px; top: 6px; font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: var(--danger); padding: 1px 6px; border-radius: 8px; }
+.ft-sib-btn { position: absolute; left: 8px; bottom: 5px; z-index: 2; padding: 1px 7px; font-size: 10px; letter-spacing: 0.03em; border-radius: 8px; line-height: 1.4; }
+.ft-card:has(.ft-sib-btn) { padding-bottom: 22px; }
+.sib-strip { position: absolute; z-index: 6; width: 268px; overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 14px; background: rgba(8, 10, 18, 0.94); border: 1px solid var(--border-2); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); pointer-events: auto; }
+.sib-strip.from-left { transform: translateX(-100%); }
+.sib-strip h4 { margin: 0 2px 2px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.sib-card { border-radius: 12px; border: 1px solid var(--border); border-left: 4px solid var(--line, var(--accent)); background: linear-gradient(160deg, rgba(28, 34, 56, 0.92), rgba(16, 20, 34, 0.92)); padding: 6px 8px 8px; }
+.sib-person { display: block; width: 100%; text-align: left; background: transparent; border: none; padding: 2px 2px 0; border-radius: 8px; }
+.sib-person .ft-name { white-space: normal; }
+.sib-spouse { display: block; width: 100%; margin-top: 4px; text-align: left; font-size: 12px; color: #e7d4ea; background: transparent; border: none; padding: 0 2px; border-radius: 6px; }
 .f3 .card-inner.ft-card { padding: 8px 10px 8px 8px; }
 
 /* ---------- rings / portraits ---------- */

@@ -71,8 +71,26 @@ export function loadCatalog() {
   }
 }
 
+function localTreeEntries() {
+  const s = readAppSettings();
+  const list = Array.isArray(s.localTrees) ? s.localTrees : [];
+  return list.map((t) => ({
+    ...t,
+    absolute: t.file && path.isAbsolute(t.file) ? t.file : t.file ? path.resolve(t.file) : "",
+    local: true,
+  })).filter((t) => t.id && t.file);
+}
+
+const DEFAULT_MEDIA_ROOTS = ["sources/portraits", "sources/people", "sources", "00_Data_In", "research"];
+const DEFAULT_OPEN_WALLS = "brick-walls/OPEN.md";
+
 export function personalEntry() {
   if (!hasPersonalTree()) return null;
+  const s = readAppSettings();
+  const mediaRoots = Array.isArray(s.mediaRoots) && s.mediaRoots.every((x) => typeof x === "string")
+    ? s.mediaRoots
+    : DEFAULT_MEDIA_ROOTS;
+  const openWallsFile = typeof s.openWallsFile === "string" ? s.openWallsFile : DEFAULT_OPEN_WALLS;
   return {
     id: "personal",
     title: "My tree (local)",
@@ -83,16 +101,18 @@ export function personalEntry() {
     source: "",
     homeHints: [],
     defaultHomeId: "",
-    mediaRoots: ["sources/portraits", "sources/people", "sources", "00_Data_In", "research"],
-    openWallsFile: "brick-walls/OPEN.md",
+    mediaRoots,
+    openWallsFile,
     local: true,
   };
 }
 
 export function allEntries() {
   const samples = loadCatalog().map((t) => ({ ...t, local: false }));
+  const locals = localTreeEntries();
   const mine = personalEntry();
-  return mine ? [mine, ...samples] : samples;
+  if (mine) return [mine, ...locals, ...samples];
+  return [...locals, ...samples];
 }
 
 export function entryById(id) {

@@ -322,6 +322,7 @@ function cachedHints(c, s) {
     confidence: c.confidence,
     openWallsFile: s.openWallsFile ? abs(s.openWallsFile) : "",
     state: readJson(HINTS_STATE_FILE, {}),
+    researchRoot: s.treeId === "personal" ? projectRoot() : "",
   });
   return c.hints;
 }
@@ -642,7 +643,7 @@ async function handleApi(req, res, url) {
       if (kind === "media" && (body.action || "attach") === "attach" && (body.path || body.src)) {
         const file = abs(body.path || body.src);
         if ((!inside(APP_ROOT, file) && !inside(PROJECT_ROOT(), file)) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
-          return send(res, 400, { error: "File not found in the research folder. Copy the photo into sources/portraits, sources, 00_Data_In, or research, then pick it." });
+          return send(res, 400, { error: "File not found in the research folder. Copy the photo into sources/portraits or sources, then pick it." });
         }
         body.src = (inside(PROJECT_ROOT(), file) ? path.relative(PROJECT_ROOT(), file) : path.relative(APP_ROOT, file)).split(path.sep).join("/");
         const ext = path.extname(file).toLowerCase();

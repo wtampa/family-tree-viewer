@@ -66,11 +66,11 @@ Do not commit sidecars or any real family file. Do not add a public/cloud upload
 
 ## Suggested first chat slice
 
-Daily-driver: pick **My tree (local)**, turn on **Edit**, **Choose files** on a person’s Media tab (or drop a photo), check the dest path, then History. **Export GEDCOM** if you want to import on Ancestry. Then first public commit only after [QAQC.md](QAQC.md). Restart the desktop app after this slice so `/api/ingest-media` is live.
+Daily-driver: pick **My tree (local)**, turn on **Edit**, **Choose files** on a person’s Media tab (or drop a photo), check the dest path, then History. **Export GEDCOM** if you want to import on Ancestry. The next public commit only after [QAQC.md](QAQC.md). Restart the desktop app after this slice so `/api/ingest-media` is live.
 
 ## Files you will likely touch (next slice)
 
-- [QAQC.md](QAQC.md) publish pass, then first commit of this folder only
+- [QAQC.md](QAQC.md) publish pass before the next commit of this folder only
 
 ## Rules to honor
 

@@ -3,6 +3,7 @@
  * Never proposes names. Suggests record classes + search links + a priority.
  */
 import fs from "node:fs";
+import path from "node:path";
 import { vitals, likelyLiving, familyEvents, citationWeight, SOURCE_CLASS } from "./confidence.mjs";
 import { fold, identityKeys, surnameCores } from "../src/lib/names.js";
 
@@ -110,7 +111,7 @@ const RULES = [
   {
     id: "cuba-parish", test: (p, y) => /cuba/.test(p) && (y == null || y < 1885),
     records: ["Parish sacramental books (bautismos / matrimonios / defunciones) — partida literal, not just the index", "Cuban Genealogical Club indexes (Matanzas cathedral, Bejucal, Güines, La Salud…)", "Padrones / censos parroquiales", "Spanish military or emigration files (PARES, AGI Ultramar)"],
-    links: (n, y) => [fsCatalog("Cuba"), pares(n), ...cgcLocal(n)],
+    links: (n, y, root) => [fsCatalog("Cuba"), pares(n), ...cgcLocal(n, root)],
   },
   {
     id: "cuba-civil", test: (p, y) => /cuba/.test(p) && y != null && y >= 1885,
@@ -227,14 +228,23 @@ function antenati(n) {
 function flDeathIndex(n) {
   return { label: "Florida Death Index (FamilySearch)", url: `https://www.familysearch.org/search/collection/results?collectionId=1932406&q.givenName=${enc(n.first)}&q.surname=${enc(n.surname)}` };
 }
-function cgcLocal(n) {
+/** Local parish-index PDFs. Emitted only when the file exists under the research library. */
+function cgcLocal(n, researchRoot) {
+  if (!researchRoot) return [];
   const letter = (n.surname || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().charAt(0).toUpperCase();
-  const out = [];
+  const items = [];
   if (letter) {
-    out.push({ label: `CGC Matanzas baptisms index — ${letter} (books 1–10)`, url: `/api/file?p=${enc(`00_Data_In/cgc_matanzas_baptism_indexes/catedral_matanzas_baptisms_-_${letter}_-_Book_1-10.pdf`)}`, local: true, fuzzy: true });
-    out.push({ label: `CGC Matanzas baptisms index — ${letter} (books 11–20)`, url: `/api/file?p=${enc(`00_Data_In/cgc_matanzas_baptism_indexes/catedral_matanzas_baptisms_-_${letter}_-_Book_11-20.pdf`)}`, local: true, fuzzy: true });
+    items.push([`CGC Matanzas baptisms index — ${letter} (books 1–10)`, `00_Data_In/cgc_matanzas_baptism_indexes/catedral_matanzas_baptisms_-_${letter}_-_Book_1-10.pdf`, true]);
+    items.push([`CGC Matanzas baptisms index — ${letter} (books 11–20)`, `00_Data_In/cgc_matanzas_baptism_indexes/catedral_matanzas_baptisms_-_${letter}_-_Book_11-20.pdf`, true]);
   }
-  out.push({ label: "CGC Index — Matanzas (overview PDF)", url: `/api/file?p=${enc("00_Data_In/cgc_matanzas_baptism_indexes/Index-Matanzas.pdf")}`, local: true });
+  items.push(["CGC Index — Matanzas (overview PDF)", "00_Data_In/cgc_matanzas_baptism_indexes/Index-Matanzas.pdf", false]);
+  const out = [];
+  for (const [label, rel, fuzzy] of items) {
+    if (!fs.existsSync(path.join(researchRoot, rel))) continue;
+    const link = { label, url: `/api/file?p=${enc(rel)}`, local: true };
+    if (fuzzy) link.fuzzy = true;
+    out.push(link);
+  }
   return out;
 }
 
@@ -332,7 +342,7 @@ export function allCensusChecklists(model) {
   return out;
 }
 
-export function recordSuggestions(placeStr, year, n) {
+export function recordSuggestions(placeStr, year, n, researchRoot = "") {
   const span = yearSpan(year);
   const y = span.year;
   const p = norm(placeStr);
@@ -347,7 +357,7 @@ export function recordSuggestions(placeStr, year, n) {
   const records = uniq(hits.flatMap((h) => h.records)).slice(0, 7);
   const links = [];
   const seen = new Set();
-  for (const h of hits) for (const l of h.links(n, span)) if (!seen.has(l.url)) { seen.add(l.url); links.push(l); }
+  for (const h of hits) for (const l of h.links(n, span, researchRoot)) if (!seen.has(l.url)) { seen.add(l.url); links.push(l); }
   // Census decades inside lifespan for US places. The census years themselves are real.
   if (/usa|united states|florida|connecticut|new york|indiana/.test(p) && y) {
     const decades = federalCensusYearsInSpan(y - 2, y + 95);
@@ -398,9 +408,11 @@ function matchWall(walls, person) {
 // ---------- main ----------
 /**
  * @param model normalized Gramps model
- * @param opts { homeId, confidence, openWallsFile, state }
+ * @param opts { homeId, confidence, openWallsFile, state, researchRoot }
  */
 export function computeHints(model, opts = {}) {
+  const researchRoot = opts.researchRoot || "";
+  const suggest = (place, year, person) => recordSuggestions(place, year, person, researchRoot);
   const homeId = opts.homeId && model.people[opts.homeId] ? opts.homeId : Object.keys(model.people)[0];
   const conf = opts.confidence || {};
   const gen = ancestorGenerations(model, homeId);
@@ -440,7 +452,7 @@ export function computeHints(model, opts = {}) {
     const realParents = p.parentFamilies.flatMap((fid) => [model.families[fid]?.father, model.families[fid]?.mother]).filter((x) => x && !isPlaceholder(model.people[x]));
     const placeholderParents = p.parentFamilies.flatMap((fid) => [model.families[fid]?.father, model.families[fid]?.mother]).filter((x) => x && isPlaceholder(model.people[x]));
     if (!realParents.length && gen[p.id] !== undefined && gen[p.id] > 0) {
-      const sug = recordSuggestions(bestPlace, est, n);
+      const sug = suggest(bestPlace, est, n);
       const surnamesKnown = placeholderParents.map((x) => model.people[x].surname).filter(Boolean);
       push({
         type: "brick-wall", personId: p.id, key: "parents", base: 90,
@@ -458,7 +470,7 @@ export function computeHints(model, opts = {}) {
 
     // 2. Missing vitals
     if (!v.birthLike || !v.birthLike.date) {
-      const sug = recordSuggestions(bestPlace, est, n);
+      const sug = suggest(bestPlace, est, n);
       push({
         type: "missing-birth", personId: p.id, key: "birth", base: 55,
         title: `No birth or baptism ${v.birthLike ? "date" : "event"} for ${p.name}`,
@@ -467,7 +479,7 @@ export function computeHints(model, opts = {}) {
         suggestionConfidence: bestPlace ? "medium" : "low", rule: sug.rule,
       });
     } else if (!v.birthLike.place) {
-      const sug = recordSuggestions(bestPlace, v.birthLike.date.year, n);
+      const sug = suggest(bestPlace, v.birthLike.date.year, n);
       push({
         type: "missing-birthplace", personId: p.id, key: "birthplace", base: 35,
         title: `Birth place missing for ${p.name}`,
@@ -478,7 +490,7 @@ export function computeHints(model, opts = {}) {
     if (!living && !v.deathLike) {
       const dyear = v.birthLike?.date?.year ? v.birthLike.date.year + 65 : est.year ? est.year + 65 : null;
       const lastPlace = [...places].sort((a, b) => (b.year || 0) - (a.year || 0))[0]?.place || bestPlace;
-      const sug = recordSuggestions(lastPlace, { year: dyear, est: true }, n);
+      const sug = suggest(lastPlace, { year: dyear, est: true }, n);
       push({
         type: "missing-death", personId: p.id, key: "death", base: 45,
         title: `No death or burial for ${p.name}`,
@@ -493,7 +505,7 @@ export function computeHints(model, opts = {}) {
     if (v.birthLike && !v.birthLike.citations.length) uncited.push(v.birthLike.type.toLowerCase());
     if (v.deathLike && !v.deathLike.citations.length) uncited.push(v.deathLike.type.toLowerCase());
     if (uncited.length) {
-      const sug = recordSuggestions(bestPlace, v.birthLike?.date?.year ? v.birthLike.date.year : est, n);
+      const sug = suggest(bestPlace, v.birthLike?.date?.year ? v.birthLike.date.year : est, n);
       push({
         type: "uncited", personId: p.id, key: uncited.join("+"), base: 30,
         title: `Uncited ${uncited.join(" and ")} for ${p.name}`,
@@ -502,7 +514,7 @@ export function computeHints(model, opts = {}) {
       });
     }
     if (c?.memberOnly) {
-      const sug = recordSuggestions(bestPlace, v.birthLike?.date?.year ? v.birthLike.date.year : est, n);
+      const sug = suggest(bestPlace, v.birthLike?.date?.year ? v.birthLike.date.year : est, n);
       push({
         type: "member-tree-only", personId: p.id, key: "member", base: 32,
         title: `${p.name} rests only on member trees`,
@@ -565,7 +577,7 @@ export function computeHints(model, opts = {}) {
         const spouse = f.mother ? model.people[f.mother]?.name : "unknown spouse";
         const firstChild = f.children.map((ch) => vitals(model, ch.id).birthLike?.date?.year).filter(Boolean).sort()[0];
         const myear = firstChild ? firstChild - 2 : by ? by + 25 : est.year ? est.year + 25 : null;
-        const sug = recordSuggestions(bestPlace, { year: myear, est: true }, n);
+        const sug = suggest(bestPlace, { year: myear, est: true }, n);
         push({
           type: "missing-marriage", personId: p.id, key: `marriage:${fid}`, base: 38,
           title: `No marriage record for ${p.name} × ${spouse}`,
@@ -583,7 +595,7 @@ export function computeHints(model, opts = {}) {
     const m = model.people[f.mother];
     if (!m) continue;
     const motherEst = estimateBirthYear(model, f.mother);
-    push({ type: "missing-spouse", personId: f.mother, key: `spouse:${f.id}`, base: 42, title: `Father of ${m.name}'s child${f.children.length > 1 ? "ren" : ""} not recorded`, why: `Family ${f.id} has ${f.children.length} child${f.children.length > 1 ? "ren" : ""} and no father.`, suggestedRecords: ["Children's baptism / birth records name the father", "Marriage record of the mother"], searchLinks: recordSuggestions(personPlaces(model, f.mother)[0]?.place || "", motherEst, nameOf(f.mother)).links, suggestionConfidence: "medium", rule: "family", familyId: f.id });
+    push({ type: "missing-spouse", personId: f.mother, key: `spouse:${f.id}`, base: 42, title: `Father of ${m.name}'s child${f.children.length > 1 ? "ren" : ""} not recorded`, why: `Family ${f.id} has ${f.children.length} child${f.children.length > 1 ? "ren" : ""} and no father.`, suggestedRecords: ["Children's baptism / birth records name the father", "Marriage record of the mother"], searchLinks: suggest(personPlaces(model, f.mother)[0]?.place || "", motherEst, nameOf(f.mother)).links, suggestionConfidence: "medium", rule: "family", familyId: f.id });
   }
 
   // 5. Possible duplicates (accent / particle / apellido-order aliases share a key)
