@@ -44,12 +44,30 @@ async function download(url, dest) {
   console.log(`${(buf.length / 1024).toFixed(0)} KB`);
 }
 
+function looksLikeZip(file) {
+  const fd = fs.openSync(file, "r");
+  const magic = Buffer.alloc(2);
+  fs.readSync(fd, magic, 0, 2, 0);
+  fs.closeSync(fd);
+  return magic[0] === 0x50 && magic[1] === 0x4b;
+}
+
+function unpack(zipPath, out) {
+  // GitHub's Ubuntu image ships GNU tar, which will not open a .zip.
+  // Windows tar (bsdtar) will, so try unzip first and fall back.
+  const unzip = spawnSync("unzip", ["-qo", zipPath, "-d", out], { stdio: "inherit" });
+  if (!unzip.error && unzip.status === 0) return;
+  const tar = spawnSync("tar", ["-xf", zipPath, "-C", out], { stdio: "inherit" });
+  if (!tar.error && tar.status === 0) return;
+  throw new Error("could not unpack the queen download (tried unzip, then tar)");
+}
+
 function extractQueen(zipPath) {
+  if (!looksLikeZip(zipPath)) throw new Error("queen download was not a zip file");
   const out = path.join(SAMPLE, "_queen_unpack");
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-  const r = spawnSync("tar", ["-xf", zipPath, "-C", out], { stdio: "inherit" });
-  if (r.status !== 0) throw new Error("tar extract failed — is tar on PATH?");
+  unpack(zipPath, out);
   const root = fs.readdirSync(out).map((n) => path.join(out, n)).find((p) => fs.statSync(p).isDirectory());
   if (!root) throw new Error("queen zip had no folder");
   const dest = path.join(SAMPLE, "queen");
