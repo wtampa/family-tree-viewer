@@ -13,7 +13,7 @@ The app reads Gramps XML and GEDCOM. It writes a SQLite database only for **My t
 | Gramps / GEDCOM exports | `{personalRoot}/data/exports/` (new timestamped files) | no |
 | Share packs | `{personalRoot}/data/exports/share-…` or `.cache/share/` | no |
 | Preferences | `settings.json`, `links.json`, `hints-state.json`, `distinct-pairs.json`, `media-map.json` | no |
-| Sample trees | `sample/` after `npm run fetch-samples` | downloaded `.gramps` / other `.ged` no; three fan GEDCOMs, `sample/animalia/Animalia.ged`, `sample/colognes/Colognes.ged`, `catalog.json`, and `portraits.json` yes |
+| Sample trees | `sample/` after `npm run fetch-samples` | downloaded `.gramps` / other `.ged` no; three fan GEDCOMs, `sample/animalia/Animalia.ged`, `catalog.json`, and `portraits.json` yes |
 
 `personalRoot` is a folder you set in `settings.json`. It is the research library, not the app folder.
 
@@ -29,7 +29,7 @@ First open of My tree imports `data/data.gramps` or `data/data.ged` into `tree.d
 
 ## Sample files
 
-`sample/catalog.json` lists each demo: id, title, file, license, source URL, and home-person hints. `npm run fetch-samples` downloads the public Gramps and royalty files. The Simpsons, Duck family, Harry Potter, Animal kingdom, and Men's cologne map GEDCOMs are already in the repository, with each tree's `portraits.json`.
+`sample/catalog.json` lists each demo: id, title, file, license, source URL, and home-person hints. `npm run fetch-samples` downloads the public Gramps and royalty files. The Simpsons, Duck family, Harry Potter, and Animal kingdom GEDCOMs are already in the repository, with each tree's `portraits.json`.
 
 Character portraits are a separate manifest, `sample/<tree>/portraits.json`: person id, local filename, MediaWiki file title, API endpoint, and the page URL the image was taken from. `npm run fetch-portraits` resolves the file through the wiki API and saves it under `sample/<tree>/media/`, which is gitignored.
 

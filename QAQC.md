@@ -69,10 +69,10 @@ Confirm these are **ignored** (FAIL if any would be added):
 | `notes/` | Local work logs; may name people |
 | `.cache/`, `.cache/share/` | Logs, OG cache, local share-pack staging |
 | `node_modules/`, `dist/`, `*.log` | Build junk |
-| `sample/**/*.gramps`, other `sample/**/*.ged`, `sample/**/media/` | Fetched binaries; queen is large. The three fan GEDCOMs, `sample/animalia/Animalia.ged`, `sample/colognes/Colognes.ged`, and `sample/fixtures/*.ged` are tracked on purpose |
+| `sample/**/*.gramps`, other `sample/**/*.ged`, `sample/**/media/` | Fetched binaries; queen is large. The three fan GEDCOMs, `sample/animalia/Animalia.ged`, and `sample/fixtures/*.ged` are tracked on purpose |
 | Any path under the research library (`data/data.gramps`, portraits, `00_Data_In`) | Private tree |
 
-Confirm these **are** committable: `src/`, `server/`, `server.mjs`, `package.json`, `package-lock.json`, `LICENSE`, `README.md`, `QAQC.md`, `CONTRIBUTING.md`, `start.sh`, `sample/catalog.json`, `sample/README.md`, `sample/queen/LICENSE`, `sample/queen/UPSTREAM.md`, `settings.example.json` (no real path required), `sample/simpsons/Simpsons.ged`, `sample/ducktales/DuckTales.ged`, `sample/harry-potter/HarryPotter.ged`, `sample/animalia/Animalia.ged`, `sample/colognes/Colognes.ged`, `sample/*/portraits.json`, `sample/fixtures/ancestry-style.ged`, `sample/fixtures/ancestry-style-utf16.ged`.
+Confirm these **are** committable: `src/`, `server/`, `server.mjs`, `package.json`, `package-lock.json`, `LICENSE`, `README.md`, `QAQC.md`, `CONTRIBUTING.md`, `start.sh`, `sample/catalog.json`, `sample/README.md`, `sample/queen/LICENSE`, `sample/queen/UPSTREAM.md`, `settings.example.json` (no real path required), `sample/simpsons/Simpsons.ged`, `sample/ducktales/DuckTales.ged`, `sample/harry-potter/HarryPotter.ged`, `sample/animalia/Animalia.ged`, `sample/*/portraits.json`, `sample/fixtures/ancestry-style.ged`, `sample/fixtures/ancestry-style-utf16.ged`.
 
 ```bash
 git check-ignore -v settings.json links.json hints-state.json media-map.json distinct-pairs.json AGENTS.md notes/INDEX.md sample/queen/queen.gramps

@@ -25,6 +25,7 @@ import { exportStampName, writeGrampsExport } from "./server/gramps-export.mjs";
 import { exportGedcomStampName, writeGedcomExport } from "./server/gedcom-export.mjs";
 import { exportHistoryLog } from "./server/history-export.mjs";
 import { ingestFile, readIngestRequest } from "./server/media-ingest.mjs";
+import { fetchLinkPreview } from "./server/preview.mjs";
 import { buildSharePack, latestSharePackDir, shareDestRoot, shareStampName } from "./server/share-export.mjs";
 import {
   defaultHideLiving, redactModel, redactHints, redactCensus, redactLinks,
@@ -398,31 +399,14 @@ function hintsPayload(scope) {
   };
 }
 
-let previewMod = null;
 async function preview(url) {
   fs.mkdirSync(CACHE_DIR, { recursive: true });
   const cacheAll = readJson(PREVIEW_CACHE, {});
   const hit = cacheAll[url];
   if (hit && Date.now() - hit.at < 14 * 24 * 3600 * 1000) return hit.data;
-  if (!previewMod) previewMod = await import("link-preview-js");
-  const { getLinkPreview } = previewMod;
   let data;
   try {
-    const r = await getLinkPreview(url, {
-      timeout: 6000,
-      followRedirects: "follow",
-      resolveDNSHost: async (u) => {
-        const dns = await import("node:dns");
-        const { address } = await dns.promises.lookup(new URL(u).hostname);
-        if (/^(127\.|10\.|192\.168\.|169\.254\.|0\.|::1|fc|fd|172\.(1[6-9]|2\d|3[01])\.)/.test(address)) throw new Error("private address blocked");
-        return address;
-      },
-      headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) FamilyTreeViewer/1.0", "accept-language": "en-US,en;q=0.8" },
-    });
-    data = {
-      url: r.url || url, title: r.title || r.siteName || "", description: r.description || "", siteName: r.siteName || "",
-      image: (r.images && r.images[0]) || null, favicon: (r.favicons && r.favicons[0]) || null, mediaType: r.mediaType || "", ok: true,
-    };
+    data = await fetchLinkPreview(url);
   } catch (e) {
     data = { url, ok: false, error: e.message || String(e), title: new URL(url).hostname };
   }

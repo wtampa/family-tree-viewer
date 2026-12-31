@@ -32,7 +32,7 @@ sample/**/*.gedcom
 !sample/ducktales/DuckTales.ged
 !sample/harry-potter/HarryPotter.ged
 !sample/animalia/Animalia.ged
-!sample/colognes/Colognes.ged
+sample/colognes/
 !sample/fixtures/
 !sample/fixtures/*.ged
 sample/**/media/

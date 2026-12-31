@@ -21,7 +21,6 @@ const TREES = [
   { id: "ducktales", dir: "ducktales" },
   { id: "harry-potter", dir: "harry-potter" },
   { id: "asoiaf-kings", dir: "asoiaf" },
-  { id: "colognes", dir: "colognes" },
   { id: "animalia", dir: "animalia" },
 ];
 

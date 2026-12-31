@@ -50,15 +50,6 @@ Taxon names and parent links are a teaching subset of kingdom Animalia from NCBI
 Photos are not in this zip. Run: npm run fetch-portraits -- animalia
 `,
   },
-  {
-    id: "colognes",
-    dir: "colognes",
-    ged: "Colognes.ged",
-    readme: `Men's cologne map — demo GEDCOM
-Bottle names and launch years are public product facts. Parent links are scent relationships, not blood. This is not a house advertisement.
-Bottle photos are not in this zip. Run: npm run fetch-portraits -- colognes
-`,
-  },
 ];
 
 fs.mkdirSync(OUT, { recursive: true });

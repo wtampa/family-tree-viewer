@@ -50,7 +50,6 @@ If a local personal file is present, **My tree (local)** is first in the list. U
 | royal92 | Large public-domain GEDCOM |
 | The Simpsons, Duck family, Harry Potter | Small fan GEDCOMs shipped in the repository. Portraits: `npm run fetch-portraits` |
 | Animal kingdom | Kingdom ranks as a teaching tree. Descendants, slider 6. Portraits: `npm run fetch-portraits -- animalia` |
-| Men's cologne map | Smell families, not a blood tree. Descendants, slider 4. Portraits: `npm run fetch-portraits -- colognes` |
 | Westeros kings | GenoPro public tree, fetched by `fetch-samples` |
 
 Queen portraits and text excerpts are [CC BY-SA 4.0](https://github.com/DavidMStraub/gramps-web-example-tree-queen). Fan-tree pictures are not in the repo. See `sample/README.md`.

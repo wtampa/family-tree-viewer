@@ -42,7 +42,7 @@ Media tab can attach/detach/set portrait from files already under the research f
 
 ## GitHub (chosen path) — no hosted uploads
 
-Published: https://github.com/wtampa/family-tree-viewer — MIT, localhost only. The Simpsons, Duck family, Harry Potter, Animal kingdom, and Men's cologne map GEDCOMs are in the repository. Character portraits and bottle photos are fetched locally (`npm run fetch-portraits`) and are not committed.
+Published: https://github.com/wtampa/family-tree-viewer — MIT, localhost only. The Simpsons, Duck family, Harry Potter, and Animal kingdom GEDCOMs are in the repository. Character and animal photos are fetched locally (`npm run fetch-portraits`) and are not committed.
 
 Do not commit sidecars or any real family file. Do not add a public/cloud upload API or bind `0.0.0.0`. Localhost ingest under `{personalRoot}/sources/…` is allowed.
 
