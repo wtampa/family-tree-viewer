@@ -9,6 +9,7 @@ import PersonDrawer from "./components/PersonDrawer.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
 import LinkPreview from "./components/LinkPreview.jsx";
 import Portrait from "./components/Portrait.jsx";
+import { closeNameMatches } from "./lib/same-name.js";
 
 const FanView = lazy(() => import("./views/FanView.jsx"));
 const TimelineView = lazy(() => import("./views/TimelineView.jsx"));
@@ -89,6 +90,9 @@ export default function App() {
   const [hiveSeen, setHiveSeen] = useState(() => (BOOT.view || LS.get("view", "pedigree")) === "hive");
   const bootTree = useRef(false);
   const [editing, setEditing] = useState(false);
+  const [compare, setCompare] = useState(null);
+  const [sameNameNotice, setSameNameNotice] = useState(null);
+  const pendingSameName = useRef(null);
 
   useEffect(() => {
     if (!BOOT.shot) return;
@@ -97,6 +101,13 @@ export default function App() {
   }, []);
 
   const model = useMemo(() => (payload ? new TreeModel(payload) : null), [payload]);
+  useEffect(() => {
+    const pid = pendingSameName.current;
+    if (!pid || !model?.person(pid)) return;
+    pendingSameName.current = null;
+    const others = closeNameMatches(model, pid, model.distinctPairs || []);
+    setSameNameNotice(others.length ? { personId: pid, others } : null);
+  }, [model]);
 
   const load = useCallback(async () => {
     try {
@@ -219,6 +230,8 @@ export default function App() {
       setRecent([]);
       setHints(null);
       setHistory(null);
+      setCompare(null);
+      setSameNameNotice(null);
       LS.set("root", null);
       await api.setTree(id);
       await load();
@@ -243,14 +256,32 @@ export default function App() {
   }, []);
   const linksChange = useCallback((all) => setPayload((p) => (p ? { ...p, links: all } : p)), []);
   const editable = Boolean(model?.settings?.editable);
+  const canEdit = editable && editing;
   useEffect(() => { if (!editable) setEditing(false); }, [editable]);
+  useEffect(() => { if (!canEdit) setCompare(null); }, [canEdit]);
+  const openCompare = useCallback((keepId, otherId) => {
+    setCompare({ keepId, otherId });
+    openPerson(keepId);
+  }, [openPerson]);
   const editTree = useCallback(async (kind, body) => {
-    const r = await api.edit(kind, body);
-    setHints(null);
-    setHistory(null);
-    await load();
-    setToast("Saved to the local database");
-    return r;
+    try {
+      const r = await api.edit(kind, body);
+      setHints(null);
+      setHistory(null);
+      if (kind === "person") pendingSameName.current = body.id || r.id;
+      else if (kind === "relative") pendingSameName.current = r.id;
+      else if (kind === "same-person") {
+        pendingSameName.current = null;
+        setCompare(null);
+        setSameNameNotice(null);
+      }
+      await load();
+      setToast(kind === "same-person" ? "Kept one record. Undo restores both IDs." : "Saved to the local database");
+      return r;
+    } catch (e) {
+      setToast(e.message);
+      throw e;
+    }
   }, [load]);
   const ingestMedia = useCallback(async (form) => {
     try {
@@ -482,7 +513,7 @@ export default function App() {
                   {view === "orb" ? <OrbView model={model} rootId={rootId} query={query} onSelect={onSelect} onHover={setHover} onLeave={() => setHover(null)} exportRef={exportRef} selectedId={selected} settings={chartSettings} onSettings={(s) => setChartSettings((c) => ({ ...c, ...s }))} /> : null}
                   {view === "timeline" ? <TimelineView model={model} rootId={rootId} onSelect={onSelect} onHover={setHover} onLeave={() => setHover(null)} exportRef={exportRef} /> : null}
                   {view === "sources" ? <SourcesView model={model} onOpen={openPerson} editable={editable && editing} onEdit={editTree} /> : null}
-                  {view === "hints" ? <HintsView model={model} hints={hints} total={hintsMeta.total} scope={hintsScope} onScope={setHintsScope} loading={hintsLoading} onState={hintState} onOpen={openPerson} onHoverLink={setLinkHover} onLeaveLink={() => setLinkHover(null)} onRefresh={() => loadHints((hintsScope === "all" || (selected && model.generations[selected] === undefined)) ? "all" : "ancestors")} onToast={setToast} /> : null}
+                  {view === "hints" ? <HintsView model={model} hints={hints} total={hintsMeta.total} scope={hintsScope} onScope={setHintsScope} loading={hintsLoading} onState={hintState} onOpen={openPerson} onCompare={canEdit ? openCompare : null} onHoverLink={setLinkHover} onLeaveLink={() => setLinkHover(null)} onRefresh={() => loadHints((hintsScope === "all" || (selected && model.generations[selected] === undefined)) ? "all" : "ancestors")} onToast={setToast} /> : null}
                   {view === "history" ? <HistoryView model={model} items={history} loading={historyLoading} onOpen={openPerson} onToast={setToast} /> : null}
                 </Suspense>
               )}
@@ -504,7 +535,7 @@ export default function App() {
 
         <AnimatePresence>
           {selected && model.person(selected) ? (
-            <PersonDrawer key={`${selected}-${model.version}`} model={model} pid={selected} hints={hints} links={model.links} onLinksChange={linksChange} onOpen={openPerson} onClose={() => setSelected(null)} onSetRoot={(id) => setRootId(id)} onSetHome={setHome} onHoverLink={setLinkHover} onLeaveLink={() => setLinkHover(null)} onHintState={hintState} onView={goView} relateTo={relateTo} onRelateTo={setRelateTo} editable={editable} editing={editing} onEdit={editTree} onIngest={ingestMedia} />
+            <PersonDrawer key={`${selected}-${model.version}`} model={model} pid={selected} hints={hints} links={model.links} onLinksChange={linksChange} onOpen={openPerson} onClose={() => setSelected(null)} onSetRoot={(id) => setRootId(id)} onSetHome={setHome} onHoverLink={setLinkHover} onLeaveLink={() => setLinkHover(null)} onHintState={hintState} onView={goView} relateTo={relateTo} onRelateTo={setRelateTo} editable={editable} editing={editing} onEdit={canEdit ? editTree : null} onIngest={ingestMedia} compare={compare} onCompare={canEdit ? openCompare : null} onCancelCompare={() => setCompare(null)} sameNameNotice={sameNameNotice} onKeepBoth={async (a, b) => { try { await api.keepBoth(a, b); setSameNameNotice(null); setHints(null); await load(); setToast("Keeping both records"); } catch (e) { setToast(e.message); } }} onDismissSameName={() => setSameNameNotice(null)} />
           ) : null}
         </AnimatePresence>
       </main>

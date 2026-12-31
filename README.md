@@ -63,7 +63,7 @@ npm install
 npm run fetch-samples
 ```
 
-`fetch-samples` downloads the public demo trees into `sample/`. Those downloaded binaries are gitignored. The Simpsons, Duck family, and Harry Potter GEDCOMs are already in the repository. Optional character portraits (not shipped in git):
+`fetch-samples` downloads the public demo trees into `sample/`. Those downloaded binaries are gitignored. The Simpsons, Duck family, Harry Potter, Animal kingdom, and men's cologne map GEDCOMs are already in the repository. Optional character portraits (not shipped in git):
 
 ```bash
 npm run fetch-portraits
@@ -94,9 +94,11 @@ Copy `settings.example.json` to `settings.json` (gitignored). Set `personalRoot`
 | Ingalls (1880) | Tiny census teaching file | example-Gramps-Trees |
 | royal92 | Public-domain European royalty | example-Gramps-Trees (Denis R. Reid) |
 | The Simpsons, Duck family, Harry Potter | Small public GEDCOMs so you can try the views before pointing the app at your own file | GEDCOM files in this repository |
+| Animal kingdom | Kingdom Animalia as a seven-rank teaching tree. Open Descendants and set the slider to 6. Photos download with `fetch-portraits` | GEDCOM file in this repository |
+| Men's cologne map | Popular men's fragrances grouped by smell. Open Descendants and set the slider to 4 | GEDCOM file in this repository. Bottle photos: `npm run fetch-portraits -- colognes` |
 | Westeros kings | GenoPro public tree | fetched from its [origin URL](https://familytrees.genopro.com/AngelEyes/KINGS/FamilyTree.ged) |
 
-Character faces for the fan trees and Westeros are not in the repository. `npm run fetch-portraits` downloads them from the wiki URLs in each `portraits.json`. See [sample/README.md](sample/README.md).
+Character faces for the fan trees and Westeros, and the cologne bottle photos, are not in the repository. `npm run fetch-portraits` downloads them from the wiki URLs in each `portraits.json`. See [sample/README.md](sample/README.md).
 
 ## Why this exists
 

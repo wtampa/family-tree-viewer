@@ -1,0 +1,1911 @@
+0 HEAD
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 SOUR FamilyTree
+2 NAME NCBI Taxonomy teaching subset
+1 NOTE Local demo of kingdom Animalia (NCBI name Metazoa). One person per taxon; the parent taxon is the only parent. Ranks kept are kingdom, phylum, class, order, family, genus, and species. Not a full species list.
+0 @S1@ SOUR
+1 TITL NCBI Taxonomy
+1 AUTH National Center for Biotechnology Information
+1 PUBL https://www.ncbi.nlm.nih.gov/taxonomy
+1 NOTE Teaching subset of kingdom Metazoa (synonym Animalia), not a complete classification. Parent links are containment in NCBI Taxonomy at the ranks kept in this file.
+0 @I33208@ INDI
+1 NAME Animalia /Metazoa/
+2 GIVN Animalia
+2 SURN Metazoa
+1 SEX U
+1 OBJE
+2 FILE media/Animalia.png
+1 FAMS @F33208@
+1 NOTE Kingdom. NCBI Taxonomy scientific name Metazoa (taxid 33208); Animalia is the recorded synonym. Intermediate clades are omitted.
+1 SOUR @S1@
+2 PAGE taxid 33208
+0 @I10232@ INDI
+1 NAME Acanthocephala //
+2 GIVN Acanthocephala
+1 SEX U
+1 OBJE
+2 FILE media/Acanthocephala.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 10232.
+1 SOUR @S1@
+2 PAGE taxid 10232
+0 @I6340@ INDI
+1 NAME Annelida //
+2 GIVN Annelida
+1 SEX U
+1 OBJE
+2 FILE media/Annelida.png
+1 FAMC @F33208@
+1 FAMS @F6340@
+1 NOTE Phylum. Child of Animalia. NCBI Taxonomy taxid 6340.
+1 SOUR @S1@
+2 PAGE taxid 6340
+0 @I42113@ INDI
+1 NAME Clitellata //
+2 GIVN Clitellata
+1 SEX U
+1 OBJE
+2 FILE media/Clitellata.jpg
+1 FAMC @F6340@
+1 FAMS @F42113@
+1 NOTE Class. Child of Annelida. NCBI Taxonomy taxid 42113.
+1 SOUR @S1@
+2 PAGE taxid 42113
+0 @I2803884@ INDI
+1 NAME Crassiclitellata //
+2 GIVN Crassiclitellata
+1 SEX U
+1 OBJE
+2 FILE media/Crassiclitellata.png
+1 FAMC @F42113@
+1 FAMS @F2803884@
+1 NOTE Order. Child of Clitellata. NCBI Taxonomy taxid 2803884.
+1 SOUR @S1@
+2 PAGE taxid 2803884
+0 @I6392@ INDI
+1 NAME Lumbricidae //
+2 GIVN Lumbricidae
+1 SEX U
+1 OBJE
+2 FILE media/Lumbricidae.jpg
+1 FAMC @F2803884@
+1 FAMS @F6392@
+1 NOTE Family. Child of Crassiclitellata. NCBI Taxonomy taxid 6392.
+1 SOUR @S1@
+2 PAGE taxid 6392
+0 @I6397@ INDI
+1 NAME Lumbricus //
+2 GIVN Lumbricus
+1 SEX U
+1 OBJE
+2 FILE media/Lumbricus.jpg
+1 FAMC @F6392@
+1 FAMS @F6397@
+1 NOTE Genus. Child of Lumbricidae. NCBI Taxonomy taxid 6397.
+1 SOUR @S1@
+2 PAGE taxid 6397
+0 @I6398@ INDI
+1 NAME Common earthworm /Lumbricus terrestris/
+2 GIVN Common earthworm
+2 SURN Lumbricus terrestris
+1 SEX U
+1 OBJE
+2 FILE media/Lumbricus_terrestris.jpg
+1 FAMC @F6397@
+1 NOTE Species. Child of Lumbricus. NCBI Taxonomy taxid 6398.
+1 SOUR @S1@
+2 PAGE taxid 6398
+0 @I6656@ INDI
+1 NAME Arthropoda //
+2 GIVN Arthropoda
+1 SEX U
+1 OBJE
+2 FILE media/Arthropoda.png
+1 FAMC @F33208@
+1 FAMS @F6656@
+1 NOTE Phylum. Child of Animalia. NCBI Taxonomy taxid 6656.
+1 SOUR @S1@
+2 PAGE taxid 6656
+0 @I6854@ INDI
+1 NAME Arachnida //
+2 GIVN Arachnida
+1 SEX U
+1 OBJE
+2 FILE media/Arachnida.png
+1 FAMC @F6656@
+1 FAMS @F6854@
+1 NOTE Class. Child of Arthropoda. NCBI Taxonomy taxid 6854.
+1 SOUR @S1@
+2 PAGE taxid 6854
+0 @I6893@ INDI
+1 NAME Araneae //
+2 GIVN Araneae
+1 SEX U
+1 OBJE
+2 FILE media/Araneae.jpg
+1 FAMC @F6854@
+1 FAMS @F6893@
+1 NOTE Order. Child of Arachnida. NCBI Taxonomy taxid 6893.
+1 SOUR @S1@
+2 PAGE taxid 6893
+0 @I6913@ INDI
+1 NAME Araneidae //
+2 GIVN Araneidae
+1 SEX U
+1 OBJE
+2 FILE media/Araneidae.jpg
+1 FAMC @F6893@
+1 FAMS @F6913@
+1 NOTE Family. Child of Araneae. NCBI Taxonomy taxid 6913.
+1 SOUR @S1@
+2 PAGE taxid 6913
+0 @I29012@ INDI
+1 NAME Araneus //
+2 GIVN Araneus
+1 SEX U
+1 OBJE
+2 FILE media/Araneus.jpg
+1 FAMC @F6913@
+1 FAMS @F29012@
+1 NOTE Genus. Child of Araneidae. NCBI Taxonomy taxid 29012.
+1 SOUR @S1@
+2 PAGE taxid 29012
+0 @I45920@ INDI
+1 NAME European garden spider /Araneus diadematus/
+2 GIVN European garden spider
+2 SURN Araneus diadematus
+1 SEX U
+1 OBJE
+2 FILE media/Araneus_diadematus.jpg
+1 FAMC @F29012@
+1 NOTE Species. Child of Araneus. NCBI Taxonomy taxid 45920.
+1 SOUR @S1@
+2 PAGE taxid 45920
+0 @I50557@ INDI
+1 NAME Insecta //
+2 GIVN Insecta
+1 SEX U
+1 OBJE
+2 FILE media/Insecta.jpg
+1 FAMC @F6656@
+1 FAMS @F50557@
+1 NOTE Class. Child of Arthropoda. NCBI Taxonomy taxid 50557.
+1 SOUR @S1@
+2 PAGE taxid 50557
+0 @I7399@ INDI
+1 NAME Hymenoptera //
+2 GIVN Hymenoptera
+1 SEX U
+1 OBJE
+2 FILE media/Hymenoptera.jpg
+1 FAMC @F50557@
+1 FAMS @F7399@
+1 NOTE Order. Child of Insecta. NCBI Taxonomy taxid 7399.
+1 SOUR @S1@
+2 PAGE taxid 7399
+0 @I7458@ INDI
+1 NAME Apidae //
+2 GIVN Apidae
+1 SEX U
+1 OBJE
+2 FILE media/Apidae.jpg
+1 FAMC @F7399@
+1 FAMS @F7458@
+1 NOTE Family. Child of Hymenoptera. NCBI Taxonomy taxid 7458.
+1 SOUR @S1@
+2 PAGE taxid 7458
+0 @I7459@ INDI
+1 NAME Apis //
+2 GIVN Apis
+1 SEX U
+1 OBJE
+2 FILE media/Apis.jpg
+1 FAMC @F7458@
+1 FAMS @F7459@
+1 NOTE Genus. Child of Apidae. NCBI Taxonomy taxid 7459.
+1 SOUR @S1@
+2 PAGE taxid 7459
+0 @I7460@ INDI
+1 NAME Honey bee /Apis mellifera/
+2 GIVN Honey bee
+2 SURN Apis mellifera
+1 SEX U
+1 OBJE
+2 FILE media/Apis_mellifera.jpg
+1 FAMC @F7459@
+1 NOTE Species. Child of Apis. NCBI Taxonomy taxid 7460.
+1 SOUR @S1@
+2 PAGE taxid 7460
+0 @I7088@ INDI
+1 NAME Lepidoptera //
+2 GIVN Lepidoptera
+1 SEX U
+1 OBJE
+2 FILE media/Lepidoptera.jpg
+1 FAMC @F50557@
+1 FAMS @F7088@
+1 NOTE Order. Child of Insecta. NCBI Taxonomy taxid 7088.
+1 SOUR @S1@
+2 PAGE taxid 7088
+0 @I33415@ INDI
+1 NAME Nymphalidae //
+2 GIVN Nymphalidae
+1 SEX U
+1 OBJE
+2 FILE media/Nymphalidae.jpg
+1 FAMC @F7088@
+1 FAMS @F33415@
+1 NOTE Family. Child of Lepidoptera. NCBI Taxonomy taxid 33415.
+1 SOUR @S1@
+2 PAGE taxid 33415
+0 @I13036@ INDI
+1 NAME Danaus //
+2 GIVN Danaus
+1 SEX U
+1 OBJE
+2 FILE media/Danaus.jpg
+1 FAMC @F33415@
+1 FAMS @F13036@
+1 NOTE Genus. Child of Nymphalidae. NCBI Taxonomy taxid 13036.
+1 SOUR @S1@
+2 PAGE taxid 13036
+0 @I13037@ INDI
+1 NAME Monarch butterfly /Danaus plexippus/
+2 GIVN Monarch butterfly
+2 SURN Danaus plexippus
+1 SEX U
+1 OBJE
+2 FILE media/Danaus_plexippus.jpg
+1 FAMC @F13036@
+1 NOTE Species. Child of Danaus. NCBI Taxonomy taxid 13037.
+1 SOUR @S1@
+2 PAGE taxid 13037
+0 @I6681@ INDI
+1 NAME Malacostraca //
+2 GIVN Malacostraca
+1 SEX U
+1 OBJE
+2 FILE media/Malacostraca.png
+1 FAMC @F6656@
+1 FAMS @F6681@
+1 NOTE Class. Child of Arthropoda. NCBI Taxonomy taxid 6681.
+1 SOUR @S1@
+2 PAGE taxid 6681
+0 @I6683@ INDI
+1 NAME Decapoda //
+2 GIVN Decapoda
+1 SEX U
+1 OBJE
+2 FILE media/Decapoda.jpg
+1 FAMC @F6681@
+1 FAMS @F6683@
+1 NOTE Order. Child of Malacostraca. NCBI Taxonomy taxid 6683.
+1 SOUR @S1@
+2 PAGE taxid 6683
+0 @I6704@ INDI
+1 NAME Nephropidae //
+2 GIVN Nephropidae
+1 SEX U
+1 OBJE
+2 FILE media/Nephropidae.jpg
+1 FAMC @F6683@
+1 FAMS @F6704@
+1 NOTE Family. Child of Decapoda. NCBI Taxonomy taxid 6704.
+1 SOUR @S1@
+2 PAGE taxid 6704
+0 @I6705@ INDI
+1 NAME Homarus //
+2 GIVN Homarus
+1 SEX U
+1 OBJE
+2 FILE media/Homarus.jpg
+1 FAMC @F6704@
+1 FAMS @F6705@
+1 NOTE Genus. Child of Nephropidae. NCBI Taxonomy taxid 6705.
+1 SOUR @S1@
+2 PAGE taxid 6705
+0 @I6706@ INDI
+1 NAME American lobster /Homarus americanus/
+2 GIVN American lobster
+2 SURN Homarus americanus
+1 SEX U
+1 OBJE
+2 FILE media/Homarus_americanus.jpg
+1 FAMC @F6705@
+1 NOTE Species. Child of Homarus. NCBI Taxonomy taxid 6706.
+1 SOUR @S1@
+2 PAGE taxid 6706
+0 @I7568@ INDI
+1 NAME Brachiopoda //
+2 GIVN Brachiopoda
+1 SEX U
+1 OBJE
+2 FILE media/Brachiopoda.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 7568.
+1 SOUR @S1@
+2 PAGE taxid 7568
+0 @I10205@ INDI
+1 NAME Bryozoa //
+2 GIVN Bryozoa
+1 SEX U
+1 OBJE
+2 FILE media/Bryozoa.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 10205.
+1 SOUR @S1@
+2 PAGE taxid 10205
+0 @I10229@ INDI
+1 NAME Chaetognatha //
+2 GIVN Chaetognatha
+1 SEX U
+1 OBJE
+2 FILE media/Chaetognatha.png
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 10229.
+1 SOUR @S1@
+2 PAGE taxid 10229
+0 @I7711@ INDI
+1 NAME Chordata //
+2 GIVN Chordata
+1 SEX U
+1 OBJE
+2 FILE media/Chordata.png
+1 FAMC @F33208@
+1 FAMS @F7711@
+1 NOTE Phylum. Child of Animalia. NCBI Taxonomy taxid 7711.
+1 SOUR @S1@
+2 PAGE taxid 7711
+0 @I186623@ INDI
+1 NAME Actinopteri //
+2 GIVN Actinopteri
+1 SEX U
+1 OBJE
+2 FILE media/Actinopteri.jpg
+1 FAMC @F7711@
+1 FAMS @F186623@
+1 NOTE Class. Child of Chordata. NCBI Taxonomy taxid 186623.
+1 SOUR @S1@
+2 PAGE taxid 186623
+0 @I8006@ INDI
+1 NAME Salmoniformes //
+2 GIVN Salmoniformes
+1 SEX U
+1 OBJE
+2 FILE media/Salmoniformes.jpg
+1 FAMC @F186623@
+1 FAMS @F8006@
+1 NOTE Order. Child of Actinopteri. NCBI Taxonomy taxid 8006.
+1 SOUR @S1@
+2 PAGE taxid 8006
+0 @I8015@ INDI
+1 NAME Salmonidae //
+2 GIVN Salmonidae
+1 SEX U
+1 OBJE
+2 FILE media/Salmonidae.jpg
+1 FAMC @F8006@
+1 FAMS @F8015@
+1 NOTE Family. Child of Salmoniformes. NCBI Taxonomy taxid 8015.
+1 SOUR @S1@
+2 PAGE taxid 8015
+0 @I8028@ INDI
+1 NAME Salmo //
+2 GIVN Salmo
+1 SEX U
+1 OBJE
+2 FILE media/Salmo.jpg
+1 FAMC @F8015@
+1 FAMS @F8028@
+1 NOTE Genus. Child of Salmonidae. NCBI Taxonomy taxid 8028.
+1 SOUR @S1@
+2 PAGE taxid 8028
+0 @I8030@ INDI
+1 NAME Atlantic salmon /Salmo salar/
+2 GIVN Atlantic salmon
+2 SURN Salmo salar
+1 SEX U
+1 OBJE
+2 FILE media/Salmo_salar.jpg
+1 FAMC @F8028@
+1 NOTE Species. Child of Salmo. NCBI Taxonomy taxid 8030.
+1 SOUR @S1@
+2 PAGE taxid 8030
+0 @I8292@ INDI
+1 NAME Amphibia //
+2 GIVN Amphibia
+1 SEX U
+1 OBJE
+2 FILE media/Amphibia.jpg
+1 FAMC @F7711@
+1 FAMS @F8292@
+1 NOTE Class. Child of Chordata. NCBI Taxonomy taxid 8292.
+1 SOUR @S1@
+2 PAGE taxid 8292
+0 @I8342@ INDI
+1 NAME Anura //
+2 GIVN Anura
+1 SEX U
+1 OBJE
+2 FILE media/Anura.jpg
+1 FAMC @F8292@
+1 FAMS @F8342@
+1 NOTE Order. Child of Amphibia. NCBI Taxonomy taxid 8342.
+1 SOUR @S1@
+2 PAGE taxid 8342
+0 @I8397@ INDI
+1 NAME Ranidae //
+2 GIVN Ranidae
+1 SEX U
+1 OBJE
+2 FILE media/Ranidae.jpg
+1 FAMC @F8342@
+1 FAMS @F8397@
+1 NOTE Family. Child of Anura. NCBI Taxonomy taxid 8397.
+1 SOUR @S1@
+2 PAGE taxid 8397
+0 @I8399@ INDI
+1 NAME Rana //
+2 GIVN Rana
+1 SEX U
+1 OBJE
+2 FILE media/Rana.jpg
+1 FAMC @F8397@
+1 FAMS @F8399@
+1 NOTE Genus. Child of Ranidae. NCBI Taxonomy taxid 8399.
+1 SOUR @S1@
+2 PAGE taxid 8399
+0 @I8407@ INDI
+1 NAME Common frog /Rana temporaria/
+2 GIVN Common frog
+2 SURN Rana temporaria
+1 SEX U
+1 OBJE
+2 FILE media/Rana_temporaria.jpg
+1 FAMC @F8399@
+1 NOTE Species. Child of Rana. NCBI Taxonomy taxid 8407.
+1 SOUR @S1@
+2 PAGE taxid 8407
+0 @I8782@ INDI
+1 NAME Aves //
+2 GIVN Aves
+1 SEX U
+1 OBJE
+2 FILE media/Aves.jpg
+1 FAMC @F7711@
+1 FAMS @F8782@
+1 NOTE Class. Child of Chordata. NCBI Taxonomy taxid 8782.
+1 SOUR @S1@
+2 PAGE taxid 8782
+0 @I2558200@ INDI
+1 NAME Accipitriformes //
+2 GIVN Accipitriformes
+1 SEX U
+1 OBJE
+2 FILE media/Accipitriformes.jpg
+1 FAMC @F8782@
+1 FAMS @F2558200@
+1 NOTE Order. Child of Aves. NCBI Taxonomy taxid 2558200.
+1 SOUR @S1@
+2 PAGE taxid 2558200
+0 @I56259@ INDI
+1 NAME Accipitridae //
+2 GIVN Accipitridae
+1 SEX U
+1 OBJE
+2 FILE media/Accipitridae.jpg
+1 FAMC @F2558200@
+1 FAMS @F56259@
+1 NOTE Family. Child of Accipitriformes. NCBI Taxonomy taxid 56259.
+1 SOUR @S1@
+2 PAGE taxid 56259
+0 @I8968@ INDI
+1 NAME Haliaeetus //
+2 GIVN Haliaeetus
+1 SEX U
+1 OBJE
+2 FILE media/Haliaeetus.jpg
+1 FAMC @F56259@
+1 FAMS @F8968@
+1 NOTE Genus. Child of Accipitridae. NCBI Taxonomy taxid 8968.
+1 SOUR @S1@
+2 PAGE taxid 8968
+0 @I52644@ INDI
+1 NAME Bald eagle /Haliaeetus leucocephalus/
+2 GIVN Bald eagle
+2 SURN Haliaeetus leucocephalus
+1 SEX U
+1 OBJE
+2 FILE media/Haliaeetus_leucocephalus.jpg
+1 FAMC @F8968@
+1 NOTE Species. Child of Haliaeetus. NCBI Taxonomy taxid 52644.
+1 SOUR @S1@
+2 PAGE taxid 52644
+0 @I7777@ INDI
+1 NAME Chondrichthyes //
+2 GIVN Chondrichthyes
+1 SEX U
+1 OBJE
+2 FILE media/Chondrichthyes.jpg
+1 FAMC @F7711@
+1 FAMS @F7777@
+1 NOTE Class. Child of Chordata. NCBI Taxonomy taxid 7777.
+1 SOUR @S1@
+2 PAGE taxid 7777
+0 @I30496@ INDI
+1 NAME Lamniformes //
+2 GIVN Lamniformes
+1 SEX U
+1 OBJE
+2 FILE media/Lamniformes.jpg
+1 FAMC @F7777@
+1 FAMS @F30496@
+1 NOTE Order. Child of Chondrichthyes. NCBI Taxonomy taxid 30496.
+1 SOUR @S1@
+2 PAGE taxid 30496
+0 @I3681280@ INDI
+1 NAME Lamnidae //
+2 GIVN Lamnidae
+1 SEX U
+1 OBJE
+2 FILE media/Lamnidae.jpg
+1 FAMC @F30496@
+1 FAMS @F3681280@
+1 NOTE Family. Child of Lamniformes. NCBI Taxonomy taxid 3681280.
+1 SOUR @S1@
+2 PAGE taxid 3681280
+0 @I13396@ INDI
+1 NAME Carcharodon //
+2 GIVN Carcharodon
+1 SEX U
+1 OBJE
+2 FILE media/Carcharodon.jpg
+1 FAMC @F3681280@
+1 FAMS @F13396@
+1 NOTE Genus. Child of Lamnidae. NCBI Taxonomy taxid 13396.
+1 SOUR @S1@
+2 PAGE taxid 13396
+0 @I13397@ INDI
+1 NAME Great white shark /Carcharodon carcharias/
+2 GIVN Great white shark
+2 SURN Carcharodon carcharias
+1 SEX U
+1 OBJE
+2 FILE media/Carcharodon_carcharias.jpg
+1 FAMC @F13396@
+1 NOTE Species. Child of Carcharodon. NCBI Taxonomy taxid 13397.
+1 SOUR @S1@
+2 PAGE taxid 13397
+0 @I1294634@ INDI
+1 NAME Crocodylia //
+2 GIVN Crocodylia
+1 SEX U
+1 OBJE
+2 FILE media/Crocodylia.jpg
+1 FAMC @F7711@
+1 FAMS @F1294634@
+1 NOTE Order. Child of Chordata. NCBI Taxonomy assigns no class rank between Chordata and Crocodylia. NCBI Taxonomy taxid 1294634.
+1 SOUR @S1@
+2 PAGE taxid 1294634
+0 @I8493@ INDI
+1 NAME Crocodylidae //
+2 GIVN Crocodylidae
+1 SEX U
+1 OBJE
+2 FILE media/Crocodylidae.jpg
+1 FAMC @F1294634@
+1 FAMS @F8493@
+1 NOTE Family. Child of Crocodylia. NCBI Taxonomy taxid 8493.
+1 SOUR @S1@
+2 PAGE taxid 8493
+0 @I8500@ INDI
+1 NAME Crocodylus //
+2 GIVN Crocodylus
+1 SEX U
+1 OBJE
+2 FILE media/Crocodylus.jpg
+1 FAMC @F8493@
+1 FAMS @F8500@
+1 NOTE Genus. Child of Crocodylidae. NCBI Taxonomy taxid 8500.
+1 SOUR @S1@
+2 PAGE taxid 8500
+0 @I8501@ INDI
+1 NAME Nile crocodile /Crocodylus niloticus/
+2 GIVN Nile crocodile
+2 SURN Crocodylus niloticus
+1 SEX U
+1 OBJE
+2 FILE media/Crocodylus_niloticus.jpg
+1 FAMC @F8500@
+1 NOTE Species. Child of Crocodylus. NCBI Taxonomy taxid 8501.
+1 SOUR @S1@
+2 PAGE taxid 8501
+0 @I40674@ INDI
+1 NAME Mammalia //
+2 GIVN Mammalia
+1 SEX U
+1 OBJE
+2 FILE media/Mammalia.png
+1 FAMC @F7711@
+1 FAMS @F40674@
+1 NOTE Class. Child of Chordata. NCBI Taxonomy taxid 40674.
+1 SOUR @S1@
+2 PAGE taxid 40674
+0 @I91561@ INDI
+1 NAME Artiodactyla //
+2 GIVN Artiodactyla
+1 SEX U
+1 OBJE
+2 FILE media/Artiodactyla.jpg
+1 FAMC @F40674@
+1 FAMS @F91561@
+1 NOTE Order. Child of Mammalia. NCBI Taxonomy taxid 91561.
+1 SOUR @S1@
+2 PAGE taxid 91561
+0 @I9895@ INDI
+1 NAME Bovidae //
+2 GIVN Bovidae
+1 SEX U
+1 OBJE
+2 FILE media/Bovidae.jpg
+1 FAMC @F91561@
+1 FAMS @F9895@
+1 NOTE Family. Child of Artiodactyla. NCBI Taxonomy taxid 9895.
+1 SOUR @S1@
+2 PAGE taxid 9895
+0 @I9903@ INDI
+1 NAME Bos //
+2 GIVN Bos
+1 SEX U
+1 OBJE
+2 FILE media/Bos.jpg
+1 FAMC @F9895@
+1 FAMS @F9903@
+1 NOTE Genus. Child of Bovidae. NCBI Taxonomy taxid 9903.
+1 SOUR @S1@
+2 PAGE taxid 9903
+0 @I9913@ INDI
+1 NAME Domestic cattle /Bos taurus/
+2 GIVN Domestic cattle
+2 SURN Bos taurus
+1 SEX U
+1 OBJE
+2 FILE media/Bos_taurus.jpg
+1 FAMC @F9903@
+1 NOTE Species. Child of Bos. NCBI Taxonomy taxid 9913.
+1 SOUR @S1@
+2 PAGE taxid 9913
+0 @I9726@ INDI
+1 NAME Delphinidae //
+2 GIVN Delphinidae
+1 SEX U
+1 OBJE
+2 FILE media/Delphinidae.jpg
+1 FAMC @F91561@
+1 FAMS @F9726@
+1 NOTE Family. Child of Artiodactyla. NCBI Taxonomy taxid 9726.
+1 SOUR @S1@
+2 PAGE taxid 9726
+0 @I9738@ INDI
+1 NAME Tursiops //
+2 GIVN Tursiops
+1 SEX U
+1 OBJE
+2 FILE media/Tursiops.jpg
+1 FAMC @F9726@
+1 FAMS @F9738@
+1 NOTE Genus. Child of Delphinidae. NCBI Taxonomy taxid 9738.
+1 SOUR @S1@
+2 PAGE taxid 9738
+0 @I9739@ INDI
+1 NAME Common bottlenose dolphin /Tursiops truncatus/
+2 GIVN Common bottlenose dolphin
+2 SURN Tursiops truncatus
+1 SEX U
+1 OBJE
+2 FILE media/Tursiops_truncatus.jpg
+1 FAMC @F9738@
+1 NOTE Species. Child of Tursiops. NCBI Taxonomy taxid 9739.
+1 SOUR @S1@
+2 PAGE taxid 9739
+0 @I33554@ INDI
+1 NAME Carnivora //
+2 GIVN Carnivora
+1 SEX U
+1 OBJE
+2 FILE media/Carnivora.jpg
+1 FAMC @F40674@
+1 FAMS @F33554@
+1 NOTE Order. Child of Mammalia. NCBI Taxonomy taxid 33554.
+1 SOUR @S1@
+2 PAGE taxid 33554
+0 @I9608@ INDI
+1 NAME Canidae //
+2 GIVN Canidae
+1 SEX U
+1 OBJE
+2 FILE media/Canidae.jpg
+1 FAMC @F33554@
+1 FAMS @F9608@
+1 NOTE Family. Child of Carnivora. NCBI Taxonomy taxid 9608.
+1 SOUR @S1@
+2 PAGE taxid 9608
+0 @I9611@ INDI
+1 NAME Canis //
+2 GIVN Canis
+1 SEX U
+1 OBJE
+2 FILE media/Canis.png
+1 FAMC @F9608@
+1 FAMS @F9611@
+1 NOTE Genus. Child of Canidae. NCBI Taxonomy taxid 9611.
+1 SOUR @S1@
+2 PAGE taxid 9611
+0 @I9612@ INDI
+1 NAME Gray wolf /Canis lupus/
+2 GIVN Gray wolf
+2 SURN Canis lupus
+1 SEX U
+1 OBJE
+2 FILE media/Canis_lupus.jpg
+1 FAMC @F9611@
+1 NOTE Species. Child of Canis. NCBI Taxonomy taxid 9612.
+1 SOUR @S1@
+2 PAGE taxid 9612
+0 @I9681@ INDI
+1 NAME Felidae //
+2 GIVN Felidae
+1 SEX U
+1 OBJE
+2 FILE media/Felidae.jpg
+1 FAMC @F33554@
+1 FAMS @F9681@
+1 NOTE Family. Child of Carnivora. NCBI Taxonomy taxid 9681.
+1 SOUR @S1@
+2 PAGE taxid 9681
+0 @I9682@ INDI
+1 NAME Felis //
+2 GIVN Felis
+1 SEX U
+1 OBJE
+2 FILE media/Felis.png
+1 FAMC @F9681@
+1 FAMS @F9682@
+1 NOTE Genus. Child of Felidae. NCBI Taxonomy taxid 9682.
+1 SOUR @S1@
+2 PAGE taxid 9682
+0 @I9685@ INDI
+1 NAME Domestic cat /Felis catus/
+2 GIVN Domestic cat
+2 SURN Felis catus
+1 SEX U
+1 OBJE
+2 FILE media/Felis_catus.jpg
+1 FAMC @F9682@
+1 NOTE Species. Child of Felis. NCBI Taxonomy taxid 9685.
+1 SOUR @S1@
+2 PAGE taxid 9685
+0 @I9443@ INDI
+1 NAME Primates //
+2 GIVN Primates
+1 SEX U
+1 OBJE
+2 FILE media/Primates.jpg
+1 FAMC @F40674@
+1 FAMS @F9443@
+1 NOTE Order. Child of Mammalia. NCBI Taxonomy taxid 9443.
+1 SOUR @S1@
+2 PAGE taxid 9443
+0 @I9604@ INDI
+1 NAME Hominidae //
+2 GIVN Hominidae
+1 SEX U
+1 OBJE
+2 FILE media/Hominidae.jpg
+1 FAMC @F9443@
+1 FAMS @F9604@
+1 NOTE Family. Child of Primates. NCBI Taxonomy taxid 9604.
+1 SOUR @S1@
+2 PAGE taxid 9604
+0 @I9605@ INDI
+1 NAME Homo //
+2 GIVN Homo
+1 SEX U
+1 OBJE
+2 FILE media/Homo.png
+1 FAMC @F9604@
+1 FAMS @F9605@
+1 NOTE Genus. Child of Hominidae. NCBI Taxonomy taxid 9605.
+1 SOUR @S1@
+2 PAGE taxid 9605
+0 @I9606@ INDI
+1 NAME Human /Homo sapiens/
+2 GIVN Human
+2 SURN Homo sapiens
+1 SEX U
+1 OBJE
+2 FILE media/Homo_sapiens.jpg
+1 FAMC @F9605@
+1 NOTE Species. Child of Homo. NCBI Taxonomy taxid 9606.
+1 SOUR @S1@
+2 PAGE taxid 9606
+0 @I9989@ INDI
+1 NAME Rodentia //
+2 GIVN Rodentia
+1 SEX U
+1 OBJE
+2 FILE media/Rodentia.jpg
+1 FAMC @F40674@
+1 FAMS @F9989@
+1 NOTE Order. Child of Mammalia. NCBI Taxonomy taxid 9989.
+1 SOUR @S1@
+2 PAGE taxid 9989
+0 @I10066@ INDI
+1 NAME Muridae //
+2 GIVN Muridae
+1 SEX U
+1 OBJE
+2 FILE media/Muridae.jpg
+1 FAMC @F9989@
+1 FAMS @F10066@
+1 NOTE Family. Child of Rodentia. NCBI Taxonomy taxid 10066.
+1 SOUR @S1@
+2 PAGE taxid 10066
+0 @I10088@ INDI
+1 NAME Mus //
+2 GIVN Mus
+1 SEX U
+1 OBJE
+2 FILE media/Mus.jpg
+1 FAMC @F10066@
+1 FAMS @F10088@
+1 NOTE Genus. Child of Muridae. NCBI Taxonomy taxid 10088.
+1 SOUR @S1@
+2 PAGE taxid 10088
+0 @I10090@ INDI
+1 NAME House mouse /Mus musculus/
+2 GIVN House mouse
+2 SURN Mus musculus
+1 SEX U
+1 OBJE
+2 FILE media/Mus_musculus.jpg
+1 FAMC @F10088@
+1 NOTE Species. Child of Mus. NCBI Taxonomy taxid 10090.
+1 SOUR @S1@
+2 PAGE taxid 10090
+0 @I6073@ INDI
+1 NAME Cnidaria //
+2 GIVN Cnidaria
+1 SEX U
+1 OBJE
+2 FILE media/Cnidaria.png
+1 FAMC @F33208@
+1 FAMS @F6073@
+1 NOTE Phylum. Child of Animalia. NCBI Taxonomy taxid 6073.
+1 SOUR @S1@
+2 PAGE taxid 6073
+0 @I6142@ INDI
+1 NAME Scyphozoa //
+2 GIVN Scyphozoa
+1 SEX U
+1 OBJE
+2 FILE media/Scyphozoa.jpg
+1 FAMC @F6073@
+1 FAMS @F6142@
+1 NOTE Class. Child of Cnidaria. NCBI Taxonomy taxid 6142.
+1 SOUR @S1@
+2 PAGE taxid 6142
+0 @I6143@ INDI
+1 NAME Semaeostomeae //
+2 GIVN Semaeostomeae
+1 SEX U
+1 OBJE
+2 FILE media/Semaeostomeae.jpg
+1 FAMC @F6142@
+1 FAMS @F6143@
+1 NOTE Order. Child of Scyphozoa. NCBI Taxonomy taxid 6143.
+1 SOUR @S1@
+2 PAGE taxid 6143
+0 @I37526@ INDI
+1 NAME Ulmaridae //
+2 GIVN Ulmaridae
+1 SEX U
+1 OBJE
+2 FILE media/Ulmaridae.jpg
+1 FAMC @F6143@
+1 FAMS @F37526@
+1 NOTE Family. Child of Semaeostomeae. NCBI Taxonomy taxid 37526.
+1 SOUR @S1@
+2 PAGE taxid 37526
+0 @I6144@ INDI
+1 NAME Aurelia //
+2 GIVN Aurelia
+1 SEX U
+1 OBJE
+2 FILE media/Aurelia.jpg
+1 FAMC @F37526@
+1 FAMS @F6144@
+1 NOTE Genus. Child of Ulmaridae. NCBI Taxonomy taxid 6144.
+1 SOUR @S1@
+2 PAGE taxid 6144
+0 @I6145@ INDI
+1 NAME Moon jelly /Aurelia aurita/
+2 GIVN Moon jelly
+2 SURN Aurelia aurita
+1 SEX U
+1 OBJE
+2 FILE media/Aurelia_aurita.jpg
+1 FAMC @F6144@
+1 NOTE Species. Child of Aurelia. NCBI Taxonomy taxid 6145.
+1 SOUR @S1@
+2 PAGE taxid 6145
+0 @I10197@ INDI
+1 NAME Ctenophora //
+2 GIVN Ctenophora
+1 SEX U
+1 OBJE
+2 FILE media/Ctenophora.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 10197.
+1 SOUR @S1@
+2 PAGE taxid 10197
+0 @I69815@ INDI
+1 NAME Cycliophora //
+2 GIVN Cycliophora
+1 SEX U
+1 OBJE
+2 FILE media/Cycliophora.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 69815.
+1 SOUR @S1@
+2 PAGE taxid 69815
+0 @I10215@ INDI
+1 NAME Dicyemida //
+2 GIVN Dicyemida
+1 SEX U
+1 OBJE
+2 FILE media/Dicyemida.png
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 10215.
+1 SOUR @S1@
+2 PAGE taxid 10215
+0 @I7586@ INDI
+1 NAME Echinodermata //
+2 GIVN Echinodermata
+1 SEX U
+1 OBJE
+2 FILE media/Echinodermata.jpg
+1 FAMC @F33208@
+1 FAMS @F7586@
+1 NOTE Phylum. Child of Animalia. NCBI Taxonomy taxid 7586.
+1 SOUR @S1@
+2 PAGE taxid 7586
+0 @I7588@ INDI
+1 NAME Asteroidea //
+2 GIVN Asteroidea
+1 SEX U
+1 OBJE
+2 FILE media/Asteroidea.png
+1 FAMC @F7586@
+1 FAMS @F7588@
+1 NOTE Class. Child of Echinodermata. NCBI Taxonomy taxid 7588.
+1 SOUR @S1@
+2 PAGE taxid 7588
+0 @I7599@ INDI
+1 NAME Forcipulatida //
+2 GIVN Forcipulatida
+1 SEX U
+1 OBJE
+2 FILE media/Forcipulatida.jpg
+1 FAMC @F7588@
+1 FAMS @F7599@
+1 NOTE Order. Child of Asteroidea. NCBI Taxonomy taxid 7599.
+1 SOUR @S1@
+2 PAGE taxid 7599
+0 @I7600@ INDI
+1 NAME Asteriidae //
+2 GIVN Asteriidae
+1 SEX U
+1 OBJE
+2 FILE media/Asteriidae.jpg
+1 FAMC @F7599@
+1 FAMS @F7600@
+1 NOTE Family. Child of Forcipulatida. NCBI Taxonomy taxid 7600.
+1 SOUR @S1@
+2 PAGE taxid 7600
+0 @I7601@ INDI
+1 NAME Asterias //
+2 GIVN Asterias
+1 SEX U
+1 OBJE
+2 FILE media/Asterias.jpg
+1 FAMC @F7600@
+1 FAMS @F7601@
+1 NOTE Genus. Child of Asteriidae. NCBI Taxonomy taxid 7601.
+1 SOUR @S1@
+2 PAGE taxid 7601
+0 @I7604@ INDI
+1 NAME European starfish /Asterias rubens/
+2 GIVN European starfish
+2 SURN Asterias rubens
+1 SEX U
+1 OBJE
+2 FILE media/Asterias_rubens.jpg
+1 FAMC @F7601@
+1 NOTE Species. Child of Asterias. NCBI Taxonomy taxid 7604.
+1 SOUR @S1@
+2 PAGE taxid 7604
+0 @I43120@ INDI
+1 NAME Entoprocta //
+2 GIVN Entoprocta
+1 SEX U
+1 OBJE
+2 FILE media/Entoprocta.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 43120.
+1 SOUR @S1@
+2 PAGE taxid 43120
+0 @I33313@ INDI
+1 NAME Gastrotricha //
+2 GIVN Gastrotricha
+1 SEX U
+1 OBJE
+2 FILE media/Gastrotricha.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 33313.
+1 SOUR @S1@
+2 PAGE taxid 33313
+0 @I66780@ INDI
+1 NAME Gnathostomulida //
+2 GIVN Gnathostomulida
+1 SEX U
+1 OBJE
+2 FILE media/Gnathostomulida.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 66780.
+1 SOUR @S1@
+2 PAGE taxid 66780
+0 @I10219@ INDI
+1 NAME Hemichordata //
+2 GIVN Hemichordata
+1 SEX U
+1 OBJE
+2 FILE media/Hemichordata.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 10219.
+1 SOUR @S1@
+2 PAGE taxid 10219
+0 @I51516@ INDI
+1 NAME Kinorhyncha //
+2 GIVN Kinorhyncha
+1 SEX U
+1 OBJE
+2 FILE media/Kinorhyncha.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 51516.
+1 SOUR @S1@
+2 PAGE taxid 51516
+0 @I310840@ INDI
+1 NAME Loricifera //
+2 GIVN Loricifera
+1 SEX U
+1 OBJE
+2 FILE media/Loricifera.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 310840.
+1 SOUR @S1@
+2 PAGE taxid 310840
+0 @I6447@ INDI
+1 NAME Mollusca //
+2 GIVN Mollusca
+1 SEX U
+1 OBJE
+2 FILE media/Mollusca.png
+1 FAMC @F33208@
+1 FAMS @F6447@
+1 NOTE Phylum. Child of Animalia. NCBI Taxonomy taxid 6447.
+1 SOUR @S1@
+2 PAGE taxid 6447
+0 @I6544@ INDI
+1 NAME Bivalvia //
+2 GIVN Bivalvia
+1 SEX U
+1 OBJE
+2 FILE media/Bivalvia.jpg
+1 FAMC @F6447@
+1 FAMS @F6544@
+1 NOTE Class. Child of Mollusca. NCBI Taxonomy taxid 6544.
+1 SOUR @S1@
+2 PAGE taxid 6544
+0 @I6546@ INDI
+1 NAME Mytilida //
+2 GIVN Mytilida
+1 SEX U
+1 OBJE
+2 FILE media/Mytilida.jpg
+1 FAMC @F6544@
+1 FAMS @F6546@
+1 NOTE Order. Child of Bivalvia. NCBI Taxonomy taxid 6546.
+1 SOUR @S1@
+2 PAGE taxid 6546
+0 @I6547@ INDI
+1 NAME Mytilidae //
+2 GIVN Mytilidae
+1 SEX U
+1 OBJE
+2 FILE media/Mytilidae.jpg
+1 FAMC @F6546@
+1 FAMS @F6547@
+1 NOTE Family. Child of Mytilida. NCBI Taxonomy taxid 6547.
+1 SOUR @S1@
+2 PAGE taxid 6547
+0 @I6548@ INDI
+1 NAME Mytilus //
+2 GIVN Mytilus
+1 SEX U
+1 OBJE
+2 FILE media/Mytilus.jpg
+1 FAMC @F6547@
+1 FAMS @F6548@
+1 NOTE Genus. Child of Mytilidae. NCBI Taxonomy taxid 6548.
+1 SOUR @S1@
+2 PAGE taxid 6548
+0 @I6550@ INDI
+1 NAME Blue mussel /Mytilus edulis/
+2 GIVN Blue mussel
+2 SURN Mytilus edulis
+1 SEX U
+1 OBJE
+2 FILE media/Mytilus_edulis.jpg
+1 FAMC @F6548@
+1 NOTE Species. Child of Mytilus. NCBI Taxonomy taxid 6550.
+1 SOUR @S1@
+2 PAGE taxid 6550
+0 @I6605@ INDI
+1 NAME Cephalopoda //
+2 GIVN Cephalopoda
+1 SEX U
+1 OBJE
+2 FILE media/Cephalopoda.jpg
+1 FAMC @F6447@
+1 FAMS @F6605@
+1 NOTE Class. Child of Mollusca. NCBI Taxonomy taxid 6605.
+1 SOUR @S1@
+2 PAGE taxid 6605
+0 @I6638@ INDI
+1 NAME Octopoda //
+2 GIVN Octopoda
+1 SEX U
+1 OBJE
+2 FILE media/Octopoda.jpg
+1 FAMC @F6605@
+1 FAMS @F6638@
+1 NOTE Order. Child of Cephalopoda. NCBI Taxonomy taxid 6638.
+1 SOUR @S1@
+2 PAGE taxid 6638
+0 @I6647@ INDI
+1 NAME Octopodidae //
+2 GIVN Octopodidae
+1 SEX U
+1 OBJE
+2 FILE media/Octopodidae.jpg
+1 FAMC @F6638@
+1 FAMS @F6647@
+1 NOTE Family. Child of Octopoda. NCBI Taxonomy taxid 6647.
+1 SOUR @S1@
+2 PAGE taxid 6647
+0 @I6643@ INDI
+1 NAME Octopus //
+2 GIVN Octopus
+1 SEX U
+1 OBJE
+2 FILE media/Octopus.jpg
+1 FAMC @F6647@
+1 FAMS @F6643@
+1 NOTE Genus. Child of Octopodidae. NCBI Taxonomy taxid 6643.
+1 SOUR @S1@
+2 PAGE taxid 6643
+0 @I6645@ INDI
+1 NAME Common octopus /Octopus vulgaris/
+2 GIVN Common octopus
+2 SURN Octopus vulgaris
+1 SEX U
+1 OBJE
+2 FILE media/Octopus_vulgaris.jpg
+1 FAMC @F6643@
+1 NOTE Species. Child of Octopus. NCBI Taxonomy taxid 6645.
+1 SOUR @S1@
+2 PAGE taxid 6645
+0 @I6448@ INDI
+1 NAME Gastropoda //
+2 GIVN Gastropoda
+1 SEX U
+1 OBJE
+2 FILE media/Gastropoda.jpg
+1 FAMC @F6447@
+1 FAMS @F6448@
+1 NOTE Class. Child of Mollusca. NCBI Taxonomy taxid 6448.
+1 SOUR @S1@
+2 PAGE taxid 6448
+0 @I6527@ INDI
+1 NAME Stylommatophora //
+2 GIVN Stylommatophora
+1 SEX U
+1 OBJE
+2 FILE media/Stylommatophora.jpg
+1 FAMC @F6448@
+1 FAMS @F6527@
+1 NOTE Order. Child of Gastropoda. NCBI Taxonomy taxid 6527.
+1 SOUR @S1@
+2 PAGE taxid 6527
+0 @I6533@ INDI
+1 NAME Helicidae //
+2 GIVN Helicidae
+1 SEX U
+1 OBJE
+2 FILE media/Helicidae.jpg
+1 FAMC @F6527@
+1 FAMS @F6533@
+1 NOTE Family. Child of Stylommatophora. NCBI Taxonomy taxid 6533.
+1 SOUR @S1@
+2 PAGE taxid 6533
+0 @I6534@ INDI
+1 NAME Helix //
+2 GIVN Helix
+1 SEX U
+1 OBJE
+2 FILE media/Helix.jpg
+1 FAMC @F6533@
+1 FAMS @F6534@
+1 NOTE Genus. Child of Helicidae. NCBI Taxonomy taxid 6534.
+1 SOUR @S1@
+2 PAGE taxid 6534
+0 @I6536@ INDI
+1 NAME Roman snail /Helix pomatia/
+2 GIVN Roman snail
+2 SURN Helix pomatia
+1 SEX U
+1 OBJE
+2 FILE media/Helix_pomatia.jpg
+1 FAMC @F6534@
+1 NOTE Species. Child of Helix. NCBI Taxonomy taxid 6536.
+1 SOUR @S1@
+2 PAGE taxid 6536
+0 @I6231@ INDI
+1 NAME Nematoda //
+2 GIVN Nematoda
+1 SEX U
+1 OBJE
+2 FILE media/Nematoda.jpg
+1 FAMC @F33208@
+1 FAMS @F6231@
+1 NOTE Phylum. Child of Animalia. NCBI Taxonomy taxid 6231.
+1 SOUR @S1@
+2 PAGE taxid 6231
+0 @I119089@ INDI
+1 NAME Chromadorea //
+2 GIVN Chromadorea
+1 SEX U
+1 OBJE
+2 FILE media/Chromadorea.jpg
+1 FAMC @F6231@
+1 FAMS @F119089@
+1 NOTE Class. Child of Nematoda. NCBI Taxonomy taxid 119089.
+1 SOUR @S1@
+2 PAGE taxid 119089
+0 @I6236@ INDI
+1 NAME Rhabditida //
+2 GIVN Rhabditida
+1 SEX U
+1 OBJE
+2 FILE media/Rhabditida.jpg
+1 FAMC @F119089@
+1 FAMS @F6236@
+1 NOTE Order. Child of Chromadorea. NCBI Taxonomy taxid 6236.
+1 SOUR @S1@
+2 PAGE taxid 6236
+0 @I6243@ INDI
+1 NAME Rhabditidae //
+2 GIVN Rhabditidae
+1 SEX U
+1 OBJE
+2 FILE media/Rhabditidae.jpg
+1 FAMC @F6236@
+1 FAMS @F6243@
+1 NOTE Family. Child of Rhabditida. NCBI Taxonomy taxid 6243.
+1 SOUR @S1@
+2 PAGE taxid 6243
+0 @I6237@ INDI
+1 NAME Caenorhabditis //
+2 GIVN Caenorhabditis
+1 SEX U
+1 OBJE
+2 FILE media/Caenorhabditis.jpg
+1 FAMC @F6243@
+1 FAMS @F6237@
+1 NOTE Genus. Child of Rhabditidae. NCBI Taxonomy taxid 6237.
+1 SOUR @S1@
+2 PAGE taxid 6237
+0 @I6239@ INDI
+1 NAME Caenorhabditis elegans //
+2 GIVN Caenorhabditis elegans
+1 SEX U
+1 OBJE
+2 FILE media/Caenorhabditis_elegans.jpg
+1 FAMC @F6237@
+1 NOTE Species. Child of Caenorhabditis. NCBI Taxonomy has no GenBank common name for this species. NCBI Taxonomy taxid 6239.
+1 SOUR @S1@
+2 PAGE taxid 6239
+0 @I33310@ INDI
+1 NAME Nematomorpha //
+2 GIVN Nematomorpha
+1 SEX U
+1 OBJE
+2 FILE media/Nematomorpha.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 33310.
+1 SOUR @S1@
+2 PAGE taxid 33310
+0 @I6217@ INDI
+1 NAME Nemertea //
+2 GIVN Nemertea
+1 SEX U
+1 OBJE
+2 FILE media/Nemertea.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 6217.
+1 SOUR @S1@
+2 PAGE taxid 6217
+0 @I27563@ INDI
+1 NAME Onychophora //
+2 GIVN Onychophora
+1 SEX U
+1 OBJE
+2 FILE media/Onychophora.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 27563.
+1 SOUR @S1@
+2 PAGE taxid 27563
+0 @I33209@ INDI
+1 NAME Orthonectida //
+2 GIVN Orthonectida
+1 SEX U
+1 OBJE
+2 FILE media/Orthonectida.png
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 33209.
+1 SOUR @S1@
+2 PAGE taxid 33209
+0 @I120557@ INDI
+1 NAME Phoronida //
+2 GIVN Phoronida
+1 SEX U
+1 OBJE
+2 FILE media/Phoronida.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 120557.
+1 SOUR @S1@
+2 PAGE taxid 120557
+0 @I10226@ INDI
+1 NAME Placozoa //
+2 GIVN Placozoa
+1 SEX U
+1 OBJE
+2 FILE media/Placozoa.png
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 10226.
+1 SOUR @S1@
+2 PAGE taxid 10226
+0 @I6157@ INDI
+1 NAME Platyhelminthes //
+2 GIVN Platyhelminthes
+1 SEX U
+1 OBJE
+2 FILE media/Platyhelminthes.jpg
+1 FAMC @F33208@
+1 FAMS @F6157@
+1 NOTE Phylum. Child of Animalia. NCBI Taxonomy taxid 6157.
+1 SOUR @S1@
+2 PAGE taxid 6157
+0 @I6199@ INDI
+1 NAME Cestoda //
+2 GIVN Cestoda
+1 SEX U
+1 OBJE
+2 FILE media/Cestoda.jpg
+1 FAMC @F6157@
+1 FAMS @F6199@
+1 NOTE Class. Child of Platyhelminthes. NCBI Taxonomy taxid 6199.
+1 SOUR @S1@
+2 PAGE taxid 6199
+0 @I6201@ INDI
+1 NAME Cyclophyllidea //
+2 GIVN Cyclophyllidea
+1 SEX U
+1 OBJE
+2 FILE media/Cyclophyllidea.jpg
+1 FAMC @F6199@
+1 FAMS @F6201@
+1 NOTE Order. Child of Cestoda. NCBI Taxonomy taxid 6201.
+1 SOUR @S1@
+2 PAGE taxid 6201
+0 @I6208@ INDI
+1 NAME Taeniidae //
+2 GIVN Taeniidae
+1 SEX U
+1 OBJE
+2 FILE media/Taeniidae.jpg
+1 FAMC @F6201@
+1 FAMS @F6208@
+1 NOTE Family. Child of Cyclophyllidea. NCBI Taxonomy taxid 6208.
+1 SOUR @S1@
+2 PAGE taxid 6208
+0 @I6202@ INDI
+1 NAME Taenia //
+2 GIVN Taenia
+1 SEX U
+1 OBJE
+2 FILE media/Taenia.jpg
+1 FAMC @F6208@
+1 FAMS @F6202@
+1 NOTE Genus. Child of Taeniidae. NCBI Taxonomy taxid 6202.
+1 SOUR @S1@
+2 PAGE taxid 6202
+0 @I6206@ INDI
+1 NAME Beef tapeworm /Taenia saginata/
+2 GIVN Beef tapeworm
+2 SURN Taenia saginata
+1 SEX U
+1 OBJE
+2 FILE media/Taenia_saginata.jpg
+1 FAMC @F6202@
+1 NOTE Species. Child of Taenia. NCBI Taxonomy taxid 6206.
+1 SOUR @S1@
+2 PAGE taxid 6206
+0 @I6040@ INDI
+1 NAME Porifera //
+2 GIVN Porifera
+1 SEX U
+1 OBJE
+2 FILE media/Porifera.jpg
+1 FAMC @F33208@
+1 FAMS @F6040@
+1 NOTE Phylum. Child of Animalia. NCBI Taxonomy taxid 6040.
+1 SOUR @S1@
+2 PAGE taxid 6040
+0 @I6042@ INDI
+1 NAME Demospongiae //
+2 GIVN Demospongiae
+1 SEX U
+1 OBJE
+2 FILE media/Demospongiae.jpg
+1 FAMC @F6040@
+1 FAMS @F6042@
+1 NOTE Class. Child of Porifera. NCBI Taxonomy taxid 6042.
+1 SOUR @S1@
+2 PAGE taxid 6042
+0 @I119428@ INDI
+1 NAME Dictyoceratida //
+2 GIVN Dictyoceratida
+1 SEX U
+1 OBJE
+2 FILE media/Dictyoceratida.jpg
+1 FAMC @F6042@
+1 FAMS @F119428@
+1 NOTE Order. Child of Demospongiae. NCBI Taxonomy taxid 119428.
+1 SOUR @S1@
+2 PAGE taxid 119428
+0 @I119429@ INDI
+1 NAME Spongiidae //
+2 GIVN Spongiidae
+1 SEX U
+1 OBJE
+2 FILE media/Spongiidae.jpg
+1 FAMC @F119428@
+1 FAMS @F119429@
+1 NOTE Family. Child of Dictyoceratida. NCBI Taxonomy taxid 119429.
+1 SOUR @S1@
+2 PAGE taxid 119429
+0 @I121489@ INDI
+1 NAME Spongia //
+2 GIVN Spongia
+1 SEX U
+1 OBJE
+2 FILE media/Spongia.jpg
+1 FAMC @F119429@
+1 FAMS @F121489@
+1 NOTE Genus. Child of Spongiidae. NCBI Taxonomy taxid 121489.
+1 SOUR @S1@
+2 PAGE taxid 121489
+0 @I252964@ INDI
+1 NAME Commercial sponge /Spongia officinalis/
+2 GIVN Commercial sponge
+2 SURN Spongia officinalis
+1 SEX U
+1 OBJE
+2 FILE media/Spongia_officinalis.jpg
+1 FAMC @F121489@
+1 NOTE Species. Child of Spongia. NCBI Taxonomy taxid 252964.
+1 SOUR @S1@
+2 PAGE taxid 252964
+0 @I33467@ INDI
+1 NAME Priapulida //
+2 GIVN Priapulida
+1 SEX U
+1 OBJE
+2 FILE media/Priapulida.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 33467.
+1 SOUR @S1@
+2 PAGE taxid 33467
+0 @I10190@ INDI
+1 NAME Rotifera //
+2 GIVN Rotifera
+1 SEX U
+1 OBJE
+2 FILE media/Rotifera.jpg
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 10190.
+1 SOUR @S1@
+2 PAGE taxid 10190
+0 @I42241@ INDI
+1 NAME Tardigrada //
+2 GIVN Tardigrada
+1 SEX U
+1 OBJE
+2 FILE media/Tardigrada.png
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 42241.
+1 SOUR @S1@
+2 PAGE taxid 42241
+0 @I1312402@ INDI
+1 NAME Xenacoelomorpha //
+2 GIVN Xenacoelomorpha
+1 SEX U
+1 OBJE
+2 FILE media/Xenacoelomorpha.png
+1 FAMC @F33208@
+1 NOTE Phylum. Child of Animalia. This file does not expand this phylum below the phylum rank. NCBI Taxonomy taxid 1312402.
+1 SOUR @S1@
+2 PAGE taxid 1312402
+0 @F33208@ FAM
+1 HUSB @I33208@
+1 CHIL @I10232@
+1 CHIL @I6340@
+1 CHIL @I6656@
+1 CHIL @I7568@
+1 CHIL @I10205@
+1 CHIL @I10229@
+1 CHIL @I7711@
+1 CHIL @I6073@
+1 CHIL @I10197@
+1 CHIL @I69815@
+1 CHIL @I10215@
+1 CHIL @I7586@
+1 CHIL @I43120@
+1 CHIL @I33313@
+1 CHIL @I66780@
+1 CHIL @I10219@
+1 CHIL @I51516@
+1 CHIL @I310840@
+1 CHIL @I6447@
+1 CHIL @I6231@
+1 CHIL @I33310@
+1 CHIL @I6217@
+1 CHIL @I27563@
+1 CHIL @I33209@
+1 CHIL @I120557@
+1 CHIL @I10226@
+1 CHIL @I6157@
+1 CHIL @I6040@
+1 CHIL @I33467@
+1 CHIL @I10190@
+1 CHIL @I42241@
+1 CHIL @I1312402@
+0 @F7711@ FAM
+1 HUSB @I7711@
+1 CHIL @I186623@
+1 CHIL @I8292@
+1 CHIL @I8782@
+1 CHIL @I7777@
+1 CHIL @I1294634@
+1 CHIL @I40674@
+0 @F40674@ FAM
+1 HUSB @I40674@
+1 CHIL @I91561@
+1 CHIL @I33554@
+1 CHIL @I9443@
+1 CHIL @I9989@
+0 @F9443@ FAM
+1 HUSB @I9443@
+1 CHIL @I9604@
+0 @F9604@ FAM
+1 HUSB @I9604@
+1 CHIL @I9605@
+0 @F9605@ FAM
+1 HUSB @I9605@
+1 CHIL @I9606@
+0 @F33554@ FAM
+1 HUSB @I33554@
+1 CHIL @I9608@
+1 CHIL @I9681@
+0 @F9608@ FAM
+1 HUSB @I9608@
+1 CHIL @I9611@
+0 @F9611@ FAM
+1 HUSB @I9611@
+1 CHIL @I9612@
+0 @F9681@ FAM
+1 HUSB @I9681@
+1 CHIL @I9682@
+0 @F9682@ FAM
+1 HUSB @I9682@
+1 CHIL @I9685@
+0 @F91561@ FAM
+1 HUSB @I91561@
+1 CHIL @I9895@
+1 CHIL @I9726@
+0 @F9895@ FAM
+1 HUSB @I9895@
+1 CHIL @I9903@
+0 @F9903@ FAM
+1 HUSB @I9903@
+1 CHIL @I9913@
+0 @F9726@ FAM
+1 HUSB @I9726@
+1 CHIL @I9738@
+0 @F9738@ FAM
+1 HUSB @I9738@
+1 CHIL @I9739@
+0 @F9989@ FAM
+1 HUSB @I9989@
+1 CHIL @I10066@
+0 @F10066@ FAM
+1 HUSB @I10066@
+1 CHIL @I10088@
+0 @F10088@ FAM
+1 HUSB @I10088@
+1 CHIL @I10090@
+0 @F8782@ FAM
+1 HUSB @I8782@
+1 CHIL @I2558200@
+0 @F2558200@ FAM
+1 HUSB @I2558200@
+1 CHIL @I56259@
+0 @F56259@ FAM
+1 HUSB @I56259@
+1 CHIL @I8968@
+0 @F8968@ FAM
+1 HUSB @I8968@
+1 CHIL @I52644@
+0 @F8292@ FAM
+1 HUSB @I8292@
+1 CHIL @I8342@
+0 @F8342@ FAM
+1 HUSB @I8342@
+1 CHIL @I8397@
+0 @F8397@ FAM
+1 HUSB @I8397@
+1 CHIL @I8399@
+0 @F8399@ FAM
+1 HUSB @I8399@
+1 CHIL @I8407@
+0 @F7777@ FAM
+1 HUSB @I7777@
+1 CHIL @I30496@
+0 @F30496@ FAM
+1 HUSB @I30496@
+1 CHIL @I3681280@
+0 @F3681280@ FAM
+1 HUSB @I3681280@
+1 CHIL @I13396@
+0 @F13396@ FAM
+1 HUSB @I13396@
+1 CHIL @I13397@
+0 @F186623@ FAM
+1 HUSB @I186623@
+1 CHIL @I8006@
+0 @F8006@ FAM
+1 HUSB @I8006@
+1 CHIL @I8015@
+0 @F8015@ FAM
+1 HUSB @I8015@
+1 CHIL @I8028@
+0 @F8028@ FAM
+1 HUSB @I8028@
+1 CHIL @I8030@
+0 @F1294634@ FAM
+1 HUSB @I1294634@
+1 CHIL @I8493@
+0 @F8493@ FAM
+1 HUSB @I8493@
+1 CHIL @I8500@
+0 @F8500@ FAM
+1 HUSB @I8500@
+1 CHIL @I8501@
+0 @F6656@ FAM
+1 HUSB @I6656@
+1 CHIL @I6854@
+1 CHIL @I50557@
+1 CHIL @I6681@
+0 @F50557@ FAM
+1 HUSB @I50557@
+1 CHIL @I7399@
+1 CHIL @I7088@
+0 @F7399@ FAM
+1 HUSB @I7399@
+1 CHIL @I7458@
+0 @F7458@ FAM
+1 HUSB @I7458@
+1 CHIL @I7459@
+0 @F7459@ FAM
+1 HUSB @I7459@
+1 CHIL @I7460@
+0 @F7088@ FAM
+1 HUSB @I7088@
+1 CHIL @I33415@
+0 @F33415@ FAM
+1 HUSB @I33415@
+1 CHIL @I13036@
+0 @F13036@ FAM
+1 HUSB @I13036@
+1 CHIL @I13037@
+0 @F6854@ FAM
+1 HUSB @I6854@
+1 CHIL @I6893@
+0 @F6893@ FAM
+1 HUSB @I6893@
+1 CHIL @I6913@
+0 @F6913@ FAM
+1 HUSB @I6913@
+1 CHIL @I29012@
+0 @F29012@ FAM
+1 HUSB @I29012@
+1 CHIL @I45920@
+0 @F6681@ FAM
+1 HUSB @I6681@
+1 CHIL @I6683@
+0 @F6683@ FAM
+1 HUSB @I6683@
+1 CHIL @I6704@
+0 @F6704@ FAM
+1 HUSB @I6704@
+1 CHIL @I6705@
+0 @F6705@ FAM
+1 HUSB @I6705@
+1 CHIL @I6706@
+0 @F6447@ FAM
+1 HUSB @I6447@
+1 CHIL @I6544@
+1 CHIL @I6605@
+1 CHIL @I6448@
+0 @F6605@ FAM
+1 HUSB @I6605@
+1 CHIL @I6638@
+0 @F6638@ FAM
+1 HUSB @I6638@
+1 CHIL @I6647@
+0 @F6647@ FAM
+1 HUSB @I6647@
+1 CHIL @I6643@
+0 @F6643@ FAM
+1 HUSB @I6643@
+1 CHIL @I6645@
+0 @F6448@ FAM
+1 HUSB @I6448@
+1 CHIL @I6527@
+0 @F6527@ FAM
+1 HUSB @I6527@
+1 CHIL @I6533@
+0 @F6533@ FAM
+1 HUSB @I6533@
+1 CHIL @I6534@
+0 @F6534@ FAM
+1 HUSB @I6534@
+1 CHIL @I6536@
+0 @F6544@ FAM
+1 HUSB @I6544@
+1 CHIL @I6546@
+0 @F6546@ FAM
+1 HUSB @I6546@
+1 CHIL @I6547@
+0 @F6547@ FAM
+1 HUSB @I6547@
+1 CHIL @I6548@
+0 @F6548@ FAM
+1 HUSB @I6548@
+1 CHIL @I6550@
+0 @F6073@ FAM
+1 HUSB @I6073@
+1 CHIL @I6142@
+0 @F6142@ FAM
+1 HUSB @I6142@
+1 CHIL @I6143@
+0 @F6143@ FAM
+1 HUSB @I6143@
+1 CHIL @I37526@
+0 @F37526@ FAM
+1 HUSB @I37526@
+1 CHIL @I6144@
+0 @F6144@ FAM
+1 HUSB @I6144@
+1 CHIL @I6145@
+0 @F7586@ FAM
+1 HUSB @I7586@
+1 CHIL @I7588@
+0 @F7588@ FAM
+1 HUSB @I7588@
+1 CHIL @I7599@
+0 @F7599@ FAM
+1 HUSB @I7599@
+1 CHIL @I7600@
+0 @F7600@ FAM
+1 HUSB @I7600@
+1 CHIL @I7601@
+0 @F7601@ FAM
+1 HUSB @I7601@
+1 CHIL @I7604@
+0 @F6340@ FAM
+1 HUSB @I6340@
+1 CHIL @I42113@
+0 @F42113@ FAM
+1 HUSB @I42113@
+1 CHIL @I2803884@
+0 @F2803884@ FAM
+1 HUSB @I2803884@
+1 CHIL @I6392@
+0 @F6392@ FAM
+1 HUSB @I6392@
+1 CHIL @I6397@
+0 @F6397@ FAM
+1 HUSB @I6397@
+1 CHIL @I6398@
+0 @F6231@ FAM
+1 HUSB @I6231@
+1 CHIL @I119089@
+0 @F119089@ FAM
+1 HUSB @I119089@
+1 CHIL @I6236@
+0 @F6236@ FAM
+1 HUSB @I6236@
+1 CHIL @I6243@
+0 @F6243@ FAM
+1 HUSB @I6243@
+1 CHIL @I6237@
+0 @F6237@ FAM
+1 HUSB @I6237@
+1 CHIL @I6239@
+0 @F6157@ FAM
+1 HUSB @I6157@
+1 CHIL @I6199@
+0 @F6199@ FAM
+1 HUSB @I6199@
+1 CHIL @I6201@
+0 @F6201@ FAM
+1 HUSB @I6201@
+1 CHIL @I6208@
+0 @F6208@ FAM
+1 HUSB @I6208@
+1 CHIL @I6202@
+0 @F6202@ FAM
+1 HUSB @I6202@
+1 CHIL @I6206@
+0 @F6040@ FAM
+1 HUSB @I6040@
+1 CHIL @I6042@
+0 @F6042@ FAM
+1 HUSB @I6042@
+1 CHIL @I119428@
+0 @F119428@ FAM
+1 HUSB @I119428@
+1 CHIL @I119429@
+0 @F119429@ FAM
+1 HUSB @I119429@
+1 CHIL @I121489@
+0 @F121489@ FAM
+1 HUSB @I121489@
+1 CHIL @I252964@
+0 TRLR

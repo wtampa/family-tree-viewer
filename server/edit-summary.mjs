@@ -20,6 +20,12 @@ export function collectPersonIds(kind, body = {}, result = {}, entries = []) {
   if (body.personId) ids.add(body.personId);
   if (kind === "person" && body.id) ids.add(body.id);
   if ((kind === "person" || kind === "relative") && result.id) ids.add(result.id);
+  if (kind === "same-person") {
+    if (body.keepId) ids.add(body.keepId);
+    if (body.absorbId) ids.add(body.absorbId);
+    if (result.keepId) ids.add(result.keepId);
+  }
+  if (kind === "relative" && body.existingId) ids.add(body.existingId);
   if (result.personId) ids.add(result.personId);
   for (const e of entries) if (e.kind === "person" && e.id) ids.add(e.id);
   return [...ids];
@@ -43,7 +49,11 @@ export function summarizeEdit(kind, body = {}, result = {}, entries = [], model 
   if (kind === "relative") {
     const role = body.role || "relative";
     const child = result.id ? who(result.id) : [body.first, body.surname].filter(Boolean).join(" ") || "(unnamed)";
+    if (body.existingId || result.linked) return `Linked ${role} ${child} to ${who(body.personId)}`;
     return `Added ${role} ${child} to ${who(body.personId)}`;
+  }
+  if (kind === "same-person") {
+    return `Kept ${who(body.keepId || result.keepId)} and absorbed ${who(body.absorbId || result.absorbId)}`;
   }
   if (kind === "event") {
     if (body.delete) return `Removed event ${body.id || ""}`.trim();

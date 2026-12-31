@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../lib/api.js";
 import { destRelative, defaultIngestKind, fileExt } from "../lib/media-name.js";
+import Portrait from "./Portrait.jsx";
 
 const EVENT_TYPES = [
   "Birth", "Baptism", "Christening", "Death", "Burial", "Cremation",
@@ -70,12 +71,18 @@ export function IdentityForm({ person, onSave, busy }) {
   );
 }
 
-export function RelativeForm({ person, families, onAdd, busy }) {
+export function RelativeForm({ person, families, model, onAdd, busy }) {
   const [role, setRole] = useState("father");
   const [first, setFirst] = useState("");
   const [surname, setSurname] = useState(person.surname || "");
   const [gender, setGender] = useState("M");
   const [familyId, setFamilyId] = useState(person.families?.[0] || "");
+
+  const query = [first, surname].filter(Boolean).join(" ").trim();
+  const matches = useMemo(() => {
+    if (!model || query.length < 2) return [];
+    return model.search(query, 8).filter((id) => id !== person.id);
+  }, [model, query, person.id]);
 
   const submit = (e) => {
     e.preventDefault();
@@ -83,10 +90,15 @@ export function RelativeForm({ person, families, onAdd, busy }) {
     setFirst("");
   };
 
+  const link = (existingId) => {
+    onAdd({ personId: person.id, role, existingId, familyId: role === "child" ? familyId : undefined });
+    setFirst("");
+  };
+
   return (
     <form className="edit-form" onSubmit={submit}>
       <h4>Add a relative</h4>
-      <p className="muted small">Type what you know. Leave the given name blank if it is unknown — the app will not invent one.</p>
+      <p className="muted small">Type what you know. Leave the given name blank if it is unknown — the app will not invent one. If the person is already in the tree, link that record instead of creating a twin.</p>
       <div className="edit-grid">
         <Field label="Relationship">
           <select value={role} onChange={(e) => {
@@ -121,8 +133,24 @@ export function RelativeForm({ person, families, onAdd, busy }) {
           </Field>
         ) : null}
       </div>
+      {matches.length ? (
+        <div className="match-list">
+          <div className="muted small">Already in the tree</div>
+          {matches.map((id) => {
+            const hit = model.person(id);
+            return (
+              <div className="match-row" key={id}>
+                <Portrait model={model} pid={id} size={28} ring={false} />
+                <span className="chip-name">{hit?.name}</span>
+                <span className="chip-years">{model.years(id)}</span>
+                <button type="button" className="mini" disabled={busy} onClick={() => link(id)}>Link this person</button>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
       <div className="edit-actions">
-        <button type="submit" disabled={busy}>Add relative</button>
+        <button type="submit" disabled={busy}>{matches.length ? "Create new" : "Add relative"}</button>
       </div>
     </form>
   );

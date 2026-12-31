@@ -10,6 +10,7 @@ import { api } from "../lib/api.js";
 import { personStops, uniqueMappedPlaces } from "../lib/places.js";
 import { EventForm, IdentityForm, MediaForm, NoteEditor, NoteForm, RelativeForm } from "./PersonEdit.jsx";
 import { CitationForm } from "./SourceEdit.jsx";
+import SamePerson from "./SamePerson.jsx";
 
 const PlacesMap = lazy(() => import("../views/PlacesMap.jsx"));
 
@@ -85,7 +86,7 @@ function CensusRow({ census, onHoverLink, onLeaveLink }) {
   );
 }
 
-export default function PersonDrawer({ model, pid, hints, links, onLinksChange, onOpen, onClose, onSetRoot, onSetHome, onHoverLink, onLeaveLink, onHintState, onView, relateTo, onRelateTo, editable, editing, onEdit, onIngest }) {
+export default function PersonDrawer({ model, pid, hints, links, onLinksChange, onOpen, onClose, onSetRoot, onSetHome, onHoverLink, onLeaveLink, onHintState, onView, relateTo, onRelateTo, editable, editing, onEdit, onIngest, compare, onCompare, onCancelCompare, sameNameNotice, onKeepBoth, onDismissSameName }) {
   const [tab, setTab] = useState("overview");
   const [busy, setBusy] = useState(false);
   const [eventEdit, setEventEdit] = useState(null);
@@ -103,6 +104,8 @@ export default function PersonDrawer({ model, pid, hints, links, onLinksChange, 
   const census = model.census?.[pid];
   const relateHits = relateQ.trim() ? model.search(relateQ, 8).filter((id) => id !== pid) : [];
   const myHints = useMemo(() => (hints || []).filter((h) => h.personId === pid || h.otherId === pid), [hints, pid]);
+  const dupHint = myHints.find((h) => h.type === "duplicate" && h.otherId && h.state !== "done" && h.state !== "dismissed");
+  const noticeOthers = sameNameNotice?.personId === pid ? (sameNameNotice.others || []) : [];
   const media = model.mediaFor(pid);
   const line = model.lineOf(pid);
   const events = v.all;
@@ -126,13 +129,16 @@ export default function PersonDrawer({ model, pid, hints, links, onLinksChange, 
     id: f.id,
     label: [f.father, f.mother].map((id) => model.person(id)?.name || "unknown").join(" × ") || f.id,
   }));
+  const canEdit = Boolean(editable && editing);
   const save = async (kind, body) => {
-    if (!onEdit) return;
+    if (!canEdit || !onEdit) return;
     setBusy(true);
     try {
       const r = await onEdit(kind, body);
       setEventEdit(null);
       if (kind === "relative" && r?.id) onOpen(r.id);
+    } catch {
+      /* toast is set by the app */
     } finally { setBusy(false); }
   };
 
@@ -171,7 +177,20 @@ export default function PersonDrawer({ model, pid, hints, links, onLinksChange, 
         <button type="button" onClick={() => onView("timeline", pid)}>Timeline</button>
         <button type="button" className="ghost" onClick={() => onSetHome(pid)} title="Make this the home person (kinship + generations are computed from home)">Set as home</button>
         {editable ? <span className="muted small">{editing ? "Editing this person" : "Turn on Edit in the top bar to change the tree"}</span> : null}
+        {canEdit && dupHint && onCompare ? <button type="button" onClick={() => onCompare(pid, dupHint.otherId === pid ? dupHint.personId : dupHint.otherId)}>Same person?</button> : null}
       </div>
+      {noticeOthers.length ? (
+        <div className="drawer-notice">
+          <b>Another record looks like this person.</b>
+          <div className="muted small">{noticeOthers.map((id) => model.person(id)?.name || id).join(" · ")}</div>
+          <div className="edit-actions">
+            <button type="button" className="mini" onClick={() => { onOpen(pid); onRelateTo?.(noticeOthers[0]); }}>Open both</button>
+            {canEdit && onCompare ? <button type="button" className="mini" onClick={() => onCompare(pid, noticeOthers[0])}>Same person?</button> : null}
+            <button type="button" className="mini ghost" onClick={() => onKeepBoth?.(pid, noticeOthers[0])}>Keep both</button>
+            <button type="button" className="mini ghost" onClick={() => onDismissSameName?.()}>Dismiss</button>
+          </div>
+        </div>
+      ) : null}
       <div className="drawer-tabs">
         {[["overview", "Overview"], ["events", `Events ${events.length}`], ["sources", `Sources ${citationIds.length}`], ["media", `Media ${media.length}`], ["resources", "Resources"], ["hints", `Hints ${openHints.length}`]].map(([k, l]) => (
           <button type="button" key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>
@@ -180,10 +199,30 @@ export default function PersonDrawer({ model, pid, hints, links, onLinksChange, 
       <div className="drawer-body">
         {tab === "overview" ? (
           <>
+            {canEdit && compare?.keepId && compare?.otherId && (compare.keepId === pid || compare.otherId === pid) ? (
+              <SamePerson
+                model={model}
+                keepId={compare.keepId}
+                otherId={compare.otherId}
+                busy={busy}
+                canEdit={canEdit}
+                onOpen={onOpen}
+                onCancel={onCancelCompare}
+                onKeep={async (body) => {
+                  if (!canEdit || !onEdit) return;
+                  setBusy(true);
+                  try {
+                    const r = await onEdit("same-person", body);
+                    onCancelCompare?.();
+                    if (r?.keepId) onOpen(r.keepId);
+                  } finally { setBusy(false); }
+                }}
+              />
+            ) : null}
             {editing ? (
               <>
                 <IdentityForm person={p} onSave={(body) => save("person", body)} busy={busy} />
-                <RelativeForm person={p} families={famOptions} onAdd={(body) => save("relative", body)} busy={busy} />
+                <RelativeForm person={p} families={famOptions} model={model} onAdd={(body) => save("relative", body)} busy={busy} />
               </>
             ) : null}
             {p.privateLiving ? (
@@ -278,7 +317,7 @@ export default function PersonDrawer({ model, pid, hints, links, onLinksChange, 
               </section>
             ) : null}
             {openHints.length ? (
-              <section><h4>Top hint</h4><HintCard hint={openHints[0]} model={model} onState={onHintState} onOpenPerson={onOpen} onHoverLink={onHoverLink} onLeaveLink={onLeaveLink} compact /></section>
+              <section><h4>Top hint</h4><HintCard hint={openHints[0]} model={model} onState={onHintState} onOpenPerson={onOpen} onCompare={canEdit ? onCompare : null} onHoverLink={onHoverLink} onLeaveLink={onLeaveLink} compact /></section>
             ) : null}
           </>
         ) : null}
@@ -402,7 +441,7 @@ export default function PersonDrawer({ model, pid, hints, links, onLinksChange, 
 
         {tab === "hints" ? (
           <div className="hint-list">
-            {myHints.length ? myHints.map((h) => <HintCard key={h.id} hint={h} model={model} onState={onHintState} onOpenPerson={onOpen} onHoverLink={onHoverLink} onLeaveLink={onLeaveLink} compact />) : <div className="muted">No hints. This person is well documented.</div>}
+            {myHints.length ? myHints.map((h) => <HintCard key={h.id} hint={h} model={model} onState={onHintState} onOpenPerson={onOpen} onCompare={canEdit ? onCompare : null} onHoverLink={onHoverLink} onLeaveLink={onLeaveLink} compact />) : <div className="muted">No hints. This person is well documented.</div>}
           </div>
         ) : null}
       </div>

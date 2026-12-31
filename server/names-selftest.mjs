@@ -43,49 +43,49 @@ export function selftestNames() {
   let n = 0;
   const ok = (cond, msg) => { n += 1; assert(cond, msg); };
 
-  ok(fold("García") === "garcia", "accent fold");
-  ok(fold("de la Torre") === "de la torre", "particle fold");
-  ok(compact("de la Torre") === "delatorre", "compact particle");
+  ok(fold("Ejémplo") === "ejemplo", "accent fold");
+  ok(fold("de la Prueba") === "de la prueba", "particle fold");
+  ok(compact("de la Prueba") === "delaprueba", "compact particle");
 
-  const units = surnameUnits("de la Torre y García");
-  ok(units.length === 2 && units[0] === "de la Torre" && units[1] === "García", `units: ${JSON.stringify(units)}`);
-  ok(surnameUnits("García-López").join("|") === "García|López", "hyphen splits");
+  const units = surnameUnits("de la Prueba y Ejémplo");
+  ok(units.length === 2 && units[0] === "de la Prueba" && units[1] === "Ejémplo", `units: ${JSON.stringify(units)}`);
+  ok(surnameUnits("Ejémplo-Muéstra").join("|") === "Ejémplo|Muéstra", "hyphen splits");
   ok(surnameUnits("Delgado")[0] === "Delgado", "do not strip inside Delgado");
 
-  const torre = person({ first: "María", surname: "de la Torre", prefix: "de la", surnames: [{ value: "Torre", prefix: "de la", connector: "", prim: true }] });
-  ok(torre.name === "María de la Torre", "display stays Gramps");
-  ok(surnameCores(torre).includes("torre"), "core strips de la");
-  ok(scoreNameQuery("torre", torre) > 0, "search Torre");
-  ok(scoreNameQuery("dela torre", torre) > 0, "search dela torre");
-  ok(scoreNameQuery("delatorre", torre) > 0, "search delatorre");
-  ok(scoreNameQuery("garcia", torre) === 0, "unrelated surname misses");
-  ok(visibleAliases(torre).some((a) => /torre/i.test(a) && !/^de la /i.test(a)), "visible stripped particle");
-  ok(!visibleAliases(torre).includes(torre.name), "visible list does not repeat display");
+  const prueba = person({ first: "María", surname: "de la Prueba", prefix: "de la", surnames: [{ value: "Prueba", prefix: "de la", connector: "", prim: true }] });
+  ok(prueba.name === "María de la Prueba", "display stays Gramps");
+  ok(surnameCores(prueba).includes("prueba"), "core strips de la");
+  ok(scoreNameQuery("prueba", prueba) > 0, "search Prueba");
+  ok(scoreNameQuery("dela prueba", prueba) > 0, "search dela prueba");
+  ok(scoreNameQuery("delaprueba", prueba) > 0, "search delaprueba");
+  ok(scoreNameQuery("ejemplo", prueba) === 0, "unrelated surname misses");
+  ok(visibleAliases(prueba).some((a) => /prueba/i.test(a) && !/^de la /i.test(a)), "visible stripped particle");
+  ok(!visibleAliases(prueba).includes(prueba.name), "visible list does not repeat display");
 
-  const two = person({ first: "Juan", surname: "García López" });
-  ok(scoreNameQuery("lopez garcia", two) > 0, "apellido order swap");
-  ok(scoreNameQuery("García López", two) > 0, "accented query");
-  ok(scoreNameQuery("juan garcia-lopez", two) > 0, "hyphen query");
-  ok(visibleAliases(two).some((a) => /López García|Lopez Garcia/i.test(a)), "visible order swap");
+  const two = person({ first: "Juan", surname: "Ejémplo Muéstra" });
+  ok(scoreNameQuery("muestra ejemplo", two) > 0, "apellido order swap");
+  ok(scoreNameQuery("Ejémplo Muéstra", two) > 0, "accented query");
+  ok(scoreNameQuery("juan ejemplo-muestra", two) > 0, "hyphen query");
+  ok(visibleAliases(two).some((a) => /Muéstra Ejémplo|Muestra Ejemplo/i.test(a)), "visible order swap");
 
-  const hyphen = person({ first: "Juan", surname: "García-López" });
+  const hyphen = person({ first: "Juan", surname: "Ejémplo-Muéstra" });
   ok(namesLikelySame(two, hyphen), "hyphen vs space are the same person");
-  ok(namesLikelySame(person({ first: "Juan", surname: "de la Torre" }), person({ first: "Juan", surname: "Torre" })), "particle vs stripped");
-  ok(namesLikelySame(person({ first: "María", surname: "García López" }), person({ first: "Maria", surname: "Lopez Garcia" })), "accent + order");
-  ok(!namesLikelySame(person({ first: "Juan", surname: "García" }), person({ first: "Juan", surname: "García López" })), "one vs two surnames stay distinct");
+  ok(namesLikelySame(person({ first: "Juan", surname: "de la Prueba" }), person({ first: "Juan", surname: "Prueba" })), "particle vs stripped");
+  ok(namesLikelySame(person({ first: "María", surname: "Ejémplo Muéstra" }), person({ first: "Maria", surname: "Muestra Ejemplo" })), "accent + order");
+  ok(!namesLikelySame(person({ first: "Juan", surname: "Ejémplo" }), person({ first: "Juan", surname: "Ejémplo Muéstra" })), "one vs two surnames stay distinct");
 
-  const keys = identityKeys(person({ first: "Juan", surname: "de la Torre" }));
-  ok(keys.some((k) => k.startsWith("torre|")), `identity uses core: ${keys}`);
+  const keys = identityKeys(person({ first: "Juan", surname: "de la Prueba" }));
+  ok(keys.some((k) => k.startsWith("prueba|")), `identity uses core: ${keys}`);
 
-  const packed = packPerson(torre);
-  ok(packed.aliases.includes("maria de la torre"), "alias indexes folded display");
-  ok(packed.compactAliases.includes("delatorre"), "compact indexed");
+  const packed = packPerson(prueba);
+  ok(packed.aliases.includes("maria de la prueba"), "alias indexes folded display");
+  ok(packed.compactAliases.includes("delaprueba"), "compact indexed");
   ok(!packed.firsts.includes("pedro"), "does not invent a given name");
 
-  ok(!matchedAlias(torre, "torre"), "no via when the printed name already contains the query");
-  ok(!matchedAlias(torre, "maria de la torre"), "no via when query is the printed name");
-  ok(matchedAlias(torre, "delatorre"), "via when the compact particle form is typed");
-  ok(matchedAlias(two, "lopez garcia"), "via on apellido swap");
+  ok(!matchedAlias(prueba, "prueba"), "no via when the printed name already contains the query");
+  ok(!matchedAlias(prueba, "maria de la prueba"), "no via when query is the printed name");
+  ok(matchedAlias(prueba, "delaprueba"), "via when the compact particle form is typed");
+  ok(matchedAlias(two, "muestra ejemplo"), "via on apellido swap");
 
   return { ok: true, tests: n };
 }

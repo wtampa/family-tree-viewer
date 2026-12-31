@@ -62,17 +62,20 @@ Confirm these are **ignored** (FAIL if any would be added):
 | `settings.json` | `personalRoot`, home person IDs |
 | `links.json` | URLs and local paths tied to people |
 | `hints-state.json` | Research notes |
+| `distinct-pairs.json` | People marked as distinct (not duplicates) |
 | `media-map.json` | Local file paths |
+| `*.db`, `*.db-wal`, `*.db-shm` | Local SQLite tree databases |
+| `AGENTS.md` | Local Cursor rules (machine paths, hung-chat IDs) |
 | `notes/` | Local work logs; may name people |
-| `.cache/` | Logs, OG cache |
+| `.cache/`, `.cache/share/` | Logs, OG cache, local share-pack staging |
 | `node_modules/`, `dist/`, `*.log` | Build junk |
-| `sample/**/*.gramps`, other `sample/**/*.ged`, `sample/**/media/` | Fetched binaries; queen is large. The three fan GEDCOMs and `sample/fixtures/*.ged` are tracked on purpose |
+| `sample/**/*.gramps`, other `sample/**/*.ged`, `sample/**/media/` | Fetched binaries; queen is large. The three fan GEDCOMs, `sample/animalia/Animalia.ged`, `sample/colognes/Colognes.ged`, and `sample/fixtures/*.ged` are tracked on purpose |
 | Any path under the research library (`data/data.gramps`, portraits, `00_Data_In`) | Private tree |
 
-Confirm these **are** committable: `src/`, `server/`, `server.mjs`, `package.json`, `package-lock.json`, `LICENSE`, `README.md`, `QAQC.md`, `CONTRIBUTING.md`, `start.sh`, `sample/catalog.json`, `sample/README.md`, `sample/queen/LICENSE`, `sample/queen/UPSTREAM.md`, `settings.example.json` (no real path required), `sample/simpsons/Simpsons.ged`, `sample/ducktales/DuckTales.ged`, `sample/harry-potter/HarryPotter.ged`, `sample/fixtures/ancestry-style.ged`, `sample/fixtures/ancestry-style-utf16.ged`.
+Confirm these **are** committable: `src/`, `server/`, `server.mjs`, `package.json`, `package-lock.json`, `LICENSE`, `README.md`, `QAQC.md`, `CONTRIBUTING.md`, `start.sh`, `sample/catalog.json`, `sample/README.md`, `sample/queen/LICENSE`, `sample/queen/UPSTREAM.md`, `settings.example.json` (no real path required), `sample/simpsons/Simpsons.ged`, `sample/ducktales/DuckTales.ged`, `sample/harry-potter/HarryPotter.ged`, `sample/animalia/Animalia.ged`, `sample/colognes/Colognes.ged`, `sample/*/portraits.json`, `sample/fixtures/ancestry-style.ged`, `sample/fixtures/ancestry-style-utf16.ged`.
 
 ```bash
-git check-ignore -v settings.json notes/INDEX.md sample/queen/queen.gramps
+git check-ignore -v settings.json links.json hints-state.json media-map.json distinct-pairs.json AGENTS.md notes/INDEX.md sample/queen/queen.gramps
 ```
 
 Each must print an ignore rule. Missing rule = **FAIL**.
@@ -161,7 +164,7 @@ Re-run this section after any feature work.
 
 | Rule | FAIL if |
 | --- | --- |
-| Read-only tree | Code writes the `.gramps` / `.ged` file |
+| Read-only source archives & samples | Code writes `.gramps` / `.ged` source files or sample trees (My tree edits write only to SQLite `{personalRoot}/data/tree.db`, with new timestamped exports) |
 | No invented people | Hints or UI invent a given name or a parent | `npm run check` prints `invented ???` > 0 or `invented-name mentions` > 0 |
 | Unknown stays unknown | Placeholders become “real” people |
 | Two-folder layout | New app scaffolded under the research library |

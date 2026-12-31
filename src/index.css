@@ -118,6 +118,20 @@ button:disabled { opacity: 0.55; cursor: default; }
 button.danger { color: #ffc4c9; border-color: rgba(255, 95, 109, 0.45); }
 @media (max-width: 720px) { .edit-grid { grid-template-columns: 1fr; } }
 .privacy-note { margin: 0 0 12px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 211, 77, 0.08); border: 1px solid rgba(255, 211, 77, 0.22); color: #e8d9a0; font-size: 12.5px; }
+.drawer-notice { margin: 0 14px 10px; padding: 8px 10px; border-radius: 10px; background: rgba(139, 255, 154, 0.08); border: 1px solid rgba(139, 255, 154, 0.28); font-size: 12.5px; }
+.match-list { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.match-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 10px; background: rgba(255, 255, 255, 0.035); }
+.match-row .chip-name { flex: 1; min-width: 0; }
+.compare-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.compare-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.compare-row { display: grid; grid-template-columns: 72px 1fr 1fr; gap: 6px; align-items: start; font-size: 12.5px; }
+.compare-row label { display: flex; gap: 6px; align-items: flex-start; }
+.compare-checks { margin: 8px 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }
+.compare-checks h5 { margin: 0 0 4px; }
+.pedigree-strip { margin: 0 0 16px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255, 255, 255, 0.03); }
+.pedigree-strip h3 { margin: 0 0 6px; font-size: 15px; }
+.pedigree-table { margin: 8px 0; }
+.pedigree-work { display: flex; flex-direction: column; max-height: 220px; overflow: auto; }
 .crumbs { display: flex; gap: 6px; align-items: center; padding: 6px 14px; flex: none; border-bottom: 1px solid var(--border); background: rgba(10, 13, 22, 0.5); overflow-x: auto; white-space: nowrap; }
 .crumb { padding: 2px 10px; font-size: 12px; border-radius: 20px; color: var(--muted); background: transparent; }
 .crumb.on { color: var(--text); border-color: rgba(61, 214, 255, 0.4); }

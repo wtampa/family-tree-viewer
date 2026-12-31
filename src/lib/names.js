@@ -54,7 +54,7 @@ function leadingParticleLength(foldedTokens) {
   return 0;
 }
 
-/** Split a surname string into units: "de la Torre y García" → ["de la Torre", "García"]. */
+/** Split a surname string into units: "de la Prueba y Ejémplo" → ["de la Prueba", "Ejémplo"]. */
 export function surnameUnits(surname) {
   const raw = String(surname || "").trim();
   if (!raw) return [];

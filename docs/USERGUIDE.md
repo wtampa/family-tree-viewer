@@ -49,6 +49,8 @@ If a local personal file is present, **My tree (local)** is first in the list. U
 | Ingalls (1880) | Tiny census teaching file |
 | royal92 | Large public-domain GEDCOM |
 | The Simpsons, Duck family, Harry Potter | Small fan GEDCOMs shipped in the repository. Portraits: `npm run fetch-portraits` |
+| Animal kingdom | Kingdom ranks as a teaching tree. Descendants, slider 6. Portraits: `npm run fetch-portraits -- animalia` |
+| Men's cologne map | Smell families, not a blood tree. Descendants, slider 4. Portraits: `npm run fetch-portraits -- colognes` |
 | Westeros kings | GenoPro public tree, fetched by `fetch-samples` |
 
 Queen portraits and text excerpts are [CC BY-SA 4.0](https://github.com/DavidMStraub/gramps-web-example-tree-queen). Fan-tree pictures are not in the repo. See `sample/README.md`.
@@ -155,6 +157,7 @@ The Gramps / GEDCOM file is never written. Anything the app remembers sits next 
 | `settings.json` | `personalRoot`, active tree, home person per tree, living-privacy per tree |
 | `links.json` | Resource URLs you attach to a person |
 | `hints-state.json` | Hint id → open / pinned / done / dismissed |
+| `distinct-pairs.json` | Person-id pairs you marked **Keep both** after a same-name check |
 | `media-map.json` | Optional media-id → file path override |
 | `.cache/previews.json` | Link preview (Open Graph) cache |
 
@@ -162,7 +165,11 @@ Copy `settings.example.json` to `settings.json` for a blank starting point. Neve
 
 ## Hints (what they will and will not do)
 
-Person confidence is 0–100 from weighted citations. The engine suggests record *classes* (brick wall, missing vitals, uncited events, possible duplicates). It does **not** invent a given name or invent a parent.
+Person confidence is 0–100 from weighted citations. The engine suggests record *classes* (brick wall, missing vitals, uncited events, possible duplicates, and a few extra conflicts). It does **not** invent a given name or invent a parent.
+
+On **Hints**, a **Home pedigree** strip lists each generation from home: slots filled vs 2^g, people missing a birth or death, and uncited vitals. That is a work list, not a chart.
+
+Possible-duplicate hints have **Compare**, which opens **Same person?** Extra conflict hints (only when the tree actually has the problem): a child linked to two parent families; two Death events with different years; a mother recorded as dying before the child’s birth; no death recorded and the person would be older than 110. An estimated birth may appear in the hint text; it is never written as a date. Each of those still asks you to re-check sources.
 
 On the Hints view you can filter by type, scope (direct ancestors of home vs everyone), and status. **Recompute** runs the engine again after you change the local tree. **Export log** writes the current pinned hints (optionally plus open ancestor hints) to a markdown file in `research/hint-log/` for a local tree, or `.cache/hint-log/` for a sample. `data.gramps` is not touched.
 
@@ -171,6 +178,9 @@ On the Hints view you can filter by type, scope (direct ancestors of home vs eve
 1. Pick **My tree (local)**. First load imports `data/data.gramps` into `data/tree.db` if needed.
 2. Click **Edit** in the top bar (sample trees have no Edit button).
 3. Open a person. Change names, add a parent/spouse/child, add events and notes, attach citations.
+   - **Add a relative:** as you type a name, matching people already in the tree appear. **Link this person** attaches that existing ID. **Create new** keeps a blank given name when you leave it blank. The app refuses a link that would make someone their own parent, spouse, or descendant.
+   - After you save names or add a relative, if another record looks like the same person, the drawer says so. **Open both**, **Same person?**, or **Keep both**. Keep both is stored in `distinct-pairs.json`, not in `tree.db`. The save is not blocked.
+   - **Same person?** (from a duplicate hint’s **Compare**, or from the person drawer) keeps one ID. Pick names, gender, and vital dates when they differ. Tick other events, citations, notes, and media to carry over. Family links move onto the kept ID. Undo restores both IDs. Spouses, and a person with their own ancestor, cannot be combined.
 4. **Media** tab: **Choose files…** (or drop them on the box). The file is copied immediately — portrait to `sources/portraits/{id}_{name}.jpg`, document/PDF to `sources/people/{id}_{name}/`. The original stays where it was. Nothing is sent to the internet. If copy fails with “unknown api”, close Family Tree and open it again from the desktop icon. You can still pick a file already in the research folder. The first image is the portrait (Hive / chips); **Set as portrait** moves another one to the front. **Detach** removes the link (the copied file stays).
 5. **Undo** reverses the last saved change. The **History** view (key `9`) keeps a diary of every save; undo marks a row undone instead of deleting it. **Export log** on History writes markdown to `research/edit-log/`.
 6. **Export XML** writes a new timestamped Gramps file under `data/exports/` — it will not overwrite `data.gramps`. **Export GEDCOM** writes a `.ged` you can import on Ancestry (Tree Settings → Import). Ancestry will not receive local photos; add those on Ancestry after import if you need them there.

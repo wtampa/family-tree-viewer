@@ -14,6 +14,7 @@ import { selftestConfidence } from "./confidence-selftest.mjs";
 import { selftestHintLinks } from "./hints-link-selftest.mjs";
 import { selftestGedcom } from "./gedcom-selftest.mjs";
 import { selftestChartData } from "./chart-data-selftest.mjs";
+import { selftestDesk } from "./desk-selftest.mjs";
 import { surnameCores, visibleAliases } from "../src/lib/names.js";
 import { allEntries, entryById, resolveTreePath, treeFileExists, loadTreeFile, pickHomeId, hasPersonalTree, personalEntry } from "./trees.mjs";
 
@@ -201,6 +202,13 @@ try {
   console.log("chart-data selftest", r.tests, "ok");
 } catch (e) {
   console.error("FAIL chart-data selftest", e.message);
+  process.exit(1);
+}
+try {
+  const r = selftestDesk();
+  console.log("desk selftest", r.tests, "ok");
+} catch (e) {
+  console.error("FAIL desk selftest", e.message);
   process.exit(1);
 }
 

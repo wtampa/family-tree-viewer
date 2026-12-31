@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import HintCard, { HINT_LABEL } from "../components/HintCard.jsx";
+import PedigreeStrip from "../components/PedigreeStrip.jsx";
 import { HINT_COLORS } from "../lib/color.js";
 import { api } from "../lib/api.js";
 
-export default function HintsView({ model, hints, total, scope, onScope, loading, onState, onOpen, onHoverLink, onLeaveLink, onRefresh, onToast }) {
+export default function HintsView({ model, hints, total, scope, onScope, loading, onState, onOpen, onCompare, onHoverLink, onLeaveLink, onRefresh, onToast }) {
   const [types, setTypes] = useState(() => new Set(Object.keys(HINT_LABEL)));
   const [status, setStatus] = useState("open"); // open | pinned | done | dismissed | all
   const [q, setQ] = useState("");
@@ -86,6 +87,7 @@ export default function HintsView({ model, hints, total, scope, onScope, loading
         </div>
       </div>
       {exportMsg ? <div className="muted small export-msg">{exportMsg}</div> : null}
+      <PedigreeStrip model={model} onOpen={onOpen} />
       <div className="type-chips">
         {Object.entries(HINT_LABEL).map(([t, l]) => (
           <button type="button" key={t} className={`tchip ${types.has(t) ? "on" : ""}`} style={{ "--accent": HINT_COLORS[t] }} onClick={() => toggle(t)} onDoubleClick={() => only(t)} title="Click to toggle · double-click for only this type">
@@ -95,7 +97,7 @@ export default function HintsView({ model, hints, total, scope, onScope, loading
         <button type="button" className="tchip" onClick={all}>all</button>
       </div>
       <div className="hint-grid">
-        {list.slice(0, limit).map((h, i) => <HintCard key={h.id} hint={h} model={model} onState={onState} onOpenPerson={onOpen} onHoverLink={onHoverLink} onLeaveLink={onLeaveLink} compact={i > 2} />)}
+        {list.slice(0, limit).map((h, i) => <HintCard key={h.id} hint={h} model={model} onState={onState} onOpenPerson={onOpen} onCompare={onCompare} onHoverLink={onHoverLink} onLeaveLink={onLeaveLink} compact={i > 2} />)}
         {list.length > limit ? <button type="button" className="more" onClick={() => setLimit((l) => l + 60)}>Show {Math.min(60, list.length - limit)} more</button> : null}
         {!list.length && !loading ? <div className="muted">Nothing here. Change the filters or recompute.</div> : null}
       </div>

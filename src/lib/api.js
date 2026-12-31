@@ -29,6 +29,7 @@ export const api = {
   tree: () => get("/api/tree"),
   hints: (scope = "ancestors") => get(`/api/hints?scope=${encodeURIComponent(scope)}`),
   setHintState: (id, state, note) => post("/api/hints-state", { id, state, note }),
+  keepBoth: (a, b) => post("/api/distinct-pairs", { a, b }),
   exportHints: (opts) => post("/api/hints-export", opts || {}),
   links: () => get("/api/links"),
   addLink: (personId, add) => post("/api/links", { personId, add }),

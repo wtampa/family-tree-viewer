@@ -15,7 +15,7 @@ export const HINT_LABEL = {
   duplicate: "Possible duplicate",
 };
 
-export default function HintCard({ hint, model, onState, onOpenPerson, onHoverLink, onLeaveLink, compact = false }) {
+export default function HintCard({ hint, model, onState, onOpenPerson, onCompare, onHoverLink, onLeaveLink, compact = false }) {
   const [open, setOpen] = useState(!compact);
   const color = HINT_COLORS[hint.type] || "#9aa3c7";
   const p = model.person(hint.personId);
@@ -47,6 +47,7 @@ export default function HintCard({ hint, model, onState, onOpenPerson, onHoverLi
           <div className="hint-actions">
             {p ? <button type="button" className="mini" onClick={() => onOpenPerson?.(hint.personId)}>Open {p.first || p.name}</button> : null}
             {hint.otherId ? <button type="button" className="mini" onClick={() => onOpenPerson?.(hint.otherId)}>Open other</button> : null}
+            {hint.type === "duplicate" && hint.otherId && onCompare ? <button type="button" className="mini" onClick={() => onCompare(hint.personId, hint.otherId)}>Compare</button> : null}
             <span className="spacer" />
             <button type="button" className={`mini ${hint.state === "pinned" ? "on" : ""}`} onClick={() => set(hint.state === "pinned" ? "open" : "pinned")}>{hint.state === "pinned" ? "Unpin" : "Pin"}</button>
             <button type="button" className={`mini ${hint.state === "done" ? "on" : ""}`} onClick={() => set(hint.state === "done" ? "open" : "done")}>{hint.state === "done" ? "Reopen" : "Done"}</button>

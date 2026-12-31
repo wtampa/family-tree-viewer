@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build GitHub Release zips for the fan-tree GEDCOMs.
+ * Build GitHub Release zips for the tracked sample GEDCOMs.
  * No images. Output: .cache/release/<id>.zip
  */
 import fs from "node:fs";
@@ -39,6 +39,24 @@ Character portraits are not in this zip. Run: npm run fetch-portraits -- ducktal
 Names and relationships are from the published books. This is not a Warner Bros. product.
 The file is a 2007 Family Tree Maker export used here as a demo. Character portraits are not in this zip.
 Run: npm run fetch-portraits -- harry-potter
+`,
+  },
+  {
+    id: "animalia",
+    dir: "animalia",
+    ged: "Animalia.ged",
+    readme: `Animal kingdom — demo GEDCOM
+Taxon names and parent links are a teaching subset of kingdom Animalia from NCBI Taxonomy. This is not a complete classification.
+Photos are not in this zip. Run: npm run fetch-portraits -- animalia
+`,
+  },
+  {
+    id: "colognes",
+    dir: "colognes",
+    ged: "Colognes.ged",
+    readme: `Men's cologne map — demo GEDCOM
+Bottle names and launch years are public product facts. Parent links are scent relationships, not blood. This is not a house advertisement.
+Bottle photos are not in this zip. Run: npm run fetch-portraits -- colognes
 `,
   },
 ];

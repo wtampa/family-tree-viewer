@@ -41,6 +41,7 @@ const HOST = "127.0.0.1";
 const SETTINGS_FILE = path.join(__dirname, "settings.json");
 const LINKS_FILE = path.join(__dirname, "links.json");
 const HINTS_STATE_FILE = path.join(__dirname, "hints-state.json");
+const DISTINCT_PAIRS_FILE = path.join(__dirname, "distinct-pairs.json");
 const MEDIA_MAP_FILE = path.join(__dirname, "media-map.json");
 const PREVIEW_CACHE = path.join(CACHE_DIR, "previews.json");
 
@@ -86,6 +87,17 @@ function writeJson(file, data) {
   fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
   fs.renameSync(tmp, file);
 }
+function pairKey(a, b) {
+  return [String(a || ""), String(b || "")].sort().join("|");
+}
+function readDistinctPairs() {
+  const raw = readJson(DISTINCT_PAIRS_FILE, { pairs: [] });
+  const pairs = Array.isArray(raw) ? raw : (raw.pairs || []);
+  return [...new Set(pairs.map((p) => String(p)).filter((p) => p.includes("|")))];
+}
+function writeDistinctPairs(pairs) {
+  writeJson(DISTINCT_PAIRS_FILE, { pairs: [...new Set(pairs)] });
+}
 function inside(root, file) {
   const r = path.resolve(root);
   const f = path.resolve(file);
@@ -123,7 +135,7 @@ function abs(p) {
   return path.join(PROJECT_ROOT(), p);
 }
 
-const SIDECAR_NAMES = new Set(["settings.json", "links.json", "hints-state.json", "media-map.json"]);
+const SIDECAR_NAMES = new Set(["settings.json", "links.json", "hints-state.json", "media-map.json", "distinct-pairs.json"]);
 const BLOCKED_EXT = new Set([".db", ".db-wal", ".db-shm", ".gramps", ".ged", ".gedcom", ".tmp"]);
 
 function relUnder(root, file) {
@@ -323,6 +335,7 @@ function cachedHints(c, s) {
     openWallsFile: s.openWallsFile ? abs(s.openWallsFile) : "",
     state: readJson(HINTS_STATE_FILE, {}),
     researchRoot: s.treeId === "personal" ? projectRoot() : "",
+    distinctPairs: readDistinctPairs(),
   });
   return c.hints;
 }
@@ -366,6 +379,7 @@ function treePayload() {
     links: view.links,
     census: view.census,
     hintBadge: hintBadgeCount(publicHints(c, s)),
+    distinctPairs: readDistinctPairs(),
   };
 }
 
@@ -515,6 +529,22 @@ async function handleApi(req, res, url) {
       return send(res, 200, readJson(HINTS_STATE_FILE, {}));
     }
 
+    if (p === "/api/distinct-pairs") {
+      if (req.method === "POST") {
+        const body = await readBody(req);
+        const a = body.a || body.keepId;
+        const b = body.b || body.otherId;
+        if (!a || !b || a === b) return send(res, 400, { error: "two person ids required" });
+        const pairs = readDistinctPairs();
+        const key = pairKey(a, b);
+        if (!pairs.includes(key)) pairs.push(key);
+        writeDistinctPairs(pairs);
+        if (cache) cache.hints = null;
+        return send(res, 200, { pairs });
+      }
+      return send(res, 200, { pairs: readDistinctPairs() });
+    }
+
     if (p === "/api/links") {
       if (req.method === "POST") {
         const body = await readBody(req); // { personId, add: {url|path,label,kind} } | { personId, remove: index } | { personId, links: [...] }
@@ -656,6 +686,17 @@ async function handleApi(req, res, url) {
       let result;
       try { result = applyEdit(db, (ctx) => dispatchEdit(kind, body, ctx), { kind, body }); }
       finally { db.close(); }
+      if (kind === "same-person" && result?.keepId && result?.absorbId) {
+        const cur = readJson(SETTINGS_FILE, {});
+        const treeId = settings().treeId;
+        let dirty = false;
+        if (cur.homeId === result.absorbId) { cur.homeId = result.keepId; dirty = true; }
+        if (cur.homeByTree?.[treeId] === result.absorbId) {
+          cur.homeByTree = { ...(cur.homeByTree || {}), [treeId]: result.keepId };
+          dirty = true;
+        }
+        if (dirty) writeJson(SETTINGS_FILE, cur);
+      }
       cache = { key: "", model: null, confidence: null, media: null, version: 0, error: "" };
       loadModel(true);
       return send(res, 200, { ok: true, ...result, version: cache.version, canUndo: true });

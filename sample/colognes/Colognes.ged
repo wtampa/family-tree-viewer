@@ -1,0 +1,1360 @@
+0 HEAD
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 SOUR FamilyTree
+2 NAME Men's cologne smell map
+1 NOTE A teaching map of widely sold men's fragrances. Parent links are scent relationships, not blood. Launch years and comparisons are in each NOTE.
+0 @S1@ SOUR
+1 TITL Scent map, not a pedigree
+1 AUTH Family Tree demo
+1 NOTE Launch years follow the widely cited first release of each bottle. A parent link means the smell sits under that style.
+0 @I1@ INDI
+1 NAME Cologne map
+1 SEX U
+1 FAMS @F63@
+1 NOTE A smell map of widely sold men's fragrances. A parent link means the scent sits under that style. It is not a blood relationship, and it is not a claim that one house copied another.
+2 CONT 
+2 CONT Open Descendants and set the slider to 4. The first row is the scent family, then the subfamily, then the bottle that defined the style, then the flankers and cousins.
+2 CONT 
+2 CONT Blue (Bleu de Chanel, Sauvage, Y) is a different trunk from the older aquatics (Cool Water, Acqua di Gio). They share freshness and not the same materials. Ambroxan blues are their own branch under blue.
+2 CONT 
+2 CONT EDT, EDP, and Parfum are separate people when the concentration changes the smell. Years are launch years.
+2 CONT 
+2 CONT The hint list will ask for a birth and a death. These records are bottles, so those facts stay blank on purpose.
+2 CONT 
+2 CONT If you like this, try that:
+2 CONT 1. Sauvage EDT, then Prada Luna Rossa Carbon (drier lavender and metal) or Bleu de Chanel EDT (incense and sandalwood, less ambroxan).
+2 CONT 2. Sauvage Elixir, then Spicebomb EDT (pepper and tobacco, without the licorice and heavy lavender).
+2 CONT 3. Bleu de Chanel EDP, then Terre d'Hermès EDT (bitter orange and flint, less incense).
+2 CONT 4. Acqua di Gio EDT, then Profondo (more aromatic and mineral) or Cool Water (minty 1980s water, not the same sea).
+2 CONT 5. Aventus, then Club de Nuit Intense Man (smokier, less smooth) or Montblanc Explorer (less pineapple, more vetiver).
+2 CONT 6. Dior Homme Intense, then Prada L'Homme (cleaner powder, less cocoa) or Valentino Uomo Intense (sweeter iris leather).
+2 CONT 7. Le Male EDT, then Ultra Male (pear candy; the mint leaves) or Brut (lavender without the vanilla).
+2 CONT 8. 1 Million, then Stronger With You Intensely (toffee, less rose and leather) or Spicebomb Extreme (tobacco, less candy).
+2 CONT 9. Tuscan Leather, then Ombré Leather (less raspberry) or Rasasi La Yuqawam (rougher raspberry leather, much cheaper).
+2 CONT 10. Polo, then Grey Flannel (soapy violet, less pine and tobacco) or Aramis (herbal leather). Polo Blue is not this jump.
+1 SOUR @S1@
+0 @I2@ INDI
+1 NAME Blue / fresh aromatic
+1 SEX U
+1 FAMS @F6@
+1 FAMC @F63@
+1 NOTE Fresh woody-aromatic colognes sold as blue. Two smells live here. Chanel blue is citrus, incense, and sandalwood. The later branch is pepper, lavender, and ambroxan, a dry mineral musk. They share a fresh opening and a woody drydown. They do not smell like one bottle. Older seawater colognes are the aquatic trunk, not this one.
+1 SOUR @S1@
+0 @I3@ INDI
+1 NAME Ambroxan blues
+1 SEX U
+1 FAMS @F3@
+1 FAMC @F6@
+1 NOTE The post-2015 branch. Ambroxan replaces the oakmoss of a classic fougère. Lavender and pepper are the skeleton, so the structure is an aromatic fougère wearing a blue name. Sauvage EDT is the bottle that fixed the style.
+1 SOUR @S1@
+0 @I4@ INDI
+1 NAME Dior Sauvage EDT
+1 SEX U
+1 FAMS @F1@
+1 FAMC @F3@
+1 NOTE Style parent of the ambroxan blues. Dior, 2015, eau de toilette.
+2 CONT Bergamot, Sichuan pepper, lavender, and ambroxan. Sharp, dry, and metallic, with a shower-fresh opening.
+2 CONT The EDP sweetens it. The Parfum rounds it with sandalwood. The Elixir leaves most of the citrus behind.
+2 CONT Maison Alhambra Salvo is the affordable cousin of this EDT: same bergamot-pepper-ambroxan idea, rougher and a little sweeter. There is no equally famous dupe that matches it the way Club de Nuit matches Aventus.
+1 SOUR @S1@
+0 @I5@ INDI
+1 NAME Dior Sauvage EDP
+1 SEX U
+1 FAMC @F1@
+1 NOTE Flanker. Dior, 2018, eau de parfum.
+2 CONT The EDT skeleton with more vanilla, amber, and a thicker ambroxan. Less sparkling citrus, sweeter and heavier.
+2 CONT Still clearly Sauvage. It is not the spicy lavender of the Elixir.
+1 SOUR @S1@
+0 @I6@ INDI
+1 NAME Dior Sauvage Parfum
+1 SEX U
+1 FAMC @F1@
+1 NOTE Flanker. Dior, 2019, parfum.
+2 CONT Sandalwood and spices come forward. Rounder and less shower-fresh than the EDT, and less vanilla-sweet than the EDP.
+2 CONT The concentration change is a real smell change, not just a stronger EDT.
+1 SOUR @S1@
+0 @I7@ INDI
+1 NAME Dior Sauvage Elixir
+1 SEX U
+1 FAMC @F1@
+1 NOTE Flanker. Dior, 2021, elixir (parfum weight).
+2 CONT Lavender, licorice, nutmeg, and spices. The citrus almost leaves. This is closer to a spicy fougère than to the EDT.
+2 CONT Lattafa Asad is sold as a cousin and only loosely matches: pineapple, spices, and vanilla, sweeter, with less lavender and less metal.
+1 SOUR @S1@
+0 @I8@ INDI
+1 NAME Maison Alhambra Salvo
+1 SEX U
+1 FAMC @F1@
+1 NOTE Affordable cousin. Maison Alhambra, about 2021, eau de parfum.
+2 CONT Bergamot, pepper, and ambroxan, aimed at Sauvage EDT.
+2 CONT Rougher and sweeter than the Dior. It does not smell like the Elixir.
+1 SOUR @S1@
+0 @I9@ INDI
+1 NAME YSL Y EDP
+1 SEX U
+1 FAMS @F2@
+1 FAMC @F3@
+1 NOTE Close cousin, its own line. Yves Saint Laurent, 2018, eau de parfum.
+2 CONT Apple, sage, geranium, and a woody amber. Sweeter and greener than Sauvage, with a similar ambroxan-woody finish.
+2 CONT The 2017 Y EDT is the earlier bottle: more aldehydic apple, less amber, thinner. It is the same line, fresher, and not listed as its own card.
+1 SOUR @S1@
+0 @I10@ INDI
+1 NAME YSL Y Le Parfum
+1 SEX U
+1 FAMC @F2@
+1 NOTE Flanker. Yves Saint Laurent, 2021, le parfum.
+2 CONT Less apple than the EDP. More lavender and tonka. Softer and warmer, still the Y shape and not a Sauvage.
+1 SOUR @S1@
+0 @I11@ INDI
+1 NAME Prada Luna Rossa Carbon
+1 SEX U
+1 FAMC @F3@
+1 NOTE Loose cousin. Prada, 2017, eau de toilette.
+2 CONT Lavender, a metallic ambroxan, and a dry coal-like note. More barbershop than Sauvage, less sweet than Y.
+2 CONT Shares the ambroxan finish. The pepper blast and the apple are both missing.
+1 SOUR @S1@
+0 @I12@ INDI
+1 NAME Versace Dylan Blue
+1 SEX U
+1 FAMC @F3@
+1 NOTE Loose cousin. Versace, 2016, eau de toilette.
+2 CONT Fig, incense, ambroxan, musk, and tonka. Fruitier and sweeter.
+2 CONT People compare it with Bleu de Chanel because both are sold as blue. The smell sits closer to this ambroxan branch, and even here the fig keeps it apart.
+1 SOUR @S1@
+0 @I13@ INDI
+1 NAME Chanel blue
+1 SEX U
+1 FAMS @F5@
+1 FAMC @F6@
+1 NOTE The earlier blue. Incense, citrus, and sandalwood, polished rather than metallic. Bleu de Chanel EDT defined this before Sauvage turned blue into an ambroxan shout. No mall dupe owns this line the way Club de Nuit owns Aventus.
+1 SOUR @S1@
+0 @I14@ INDI
+1 NAME Bleu de Chanel EDT
+1 SEX U
+1 FAMS @F4@
+1 FAMC @F5@
+1 NOTE Style parent of Chanel blue. Chanel, 2010, eau de toilette. Jacques Polge.
+2 CONT Lemon, mint, pink pepper, incense, cedar, and sandalwood. Fresh, then a dry incense wood.
+2 CONT Sauvage is louder, pepperier, and more ambroxan. Y is sweeter and greener. This one is the smooth incense.
+1 SOUR @S1@
+0 @I15@ INDI
+1 NAME Bleu de Chanel EDP
+1 SEX U
+1 FAMC @F4@
+1 NOTE Flanker. Chanel, 2014, eau de parfum. Jacques Polge.
+2 CONT More grapefruit, incense, and amberwood than the EDT. Less minty sparkle. Rounder, and the one most people mean by Bleu.
+1 SOUR @S1@
+0 @I16@ INDI
+1 NAME Bleu de Chanel Parfum
+1 SEX U
+1 FAMC @F4@
+1 NOTE Flanker. Chanel, 2018, parfum. Olivier Polge.
+2 CONT Lavender, sandalwood, and tonka. Drier, quieter, and closer to the skin. The citrus opening is shorter.
+1 SOUR @S1@
+0 @I17@ INDI
+1 NAME Aquatic / marine
+1 SEX U
+1 FAMS @F13@
+1 FAMC @F63@
+1 NOTE Older seawater colognes. Mint and herbs, calone, or Mediterranean citrus and salt. Not the ambroxan blues, even when both feel fresh in hot weather. A blue bottle from the 2010s does not belong here.
+1 SOUR @S1@
+0 @I18@ INDI
+1 NAME Mint and metal aquatics
+1 SEX U
+1 FAMS @F8@
+1 FAMC @F13@
+1 NOTE Cool, aromatic water from the late 1980s and 1990s. Lavender or citrus over a metallic fresh musk. The parent is Cool Water, an aromatic fougère with a seawater effect, not an ambroxan cologne.
+1 SOUR @S1@
+0 @I19@ INDI
+1 NAME Davidoff Cool Water
+1 SEX U
+1 OBJE
+2 FILE media/Cool_Water.jpg
+1 FAMS @F7@
+1 FAMC @F8@
+1 NOTE Style parent. Davidoff, 1988, eau de toilette.
+2 CONT Mint, lavender, coriander, green herbs, sandalwood, and musk. Cool and aromatic. The water effect is dihydromyrcenol and herbs, not ambroxan and not Acqua di Gio's sunny salt.
+2 CONT Nautica Voyage is the simpler sweet child. Chrome is the metallic citrus cousin.
+1 SOUR @S1@
+0 @I20@ INDI
+1 NAME Nautica Voyage
+1 SEX U
+1 FAMC @F7@
+1 NOTE Close cousin. Nautica, 2006, eau de toilette.
+2 CONT Green apple, lotus, cucumber, and musk. Sweeter and simpler than Cool Water, with less lavender and less herb.
+2 CONT The affordable cool-water wear. It does not have the mint-barbershop half of Cool Water.
+1 SOUR @S1@
+0 @I21@ INDI
+1 NAME Azzaro Chrome
+1 SEX U
+1 FAMC @F7@
+1 NOTE Close cousin. Azzaro, 1996, eau de toilette.
+2 CONT Lemon, a metallic aldehyde, and musk. Sharper citrus than Cool Water, and much less mint and lavender.
+2 CONT Same cold-water idea. Different skeleton.
+1 SOUR @S1@
+0 @I22@ INDI
+1 NAME L'Eau d'Issey Pour Homme
+1 SEX U
+1 FAMC @F7@
+1 NOTE Loose cousin. Issey Miyake, 1994, eau de toilette.
+2 CONT Yuzu, spice, calone, and pale woods. Watery citrus with almost no mint.
+2 CONT Shares the 1990s aquatic freshness and little of Cool Water's lavender.
+1 SOUR @S1@
+0 @I23@ INDI
+1 NAME Ralph Lauren Polo Blue
+1 SEX U
+1 FAMC @F7@
+1 NOTE Loose cousin. Ralph Lauren, 2002, eau de toilette.
+2 CONT Cucumber, melon, basil, and musk. Sweeter melon water.
+2 CONT Not a flanker of the green Polo. That pine-tobacco scent is in the green trunk. Same brand, different smell.
+1 SOUR @S1@
+0 @I24@ INDI
+1 NAME Mediterranean marine
+1 SEX U
+1 FAMS @F10@
+1 FAMC @F13@
+1 NOTE Sunny salt, neroli or jasmine, and woods. Acqua di Gio EDT is the bottle that defined this for the 1990s and after. It is brighter and saltier than Cool Water, and it is not a blue ambroxan.
+1 SOUR @S1@
+0 @I25@ INDI
+1 NAME Acqua di Gio EDT
+1 SEX U
+1 OBJE
+2 FILE media/Acqua_di_Gio.jpg
+1 FAMS @F9@
+1 FAMC @F10@
+1 NOTE Style parent. Giorgio Armani, 1996, eau de toilette.
+2 CONT Bergamot, neroli, jasmine, sea notes, rosemary, cedar, and white musk. Sunny salt water.
+2 CONT Profumo darkens it with incense. Profondo adds lavender and a mineral edge and leans toward modern aromatic blues without becoming Sauvage.
+1 SOUR @S1@
+0 @I26@ INDI
+1 NAME Acqua di Gio Profumo
+1 SEX U
+1 FAMC @F9@
+1 NOTE Flanker. Giorgio Armani, 2015, eau de parfum.
+2 CONT Sea, bergamot, rosemary, incense, and patchouli. Darker. The incense is the split from the EDT.
+2 CONT The 2024 Parfum continues this darker marine idea and is smoother. It is not the same bottle as the 2015 Profumo.
+1 SOUR @S1@
+0 @I27@ INDI
+1 NAME Acqua di Gio Profondo
+1 SEX U
+1 FAMC @F9@
+1 NOTE Flanker. Giorgio Armani, 2020, eau de parfum.
+2 CONT Green mandarin, lavender, cypress, and a mineral musk. More aromatic than the EDT, less incense than Profumo.
+2 CONT This is the Acqua di Gio that sits nearest the modern blue trunk, and it is still marine.
+1 SOUR @S1@
+0 @I28@ INDI
+1 NAME Acqua di Gio Parfum
+1 SEX U
+1 FAMC @F9@
+1 NOTE Flanker. Giorgio Armani, 2024, parfum.
+2 CONT Marine, lavender, and patchouli. The later incense-marine that followed Profumo. Smoother and a little sweeter than the 2015 bottle.
+2 CONT Same family. Not a copy of Profumo and not the sunny EDT.
+1 SOUR @S1@
+0 @I29@ INDI
+1 NAME Bvlgari Aqva Pour Homme
+1 SEX U
+1 OBJE
+2 FILE media/Aqva.jpg
+1 FAMC @F9@
+1 NOTE Loose cousin. Bulgari, 2005, eau de toilette.
+2 CONT Mandarin, seaweed, and a cotton-musk dryness. More literal seaweed than Acqua di Gio.
+2 CONT Shares salt water. Misses the neroli-jasmine sunshine.
+1 SOUR @S1@
+0 @I30@ INDI
+1 NAME Salty melon
+1 SEX U
+1 FAMS @F12@
+1 FAMC @F13@
+1 NOTE Sweet fruit on salt. Only loosely the same idea as Acqua di Gio: both are marine, and the melon is the point here.
+1 SOUR @S1@
+0 @I31@ INDI
+1 NAME Creed Millésime Impérial
+1 SEX U
+1 FAMS @F11@
+1 FAMC @F12@
+1 NOTE Style parent. Creed, 1995, millésime.
+2 CONT Bergamot, melon, sea salt, and musk. Sweet fruit over a clean salt musk.
+2 CONT Not a flanker of Acqua di Gio. The jasmine and neroli are missing, and the melon is louder.
+1 SOUR @S1@
+0 @I32@ INDI
+1 NAME Armaf Club de Nuit Milestone
+1 SEX U
+1 FAMC @F11@
+1 NOTE Affordable cousin. Armaf, about 2020, eau de parfum.
+2 CONT The melon-salt shape of Millésime Impérial, with a rougher musk.
+2 CONT This is the clear cheap cousin of the salty-melon line, not of Aventus. Club de Nuit Intense Man is the Aventus cousin and smells nothing like this.
+1 SOUR @S1@
+0 @I33@ INDI
+1 NAME Citrus aromatic
+1 SEX U
+1 FAMS @F19@
+1 FAMC @F63@
+1 NOTE Cologne structure: a bright citrus top, herbs, and a light woody or musky landing. The classic branch is short-lived and herbal. The sport branch keeps the citrus and lands on tonka or sweet musk.
+1 SOUR @S1@
+0 @I34@ INDI
+1 NAME Classic cologne
+1 SEX U
+1 FAMS @F16@
+1 FAMC @F19@
+1 NOTE Lemon or orange, herbs, and a short drydown. 4711 is the skeleton. Later bottles add moss, basil, or vetiver and last longer. They are still colognes, not sweet sport citrus.
+1 SOUR @S1@
+0 @I35@ INDI
+1 NAME 4711 Original
+1 SEX U
+1 FAMS @F14@
+1 FAMC @F16@
+1 NOTE Style parent of the cologne skeleton. 4711, 1792, eau de cologne. Worn by men; the brand does not sell it as a men's-only perfume.
+2 CONT Lemon, orange, neroli, rosemary, and petitgrain. Bright, herbal, and gone quickly.
+2 CONT Colonia is the Italian body. Eau Sauvage is the French herbal chypre-cologne. Pour Monsieur dries it out with oakmoss.
+1 SOUR @S1@
+0 @I36@ INDI
+1 NAME Acqua di Parma Colonia
+1 SEX U
+1 OBJE
+2 FILE media/Colonia.jpg
+1 FAMC @F14@
+1 NOTE Close child of the cologne idea. Acqua di Parma, 1916, eau de cologne.
+2 CONT Lemon, orange, lavender, rosemary, and vetiver. More body than 4711, still a cologne rather than a perfume.
+2 CONT Italian, soapy, and herbal. Not the basil-and-moss of Eau Sauvage.
+1 SOUR @S1@
+0 @I37@ INDI
+1 NAME Chanel Pour Monsieur
+1 SEX U
+1 FAMC @F14@
+1 NOTE Close cousin. Chanel, 1955, eau de toilette.
+2 CONT Lemon, lavender, cardamom, oakmoss, and a little vanilla. A citrus chypre: drier and longer than 4711.
+2 CONT The moss and the vanilla are the split. It is more formal than Colonia.
+1 SOUR @S1@
+0 @I38@ INDI
+1 NAME Dior Eau Sauvage
+1 SEX U
+1 OBJE
+2 FILE media/Eau_Sauvage.jpg
+1 FAMS @F15@
+1 FAMC @F16@
+1 NOTE Close cousin of 4711, not a flanker. Dior, 1966, eau de toilette.
+2 CONT Lemon, basil, jasmine (hedione), oakmoss, and vetiver. A cologne that behaves like a light chypre. Herbal and floral, not a sport musk.
+2 CONT It shares the cologne shape with 4711 and Colonia. The basil and the moss are its own.
+1 SOUR @S1@
+0 @I39@ INDI
+1 NAME Dior Eau Sauvage Parfum
+1 SEX U
+1 FAMC @F15@
+1 NOTE Flanker. Dior, 2012, parfum.
+2 CONT Myrrh and vetiver take over. Much darker than the 1966 cologne. The lemon-basil splash is mostly gone.
+2 CONT Same name, different wear. Do not buy it expecting the EDT.
+1 SOUR @S1@
+0 @I40@ INDI
+1 NAME Sweet sport citrus
+1 SEX U
+1 FAMS @F18@
+1 FAMC @F19@
+1 NOTE Citrus first, then tonka, musk, or a creamy wood. Allure Homme is the parent. The Sport bottles are flankers. Versace Pour Homme and Light Blue are cousins with the same arc and different details.
+1 SOUR @S1@
+0 @I41@ INDI
+1 NAME Chanel Allure Homme
+1 SEX U
+1 OBJE
+2 FILE media/Allure_Homme.jpg
+1 FAMS @F17@
+1 FAMC @F18@
+1 NOTE Style parent. Chanel, 1999, eau de toilette.
+2 CONT Mandarin, pepper, cedar, and tonka. Creamy citrus wood, not an incense blue and not a seawater cologne.
+1 SOUR @S1@
+0 @I42@ INDI
+1 NAME Chanel Allure Homme Sport
+1 SEX U
+1 FAMC @F17@
+1 NOTE Flanker. Chanel, 2004, eau de toilette.
+2 CONT More orange and a sea-like freshness. Lighter tonka than Allure Homme. Still creamy, not a true aquatic.
+1 SOUR @S1@
+0 @I43@ INDI
+1 NAME Allure Homme Sport Eau Extreme
+1 SEX U
+1 FAMC @F17@
+1 NOTE Flanker. Chanel, 2012, eau de toilette.
+2 CONT Mandarin, mint, cypress, and tonka. Denser and creamier than Sport. The orange splash is quieter.
+2 CONT This is the one people mean when they say Allure Homme smells like a sweet woody citrus.
+1 SOUR @S1@
+0 @I44@ INDI
+1 NAME Versace Pour Homme
+1 SEX U
+1 FAMC @F17@
+1 NOTE Close cousin. Versace, 2008, eau de toilette.
+2 CONT Bergamot, neroli, rose, tonka, and musk. The same citrus-then-sweet-musk arc as Allure Homme Sport, more floral and less cream.
+2 CONT Not a Chanel flanker.
+1 SOUR @S1@
+0 @I45@ INDI
+1 NAME D&G Light Blue Pour Homme
+1 SEX U
+1 FAMC @F17@
+1 NOTE Loose cousin. Dolce & Gabbana, 2007, eau de toilette.
+2 CONT Grapefruit, pepper, musk, and woods. Drier grapefruit, little tonka.
+2 CONT Shares the fresh citrus opening. Misses the creamy tonka landing. The women's Light Blue is a different perfume.
+1 SOUR @S1@
+0 @I46@ INDI
+1 NAME Dior Homme Cologne
+1 SEX U
+1 FAMC @F17@
+1 NOTE Loose cousin. Dior, 2013, cologne.
+2 CONT Icy grapefruit and white musk. Thinner than everything else in this branch.
+2 CONT Only the clean citrus connects it. Harder to find than Allure Homme Sport. It is not the iris Dior Homme.
+1 SOUR @S1@
+0 @I47@ INDI
+1 NAME Fougère
+1 SEX U
+1 FAMS @F24@
+1 FAMC @F63@
+1 NOTE Lavender, a sweet hay note (coumarin), and oakmoss or a modern stand-in. Clean, it is barbershop. With civet or a heavy honey, it is animalic. Sauvage uses this skeleton and swaps the moss for ambroxan; that bottle stays in the blue trunk.
+1 SOUR @S1@
+0 @I48@ INDI
+1 NAME Barbershop lavender
+1 SEX U
+1 FAMS @F21@
+1 FAMC @F24@
+1 NOTE Jicky is the 1889 lavender-vanilla that the style comes from, civet included. The bottles people actually wear drop the civet and add anise, honey, or oakmoss.
+1 SOUR @S1@
+0 @I49@ INDI
+1 NAME Guerlain Jicky
+1 SEX U
+1 OBJE
+2 FILE media/Jicky.jpg
+1 FAMS @F20@
+1 FAMC @F21@
+1 NOTE Style parent. Guerlain, 1889. Still sold; worn by men, not a department-store body spray.
+2 CONT Lavender, lemon, civet, and vanilla. Dirty lavender-vanilla. The barbershop children clean this up.
+1 SOUR @S1@
+0 @I50@ INDI
+1 NAME Brut
+1 SEX U
+1 FAMC @F20@
+1 NOTE Popular child. Brut, 1964, cologne.
+2 CONT Lavender, anise, citrus, and coumarin. The widely sold barbershop. The civet is gone.
+2 CONT Simpler and sweeter than Azzaro or Paco Rabanne Pour Homme.
+1 SOUR @S1@
+0 @I51@ INDI
+1 NAME Paco Rabanne Pour Homme
+1 SEX U
+1 FAMC @F20@
+1 NOTE Close child. Paco Rabanne, 1973, eau de toilette.
+2 CONT Lavender, honey, clary sage, oakmoss, and tonka. A sweet-honey fougère.
+2 CONT More honey and moss than Brut. Less licorice than Azzaro.
+1 SOUR @S1@
+0 @I52@ INDI
+1 NAME Azzaro Pour Homme
+1 SEX U
+1 OBJE
+2 FILE media/Azzaro_Pour_Homme.jpg
+1 FAMC @F20@
+1 NOTE Close child. Azzaro, 1978, eau de toilette.
+2 CONT Anise, lavender, and oakmoss. Licorice-anise, less honey than Paco Rabanne Pour Homme.
+2 CONT This is the aromatic fougère people mean by classic Azzaro, not Chrome.
+1 SOUR @S1@
+0 @I53@ INDI
+1 NAME Drakkar Noir
+1 SEX U
+1 OBJE
+2 FILE media/Drakkar_Noir.jpg
+1 FAMC @F20@
+1 NOTE Close child. Guy Laroche, 1982, eau de toilette.
+2 CONT Lavender, leather, moss, and herbs. Darker and sweeter than Brut, with a leather shade the others do not push as hard.
+1 SOUR @S1@
+0 @I54@ INDI
+1 NAME YSL Kouros
+1 SEX U
+1 FAMC @F20@
+1 NOTE Loose cousin. Yves Saint Laurent, 1981, eau de toilette.
+2 CONT Honey, incense, clove, and an animalic musk. The civet-like dirt is closer to Jicky than to Brut.
+2 CONT Only loosely a barbershop. It is the dirty end of this branch.
+1 SOUR @S1@
+0 @I55@ INDI
+1 NAME Clean aromatic fougère
+1 SEX U
+1 FAMS @F23@
+1 FAMC @F24@
+1 NOTE Crisp lavender and green herbs, little sugar. Platinum Égoïste is the reference. Luna Rossa is the bridge from here to the ambroxan blues.
+1 SOUR @S1@
+0 @I56@ INDI
+1 NAME Chanel Platinum Égoïste
+1 SEX U
+1 FAMS @F22@
+1 FAMC @F23@
+1 NOTE Style parent. Chanel, 1993, eau de toilette.
+2 CONT Lavender, rosemary, galbanum, geranium, and cedar. Crisp green lavender. Almost no sweetness.
+2 CONT Not the rose-cinnamon Égoïste. That bottle is in the spicy trunk.
+1 SOUR @S1@
+0 @I57@ INDI
+1 NAME YSL Rive Gauche Pour Homme
+1 SEX U
+1 FAMC @F22@
+1 NOTE Close cousin. Yves Saint Laurent, 2003, eau de toilette.
+2 CONT Star anise, lavender, and geranium. Barbershop with an anise edge.
+2 CONT Harder to find now. The smell is still the reference next to Platinum. Sweeter anise than Chanel, less galbanum.
+1 SOUR @S1@
+0 @I58@ INDI
+1 NAME Prada Luna Rossa
+1 SEX U
+1 FAMC @F22@
+1 NOTE Close cousin. Prada, 2012, eau de toilette.
+2 CONT Lavender, bitter orange, sage, and ambroxan. Softer than Platinum.
+2 CONT The ambroxan is the bridge to Sauvage and to Luna Rossa Carbon, which lives in the blue trunk and is drier and more metallic than this.
+1 SOUR @S1@
+0 @I59@ INDI
+1 NAME Woody aromatic
+1 SEX U
+1 FAMS @F33@
+1 FAMC @F63@
+1 NOTE Wood is the drydown, with a distinct top: pineapple smoke, bitter citrus and flint, vetiver, or iris. Iris is its own branch because Dior Homme made lipstick-cocoa a men's style of its own.
+1 SOUR @S1@
+0 @I60@ INDI
+1 NAME Pineapple smoke
+1 SEX U
+1 FAMS @F26@
+1 FAMC @F33@
+1 NOTE Fruity top, smoky birch, musky skin. Aventus defined it in 2010. It is a fruity chypre as much as a woody aromatic. The children either smoke harder, dry it out with vetiver, or drop the smoke for citrus.
+1 SOUR @S1@
+0 @I61@ INDI
+1 NAME Creed Aventus
+1 SEX U
+1 FAMS @F25@
+1 FAMC @F26@
+1 NOTE Style parent. Creed, 2010.
+2 CONT Pineapple, blackcurrant, birch smoke, musk, oakmoss, and an ambergris-style musk. Fruity, then smoky, then a skin musk.
+2 CONT Club de Nuit Intense Man is the famous affordable cousin. Explorer is related and drier, not a clone.
+1 SOUR @S1@
+0 @I62@ INDI
+1 NAME Creed Aventus Cologne
+1 SEX U
+1 FAMC @F25@
+1 NOTE Flanker. Creed, 2018.
+2 CONT Mandarin, ginger, and pink pepper. More citrus, less birch smoke.
+2 CONT Same house and a different smell. Do not expect the pineapple-smoke of the original.
+1 SOUR @S1@
+0 @I63@ INDI
+1 NAME Armaf Club de Nuit Intense Man
+1 SEX U
+1 FAMC @F25@
+1 NOTE Affordable cousin. Armaf, 2015, eau de toilette.
+2 CONT Pineapple, birch, and musk, aimed at Aventus. Smokier birch and a rougher opening. The musky drydown is the shared part.
+2 CONT This is the dupe people mean. It is not a cousin of Club de Nuit Milestone, which is the melon-salt one.
+1 SOUR @S1@
+0 @I64@ INDI
+1 NAME Montblanc Explorer
+1 SEX U
+1 FAMC @F25@
+1 NOTE Close cousin. Montblanc, 2019, eau de parfum.
+2 CONT Bergamot, vetiver, ambroxan, and a leather shade. Less pineapple than Aventus, more vetiver.
+2 CONT A drier cousin, not a substitute if you want the fruit.
+1 SOUR @S1@
+0 @I65@ INDI
+1 NAME Mancera Cedrat Boise
+1 SEX U
+1 FAMC @F25@
+1 NOTE Loose cousin. Mancera, 2011, eau de parfum.
+2 CONT Lemon, blackcurrant, fruit, and leather. More citrus-leather, less birch smoke.
+2 CONT Aventus-adjacent and widely sold. The smoke is the part that does not carry over.
+1 SOUR @S1@
+0 @I66@ INDI
+1 NAME Mineral citrus wood
+1 SEX U
+1 FAMS @F28@
+1 FAMC @F33@
+1 NOTE Bitter orange, hot stone, pepper, and vetiver. Terre d'Hermès EDT defined the modern version. It is not a pineapple scent and not an iris scent.
+1 SOUR @S1@
+0 @I67@ INDI
+1 NAME Terre d'Hermès EDT
+1 SEX U
+1 OBJE
+2 FILE media/Terre_dHermes.jpg
+1 FAMS @F27@
+1 FAMC @F28@
+1 NOTE Style parent. Hermès, 2006, eau de toilette. Jean-Claude Ellena.
+2 CONT Orange, grapefruit, flint, pepper, vetiver, and cedar. Bitter citrus, hot stone, dry wood.
+1 SOUR @S1@
+0 @I68@ INDI
+1 NAME Terre d'Hermès Parfum
+1 SEX U
+1 FAMC @F27@
+1 NOTE Flanker. Hermès, 2009, parfum.
+2 CONT Less sparkling citrus, more wood. The flint is quieter. Still Terre, darker.
+1 SOUR @S1@
+0 @I69@ INDI
+1 NAME Terre d'Hermès Eau Intense Vetiver
+1 SEX U
+1 FAMC @F27@
+1 NOTE Flanker. Hermès, 2018, eau de parfum.
+2 CONT Green bergamot, Sichuan pepper, and a heavier vetiver. Less flint sparkle than the EDT.
+2 CONT The concentration is not just stronger Terre. The vetiver is the change.
+1 SOUR @S1@
+0 @I70@ INDI
+1 NAME Terre d'Hermès Eau Givrée
+1 SEX U
+1 FAMC @F27@
+1 NOTE Flanker. Hermès, 2022, eau de toilette.
+2 CONT Juniper, citron, and a fresh pepper. Brighter and less vetiver than Eau Intense Vetiver.
+2 CONT The coldest, most cologne-like Terre. The flint and the deep vetiver step back.
+1 SOUR @S1@
+0 @I71@ INDI
+1 NAME Classic vetiver
+1 SEX U
+1 FAMS @F30@
+1 FAMC @F33@
+1 NOTE Vetiver as the whole perfume, not as the base of a citrus flint. Guerlain is the tobacco-citrus classic. Encre Noire is the ink. Grey Vetiver is the clean grapefruit.
+1 SOUR @S1@
+0 @I72@ INDI
+1 NAME Guerlain Vetiver
+1 SEX U
+1 OBJE
+2 FILE media/Guerlain_Vetiver.jpg
+1 FAMS @F29@
+1 FAMC @F30@
+1 NOTE Style parent. Guerlain, 1959, eau de toilette.
+2 CONT Citrus, tobacco, nutmeg, and vetiver. Classic and dry. Not the flint of Terre d'Hermès.
+1 SOUR @S1@
+0 @I73@ INDI
+1 NAME Lalique Encre Noire
+1 SEX U
+1 FAMC @F29@
+1 NOTE Close cousin. Lalique, 2006, eau de toilette.
+2 CONT Vetiver, cypress, and musk. Damp ink. The tobacco and the citrus of Guerlain Vetiver are gone.
+2 CONT Related on the vetiver only. Darker, and not a Terre flanker.
+1 SOUR @S1@
+0 @I74@ INDI
+1 NAME Tom Ford Grey Vetiver
+1 SEX U
+1 FAMC @F29@
+1 NOTE Close cousin. Tom Ford, 2009, eau de toilette.
+2 CONT Grapefruit, spices, and a clean vetiver. Brighter than Guerlain, nowhere near Encre Noire's ink.
+2 CONT A private-blend price with a widely known smell. Citrus vetiver, not flint.
+1 SOUR @S1@
+0 @I75@ INDI
+1 NAME Iris wood
+1 SEX U
+1 FAMS @F32@
+1 FAMC @F33@
+1 NOTE Lipstick iris, cocoa, or a clean powder. Dior Homme in 2005 made this a men's style. The 2020 woody Dior Homme is a different perfume and is not this branch. The 1974 Givenchy Gentleman (patchouli and honey) is also a different perfume.
+1 SOUR @S1@
+0 @I76@ INDI
+1 NAME Dior Homme Original
+1 SEX U
+1 FAMS @F31@
+1 FAMC @F32@
+1 NOTE Style parent. Dior, 2005. Sold as Dior Homme until 2020, then renamed Original.
+2 CONT Iris, cacao, cardamom, leather, and woods. Lipstick and cocoa.
+2 CONT Intense turns the iris and cocoa up. Prada L'Homme washes the lipstick off.
+1 SOUR @S1@
+0 @I77@ INDI
+1 NAME Dior Homme Intense
+1 SEX U
+1 FAMC @F31@
+1 NOTE Flanker. Dior, 2011, eau de parfum.
+2 CONT More iris and cocoa than the 2005 original. A pear-like sweetness shows up. This is the bottle most people mean by iris Dior Homme.
+1 SOUR @S1@
+0 @I78@ INDI
+1 NAME Dior Homme Parfum
+1 SEX U
+1 FAMC @F31@
+1 NOTE Flanker. Dior, 2014, parfum.
+2 CONT Leather and rose join the iris. Darker evening wear. Less cocoa powder than Intense.
+1 SOUR @S1@
+0 @I79@ INDI
+1 NAME Prada L'Homme
+1 SEX U
+1 FAMC @F31@
+1 NOTE Close cousin. Prada, 2016, eau de toilette.
+2 CONT Iris, neroli, amber, and powder. A clean shirt. The lipstick and the cocoa are gone.
+2 CONT Same iris idea, office-polite rather than makeup.
+1 SOUR @S1@
+0 @I80@ INDI
+1 NAME Valentino Uomo Intense
+1 SEX U
+1 FAMC @F31@
+1 NOTE Close cousin. Valentino, 2016, eau de parfum.
+2 CONT Iris, leather, and vanilla. Sweeter iris-leather than Dior Homme Intense, less cocoa.
+2 CONT Valentino Uomo Born in Roma is a different, mineral-sweet scent and is not this.
+1 SOUR @S1@
+0 @I81@ INDI
+1 NAME Givenchy Gentleman EDP
+1 SEX U
+1 FAMC @F31@
+1 NOTE Loose cousin. Givenchy, 2018, eau de parfum.
+2 CONT Iris and vanilla on a woody base. Sweeter and simpler than Dior Homme.
+2 CONT The 1974 Gentleman is patchouli and honey. Do not treat that bottle as the parent of this one.
+1 SOUR @S1@
+0 @I82@ INDI
+1 NAME Spicy oriental / amber
+1 SEX U
+1 FAMS @F41@
+1 FAMC @F63@
+1 NOTE Spice, resin, and a sweet wood or vanilla. Clove and cinnamon are the old shape. Pepper is the modern blast. Le Male is the odd one: a fougère top on a vanilla-cinnamon base, which is why it sits here instead of with Brut.
+1 SOUR @S1@
+0 @I83@ INDI
+1 NAME Clove and cinnamon
+1 SEX U
+1 FAMS @F35@
+1 FAMC @F41@
+1 NOTE Sweet spice and a warm wood. Old Spice is the popular clove-carnation ancestor. Égoïste is rose, cinnamon, and sandalwood. They are cousins, not flankers.
+1 SOUR @S1@
+0 @I84@ INDI
+1 NAME Old Spice
+1 SEX U
+1 OBJE
+2 FILE media/Old_Spice.jpg
+1 FAMS @F34@
+1 FAMC @F35@
+1 NOTE Style parent of the popular clove spice. Shulton, 1938, eau de toilette. Still widely sold.
+2 CONT Citrus, clove, carnation, vanilla, and amber. Sweet barbershop spice.
+2 CONT Égoïste drops the clove for rose and sandalwood. Boss Bottled is a quieter apple-cinnamon wood.
+1 SOUR @S1@
+0 @I85@ INDI
+1 NAME Chanel Égoïste
+1 SEX U
+1 OBJE
+2 FILE media/Egoiste.jpg
+1 FAMC @F34@
+1 NOTE Close cousin. Chanel, 1990, eau de toilette.
+2 CONT Rose, cinnamon, sandalwood, tobacco, vanilla, and tonka. Creamy spiced wood. Less clove than Old Spice.
+2 CONT Not Platinum Égoïste. That one is a green lavender fougère.
+1 SOUR @S1@
+0 @I86@ INDI
+1 NAME Hugo Boss Bottled
+1 SEX U
+1 OBJE
+2 FILE media/Boss_Bottled.jpg
+1 FAMC @F34@
+1 NOTE Loose cousin. Hugo Boss, 1998, eau de toilette.
+2 CONT Apple, cinnamon, geranium, sandalwood, and vanilla. Softer apple-wood. The cinnamon is quiet.
+2 CONT Shares a sweet woody landing with Égoïste and little of the rose or the clove.
+1 SOUR @S1@
+0 @I87@ INDI
+1 NAME D&G The One for Men
+1 SEX U
+1 OBJE
+2 FILE media/The_One.jpg
+1 FAMC @F34@
+1 NOTE Loose cousin. Dolce & Gabbana, 2008, eau de toilette.
+2 CONT Ginger, cardamom, tobacco, and amber. Warmer tobacco amber, less candy than 1 Million and less clove than Old Spice.
+2 CONT Sits on the sweet edge of this branch. The women's The One is a different perfume.
+1 SOUR @S1@
+0 @I88@ INDI
+1 NAME Pepper spice
+1 SEX U
+1 FAMS @F37@
+1 FAMC @F41@
+1 NOTE Named pepper, cinnamon, and tobacco. Spicebomb EDT is the parent. The flankers get sweeter. Sauvage Elixir is a crosswalk cousin and stays in the blue trunk.
+1 SOUR @S1@
+0 @I89@ INDI
+1 NAME Viktor & Rolf Spicebomb
+1 SEX U
+1 FAMS @F36@
+1 FAMC @F37@
+1 NOTE Style parent. Viktor & Rolf, 2012, eau de toilette.
+2 CONT Bergamot, pink pepper, cinnamon, saffron, tobacco, and leather. A dry spice blast with a tobacco landing.
+1 SOUR @S1@
+0 @I90@ INDI
+1 NAME Spicebomb Extreme
+1 SEX U
+1 FAMC @F36@
+1 NOTE Flanker. Viktor & Rolf, 2015, eau de parfum.
+2 CONT Tobacco and vanilla take over. Sweeter, less pink-pepper sparkle.
+2 CONT The spicy cousin of Tobacco Vanille, which is confectionery and lives in the smoke trunk. This one stays peppered.
+1 SOUR @S1@
+0 @I91@ INDI
+1 NAME Spicebomb Infrared
+1 SEX U
+1 FAMC @F36@
+1 NOTE Flanker. Viktor & Rolf, 2021, eau de parfum.
+2 CONT Red pepper, cinnamon, and vanilla. Sweeter and redder than the EDT. The tobacco is quieter.
+2 CONT Still Spicebomb. Not a gourmand, though the vanilla pulls that way.
+1 SOUR @S1@
+0 @I92@ INDI
+1 NAME Candy amber
+1 SEX U
+1 FAMS @F38@
+1 FAMC @F41@
+1 NOTE Cinnamon, leather, and a candy sweetness. 1 Million defined the department-store version. It bridges this trunk and the gourmands.
+1 SOUR @S1@
+0 @I93@ INDI
+1 NAME Paco Rabanne 1 Million
+1 SEX U
+1 OBJE
+2 FILE media/1_Million.jpg
+1 FAMC @F38@
+1 NOTE Style parent. Paco Rabanne, 2008, eau de toilette.
+2 CONT Blood orange, cinnamon, rose, leather, amber, and tonka. Candy cinnamon.
+2 CONT Stronger With You Intensely is the toffee cousin in the gourmand trunk. Spicebomb Extreme is the tobacco cousin. Both are less rose-leather than this.
+1 SOUR @S1@
+0 @I94@ INDI
+1 NAME Oriental fougère
+1 SEX U
+1 FAMS @F40@
+1 FAMC @F41@
+1 NOTE Mint and lavender on top, vanilla and cinnamon underneath. Le Male is the parent. The later concentrations drop the mint and get sweeter, which is the jump toward Ultra Male.
+1 SOUR @S1@
+0 @I95@ INDI
+1 NAME Jean Paul Gaultier Le Male
+1 SEX U
+1 OBJE
+2 FILE media/Le_Male.jpg
+1 FAMS @F39@
+1 FAMC @F40@
+1 NOTE Style parent. Jean Paul Gaultier, 1995, eau de toilette.
+2 CONT Mint, lavender, orange blossom, vanilla, cinnamon, and tonka. A barbershop that lands in vanilla.
+1 SOUR @S1@
+0 @I96@ INDI
+1 NAME Le Male Le Parfum
+1 SEX U
+1 FAMC @F39@
+1 NOTE Flanker. Jean Paul Gaultier, 2020, eau de parfum.
+2 CONT Cardamom, lavender, iris, and vanilla. Less mint, more powder. The fougère top is quieter.
+1 SOUR @S1@
+0 @I97@ INDI
+1 NAME Le Male Elixir
+1 SEX U
+1 FAMC @F39@
+1 NOTE Flanker. Jean Paul Gaultier, 2023, elixir.
+2 CONT Lavender, honey, vanilla, and tonka. The mint is gone. Much sweeter, nearly a gourmand, still recognizably this line rather than Ultra Male's pear.
+1 SOUR @S1@
+0 @I98@ INDI
+1 NAME Sweet gourmand
+1 SEX U
+1 FAMS @F50@
+1 FAMC @F63@
+1 NOTE Dessert notes: coffee, caramel, chestnut, pear, vanilla, toffee. A*Men founded the men's version in 1996. Invictus original is only loosely here; its sweetness is a salty amber, and Victory is the one that becomes a dessert.
+1 SOUR @S1@
+0 @I99@ INDI
+1 NAME Coffee and tar
+1 SEX U
+1 FAMS @F43@
+1 FAMC @F50@
+1 NOTE Patchouli, coffee, and a tarry caramel. A*Men is the parent. The famous flankers (harder to find now) shift it toward malt or honeyed tobacco.
+1 SOUR @S1@
+0 @I100@ INDI
+1 NAME Mugler A*Men
+1 SEX U
+1 OBJE
+2 FILE media/AMen.jpg
+1 FAMS @F42@
+1 FAMC @F43@
+1 NOTE Style parent. Mugler, 1996. Also sold as Angel Men.
+2 CONT Coffee, caramel, patchouli, tar, and vanilla. The men's gourmand.
+2 CONT Pure Havane turns the tar toward honey and tobacco. It is not a pear candy and not a chestnut.
+1 SOUR @S1@
+0 @I101@ INDI
+1 NAME A*Men Pure Havane
+1 SEX U
+1 FAMC @F42@
+1 NOTE Flanker. Mugler, 2011.
+2 CONT Honey, tobacco, and cacao. Sweeter smoke, less tar than A*Men.
+2 CONT Harder to find. The smell is the bridge from this branch to Tobacco Vanille, which is smoother and less patchouli. Pure Malt, the whiskey-malt flanker from 2009, is the other famous one and is not given its own card.
+1 SOUR @S1@
+0 @I102@ INDI
+1 NAME Chestnut and toffee
+1 SEX U
+1 FAMS @F45@
+1 FAMC @F50@
+1 NOTE Cardamom or cinnamon over chestnut, vanilla, or toffee. Stronger With You is the parent. The Most Wanted is the candy cousin.
+1 SOUR @S1@
+0 @I103@ INDI
+1 NAME Armani Stronger With You
+1 SEX U
+1 FAMS @F44@
+1 FAMC @F45@
+1 NOTE Style parent. Giorgio Armani, 2017, eau de toilette.
+2 CONT Cardamom, pink pepper, chestnut, vanilla, and amber. Chestnut-vanilla, not coffee and not pear.
+1 SOUR @S1@
+0 @I104@ INDI
+1 NAME Stronger With You Intensely
+1 SEX U
+1 FAMC @F44@
+1 NOTE Flanker. Giorgio Armani, 2019, eau de parfum.
+2 CONT More cinnamon, toffee, and vanilla. Sweeter, less chestnut than the original.
+2 CONT This is the one people compare with 1 Million. Less rose and leather, more toffee.
+1 SOUR @S1@
+0 @I105@ INDI
+1 NAME Azzaro The Most Wanted
+1 SEX U
+1 FAMC @F44@
+1 NOTE Close cousin. Azzaro, 2021, eau de parfum.
+2 CONT Toffee and cardamom. More candy than Stronger With You, less chestnut.
+2 CONT Not Azzaro Pour Homme, which is an anise fougère.
+1 SOUR @S1@
+0 @I106@ INDI
+1 NAME Pear candy
+1 SEX U
+1 FAMS @F47@
+1 FAMC @F50@
+1 NOTE Pear and a loud vanilla. Ultra Male is the parent. The Le Male mint is buried. Afnan 9pm is the affordable cousin.
+1 SOUR @S1@
+0 @I107@ INDI
+1 NAME Jean Paul Gaultier Ultra Male
+1 SEX U
+1 OBJE
+2 FILE media/Ultra_Male.jpg
+1 FAMS @F46@
+1 FAMC @F47@
+1 NOTE Style parent. Jean Paul Gaultier, 2015, eau de toilette.
+2 CONT Pear, cinnamon, black vanilla, and amber. Bubblegum pear. A trace of the Le Male lavender is under it and does not run the perfume.
+1 SOUR @S1@
+0 @I108@ INDI
+1 NAME Afnan 9pm
+1 SEX U
+1 FAMC @F46@
+1 NOTE Affordable cousin. Afnan, about 2020, eau de parfum.
+2 CONT The pear-vanilla idea of Ultra Male, often denser and sweeter.
+2 CONT The clear cheap cousin of this branch. It is not a Le Male Elixir smell.
+1 SOUR @S1@
+0 @I109@ INDI
+1 NAME Salty sweet sport
+1 SEX U
+1 FAMS @F49@
+1 FAMC @F50@
+1 NOTE Invictus original is grapefruit, bay, and a sweet amber. It is only loosely a gourmand. Victory is the flanker that actually becomes vanilla.
+1 SOUR @S1@
+0 @I110@ INDI
+1 NAME Paco Rabanne Invictus
+1 SEX U
+1 FAMS @F48@
+1 FAMC @F49@
+1 NOTE Style parent of this sweet-sport shape. Paco Rabanne, 2013, eau de toilette.
+2 CONT Grapefruit, bay leaf, guaiac, and an ambergris-style musk. Salty and sweet, not a dessert.
+2 CONT If you wanted a fresh blue, this is a sideways jump. If you wanted A*Men, it is not that.
+1 SOUR @S1@
+0 @I111@ INDI
+1 NAME Invictus Victory
+1 SEX U
+1 FAMC @F48@
+1 NOTE Flanker. Paco Rabanne, 2021, eau de parfum.
+2 CONT Lemon, pepper, vanilla, and tonka. This one is the dessert. The bay-and-salt of the original steps back.
+2 CONT Closer to Stronger With You Intensely than to Invictus EDT.
+1 SOUR @S1@
+0 @I112@ INDI
+1 NAME Leather / smoky
+1 SEX U
+1 FAMS @F58@
+1 FAMC @F63@
+1 NOTE Leather, petrol-violet, or sweet smoke. Tuscan Leather founded the modern raspberry leather. Fahrenheit is an older gasoline violet, which is not the same leather. Tobacco Vanille is sweet smoke without the leather.
+1 SOUR @S1@
+0 @I113@ INDI
+1 NAME Raspberry leather
+1 SEX U
+1 FAMS @F52@
+1 FAMC @F58@
+1 NOTE Fruit over a dry leather. Tuscan Leather defined it. Ombré Leather takes the fruit out. La Yuqawam is the affordable raspberry.
+1 SOUR @S1@
+0 @I114@ INDI
+1 NAME Tom Ford Tuscan Leather
+1 SEX U
+1 FAMS @F51@
+1 FAMC @F52@
+1 NOTE Style parent. Tom Ford, 2007. A private blend, and the bottle that founded this style.
+2 CONT Raspberry, saffron, thyme, and leather. Fruity, then a dry leather.
+1 SOUR @S1@
+0 @I115@ INDI
+1 NAME Tom Ford Ombré Leather
+1 SEX U
+1 FAMC @F51@
+1 NOTE Close child. Tom Ford, 2018, eau de parfum.
+2 CONT Cardamom, leather, and jasmine. Less raspberry, more straight leather. Easier to find than Tuscan Leather.
+2 CONT Same house. The fruit is the part that leaves.
+1 SOUR @S1@
+0 @I116@ INDI
+1 NAME Rasasi La Yuqawam
+1 SEX U
+1 FAMC @F51@
+1 NOTE Affordable cousin. Rasasi.
+2 CONT Raspberry and leather, aimed at Tuscan Leather. Often rougher and louder.
+2 CONT The clear cheap cousin of this branch. It does not smell like Fahrenheit.
+1 SOUR @S1@
+0 @I117@ INDI
+1 NAME Gasoline violet
+1 SEX U
+1 FAMS @F54@
+1 FAMC @F58@
+1 NOTE Violet leaf reads as petrol. Fahrenheit defined that. It is not a raspberry leather and not a sweet tobacco.
+1 SOUR @S1@
+0 @I118@ INDI
+1 NAME Dior Fahrenheit
+1 SEX U
+1 FAMS @F53@
+1 FAMC @F54@
+1 NOTE Style parent. Dior, 1988, eau de toilette.
+2 CONT Violet leaf, honeysuckle, nutmeg, and leather. The gasoline comes from the violet leaf.
+2 CONT Grey Flannel shares a violet shade and is a soapy green, not this leather. They are a crosswalk, not a flanker pair.
+1 SOUR @S1@
+0 @I119@ INDI
+1 NAME Fahrenheit Le Parfum
+1 SEX U
+1 FAMC @F53@
+1 NOTE Flanker. Dior, 2014, parfum.
+2 CONT More leather, with a rum-and-vanilla sweetness. Less sharp petrol than the EDT.
+2 CONT Still Fahrenheit. Quieter and darker.
+1 SOUR @S1@
+0 @I120@ INDI
+1 NAME Classic leather
+1 SEX U
+1 FAMS @F56@
+1 FAMC @F58@
+1 NOTE Herbal or animalic leather from before the raspberry style. Aramis is the soapy herbal chypre. Antaeus is dirtier. They are cousins, and Antaeus is not a sweeter Aramis.
+1 SOUR @S1@
+0 @I121@ INDI
+1 NAME Aramis
+1 SEX U
+1 OBJE
+2 FILE media/Aramis.jpg
+1 FAMS @F55@
+1 FAMC @F56@
+1 NOTE Style parent of the herbal leather. Aramis (Estée Lauder), 1965, eau de toilette.
+2 CONT Artemisia, aldehydes, leather, and oakmoss. Soapy herbs over leather.
+2 CONT Polo is pine and tobacco. This is leather and herbs.
+1 SOUR @S1@
+0 @I122@ INDI
+1 NAME Chanel Antaeus
+1 SEX U
+1 FAMC @F55@
+1 NOTE Loose cousin. Chanel, 1981, eau de toilette.
+2 CONT Myrtle, labdanum, castoreum, and leather. Dirtier. Little of Aramis's soapy herb, and no violet-petrol.
+2 CONT Only loosely the same leather. The animalic part is the point.
+1 SOUR @S1@
+0 @I123@ INDI
+1 NAME Sweet smoke
+1 SEX U
+1 FAMS @F57@
+1 FAMC @F58@
+1 NOTE Tobacco or tea smoke with sweetness, and without a raspberry leather. Tobacco Vanille is the confection. Bulgari Black is a different smoke, tea and rubber, and only loosely related.
+1 SOUR @S1@
+0 @I124@ INDI
+1 NAME Tom Ford Tobacco Vanille
+1 SEX U
+1 FAMC @F57@
+1 NOTE Style parent. Tom Ford, 2007.
+2 CONT Tobacco, vanilla, cacao, dried fruit, and spice. Sweet pipe tobacco. Not a leather.
+2 CONT Spicebomb Extreme is the peppered, less confectionery cousin and stays under Spicebomb.
+1 SOUR @S1@
+0 @I125@ INDI
+1 NAME Bulgari Black
+1 SEX U
+1 OBJE
+2 FILE media/Bulgari_Black.jpg
+1 FAMC @F57@
+1 NOTE Loose cousin. Bulgari, 1998. Worn as a cult unisex, not a men's-counter bestseller.
+2 CONT Tea, rubber, smoke, and vanilla. Tire and lapsang, not pipe-tobacco dessert.
+2 CONT Shares sweet smoke with Tobacco Vanille and almost nothing else.
+1 SOUR @S1@
+0 @I126@ INDI
+1 NAME Green / herbal
+1 SEX U
+1 FAMS @F62@
+1 FAMC @F63@
+1 NOTE Pine, galbanum, or a soapy violet leaf. A short trunk on purpose. Polo is the mall pine-chypre. Grey Flannel is the soapy green, and it did not grow a flanker line. Polo Blue is an aquatic and does not belong here.
+1 SOUR @S1@
+0 @I127@ INDI
+1 NAME Pine chypre
+1 SEX U
+1 FAMS @F60@
+1 FAMC @F62@
+1 NOTE Pine, herbs, and sometimes tobacco or leather. Pino Silvestre is the simple pine. Polo is the rich one that defined the style for most wearers.
+1 SOUR @S1@
+0 @I128@ INDI
+1 NAME Pino Silvestre
+1 SEX U
+1 FAMS @F59@
+1 FAMC @F60@
+1 NOTE Older parent of the simple pine. Pino Silvestre, 1955, eau de toilette.
+2 CONT Pine, lavender, citrus, and herbs. Green and plain.
+2 CONT Polo adds tobacco, leather, and oakmoss.
+1 SOUR @S1@
+0 @I129@ INDI
+1 NAME Ralph Lauren Polo
+1 SEX U
+1 OBJE
+2 FILE media/Polo.jpg
+1 FAMC @F59@
+1 NOTE The bottle that defined pine-chypre for a wide audience. Ralph Lauren, 1978, cologne.
+2 CONT Pine, basil, juniper, tobacco, leather, and oakmoss. Richer and smokier than Pino Silvestre.
+2 CONT Polo Blue is cucumber and melon. It is in the aquatic trunk.
+1 SOUR @S1@
+0 @I130@ INDI
+1 NAME Quorum
+1 SEX U
+1 FAMC @F59@
+1 NOTE Close cousin. Puig, 1981, eau de toilette.
+2 CONT Pine, leather, herbs, and oakmoss. Drier than Polo, less tobacco.
+2 CONT A widely sold cheapie in this shape. Not a Polo flanker.
+1 SOUR @S1@
+0 @I131@ INDI
+1 NAME Soapy green
+1 SEX U
+1 FAMS @F61@
+1 FAMC @F62@
+1 NOTE Galbanum and violet, soapy rather than piney. Grey Flannel stands alone. Fahrenheit uses violet leaf as petrol and lives in the leather trunk.
+1 SOUR @S1@
+0 @I132@ INDI
+1 NAME Geoffrey Beene Grey Flannel
+1 SEX U
+1 FAMC @F61@
+1 NOTE Style parent. Geoffrey Beene, 1975, cologne.
+2 CONT Galbanum, violet, neroli, woods, and musk. Soapy green, a little powdery.
+2 CONT No famous flanker line. The violet is the only link to Fahrenheit, which is gasoline and leather, not soap.
+1 SOUR @S1@
+0 @F1@ FAM
+1 HUSB @I4@
+1 CHIL @I5@
+1 CHIL @I6@
+1 CHIL @I7@
+1 CHIL @I8@
+0 @F2@ FAM
+1 HUSB @I9@
+1 CHIL @I10@
+0 @F3@ FAM
+1 HUSB @I3@
+1 CHIL @I4@
+1 CHIL @I9@
+1 CHIL @I11@
+1 CHIL @I12@
+0 @F4@ FAM
+1 HUSB @I14@
+1 CHIL @I15@
+1 CHIL @I16@
+0 @F5@ FAM
+1 HUSB @I13@
+1 CHIL @I14@
+0 @F6@ FAM
+1 HUSB @I2@
+1 CHIL @I3@
+1 CHIL @I13@
+0 @F7@ FAM
+1 HUSB @I19@
+1 CHIL @I20@
+1 CHIL @I21@
+1 CHIL @I22@
+1 CHIL @I23@
+0 @F8@ FAM
+1 HUSB @I18@
+1 CHIL @I19@
+0 @F9@ FAM
+1 HUSB @I25@
+1 CHIL @I26@
+1 CHIL @I27@
+1 CHIL @I28@
+1 CHIL @I29@
+0 @F10@ FAM
+1 HUSB @I24@
+1 CHIL @I25@
+0 @F11@ FAM
+1 HUSB @I31@
+1 CHIL @I32@
+0 @F12@ FAM
+1 HUSB @I30@
+1 CHIL @I31@
+0 @F13@ FAM
+1 HUSB @I17@
+1 CHIL @I18@
+1 CHIL @I24@
+1 CHIL @I30@
+0 @F14@ FAM
+1 HUSB @I35@
+1 CHIL @I36@
+1 CHIL @I37@
+0 @F15@ FAM
+1 HUSB @I38@
+1 CHIL @I39@
+0 @F16@ FAM
+1 HUSB @I34@
+1 CHIL @I35@
+1 CHIL @I38@
+0 @F17@ FAM
+1 HUSB @I41@
+1 CHIL @I42@
+1 CHIL @I43@
+1 CHIL @I44@
+1 CHIL @I45@
+1 CHIL @I46@
+0 @F18@ FAM
+1 HUSB @I40@
+1 CHIL @I41@
+0 @F19@ FAM
+1 HUSB @I33@
+1 CHIL @I34@
+1 CHIL @I40@
+0 @F20@ FAM
+1 HUSB @I49@
+1 CHIL @I50@
+1 CHIL @I51@
+1 CHIL @I52@
+1 CHIL @I53@
+1 CHIL @I54@
+0 @F21@ FAM
+1 HUSB @I48@
+1 CHIL @I49@
+0 @F22@ FAM
+1 HUSB @I56@
+1 CHIL @I57@
+1 CHIL @I58@
+0 @F23@ FAM
+1 HUSB @I55@
+1 CHIL @I56@
+0 @F24@ FAM
+1 HUSB @I47@
+1 CHIL @I48@
+1 CHIL @I55@
+0 @F25@ FAM
+1 HUSB @I61@
+1 CHIL @I62@
+1 CHIL @I63@
+1 CHIL @I64@
+1 CHIL @I65@
+0 @F26@ FAM
+1 HUSB @I60@
+1 CHIL @I61@
+0 @F27@ FAM
+1 HUSB @I67@
+1 CHIL @I68@
+1 CHIL @I69@
+1 CHIL @I70@
+0 @F28@ FAM
+1 HUSB @I66@
+1 CHIL @I67@
+0 @F29@ FAM
+1 HUSB @I72@
+1 CHIL @I73@
+1 CHIL @I74@
+0 @F30@ FAM
+1 HUSB @I71@
+1 CHIL @I72@
+0 @F31@ FAM
+1 HUSB @I76@
+1 CHIL @I77@
+1 CHIL @I78@
+1 CHIL @I79@
+1 CHIL @I80@
+1 CHIL @I81@
+0 @F32@ FAM
+1 HUSB @I75@
+1 CHIL @I76@
+0 @F33@ FAM
+1 HUSB @I59@
+1 CHIL @I60@
+1 CHIL @I66@
+1 CHIL @I71@
+1 CHIL @I75@
+0 @F34@ FAM
+1 HUSB @I84@
+1 CHIL @I85@
+1 CHIL @I86@
+1 CHIL @I87@
+0 @F35@ FAM
+1 HUSB @I83@
+1 CHIL @I84@
+0 @F36@ FAM
+1 HUSB @I89@
+1 CHIL @I90@
+1 CHIL @I91@
+0 @F37@ FAM
+1 HUSB @I88@
+1 CHIL @I89@
+0 @F38@ FAM
+1 HUSB @I92@
+1 CHIL @I93@
+0 @F39@ FAM
+1 HUSB @I95@
+1 CHIL @I96@
+1 CHIL @I97@
+0 @F40@ FAM
+1 HUSB @I94@
+1 CHIL @I95@
+0 @F41@ FAM
+1 HUSB @I82@
+1 CHIL @I83@
+1 CHIL @I88@
+1 CHIL @I92@
+1 CHIL @I94@
+0 @F42@ FAM
+1 HUSB @I100@
+1 CHIL @I101@
+0 @F43@ FAM
+1 HUSB @I99@
+1 CHIL @I100@
+0 @F44@ FAM
+1 HUSB @I103@
+1 CHIL @I104@
+1 CHIL @I105@
+0 @F45@ FAM
+1 HUSB @I102@
+1 CHIL @I103@
+0 @F46@ FAM
+1 HUSB @I107@
+1 CHIL @I108@
+0 @F47@ FAM
+1 HUSB @I106@
+1 CHIL @I107@
+0 @F48@ FAM
+1 HUSB @I110@
+1 CHIL @I111@
+0 @F49@ FAM
+1 HUSB @I109@
+1 CHIL @I110@
+0 @F50@ FAM
+1 HUSB @I98@
+1 CHIL @I99@
+1 CHIL @I102@
+1 CHIL @I106@
+1 CHIL @I109@
+0 @F51@ FAM
+1 HUSB @I114@
+1 CHIL @I115@
+1 CHIL @I116@
+0 @F52@ FAM
+1 HUSB @I113@
+1 CHIL @I114@
+0 @F53@ FAM
+1 HUSB @I118@
+1 CHIL @I119@
+0 @F54@ FAM
+1 HUSB @I117@
+1 CHIL @I118@
+0 @F55@ FAM
+1 HUSB @I121@
+1 CHIL @I122@
+0 @F56@ FAM
+1 HUSB @I120@
+1 CHIL @I121@
+0 @F57@ FAM
+1 HUSB @I123@
+1 CHIL @I124@
+1 CHIL @I125@
+0 @F58@ FAM
+1 HUSB @I112@
+1 CHIL @I113@
+1 CHIL @I117@
+1 CHIL @I120@
+1 CHIL @I123@
+0 @F59@ FAM
+1 HUSB @I128@
+1 CHIL @I129@
+1 CHIL @I130@
+0 @F60@ FAM
+1 HUSB @I127@
+1 CHIL @I128@
+0 @F61@ FAM
+1 HUSB @I131@
+1 CHIL @I132@
+0 @F62@ FAM
+1 HUSB @I126@
+1 CHIL @I127@
+1 CHIL @I131@
+0 @F63@ FAM
+1 HUSB @I1@
+1 CHIL @I2@
+1 CHIL @I17@
+1 CHIL @I33@
+1 CHIL @I47@
+1 CHIL @I59@
+1 CHIL @I82@
+1 CHIL @I98@
+1 CHIL @I112@
+1 CHIL @I126@
+0 TRLR

@@ -419,6 +419,7 @@ export function computeHints(model, opts = {}) {
   const walls = parseOpenWalls(opts.openWallsFile);
   const nowYear = new Date().getFullYear();
   const hints = [];
+  const distinctSet = opts.distinctSet || new Set(opts.distinctPairs || []);
 
   const closeness = (pid) => {
     const g = gen[pid];
@@ -535,6 +536,34 @@ export function computeHints(model, opts = {}) {
     if (by && dy && dy - by > 110) {
       push({ type: "conflict", personId: p.id, key: "lifespan", base: 50, title: `Lifespan of ${dy - by} years for ${p.name}`, why: `Born ${by}, died ${dy}. One date is probably wrong or belongs to another person.`, suggestedRecords: ["Compare with a burial record or obituary age"], searchLinks: [], suggestionConfidence: "high", rule: "plausibility" });
     }
+    const deaths = v.all.filter((e) => e.type === "Death" && e.date?.year);
+    const deathYears = uniq(deaths.map((e) => e.date.year));
+    if (deathYears.length > 1) {
+      push({ type: "conflict", personId: p.id, key: "death-years", base: 55, title: `Conflicting death years for ${p.name}: ${deathYears.join(" / ")}`, why: "Several Death events disagree. Re-check the source images; this hint does not pick a date.", suggestedRecords: ["Re-check the death records against the source images"], searchLinks: [], suggestionConfidence: "high", rule: "plausibility" });
+    }
+    if (!v.deathLike) {
+      const ageYear = by || est.year;
+      if (ageYear && nowYear - ageYear > 110) {
+        push({
+          type: "conflict", personId: p.id, key: "no-death-over-110", base: 48,
+          title: `No death recorded and ${p.name} would be older than 110`,
+          why: by
+            ? `Born ${by}, no death or burial is recorded, and ${nowYear - by} years have passed. Re-check sources before adding a death date.`
+            : "No death is recorded. An estimated birth from relatives would make this person older than 110. The estimate is a hint only — it is not a written date.",
+          suggestedRecords: ["Death certificate, burial record, or a census that still lists this person"],
+          searchLinks: [], suggestionConfidence: by ? "high" : "medium", rule: "plausibility",
+        });
+      }
+    }
+    if ((p.parentFamilies || []).length > 1) {
+      push({
+        type: "conflict", personId: p.id, key: "two-parent-families", base: 58,
+        title: `${p.name} is linked to two parent families`,
+        why: "A child belongs in one birth family unless a second link is adoption or a documented correction. Re-check the sources; this hint does not unlink anyone.",
+        suggestedRecords: ["Baptism or birth record that names the parents", "Any adoption or guardianship record"],
+        searchLinks: [], suggestionConfidence: "high", rule: "plausibility",
+      });
+    }
     // Multiple birth events with different years
     const births = v.all.filter((e) => e.type === "Birth" && e.date?.year);
     const years = uniq(births.map((e) => e.date.year));
@@ -553,10 +582,10 @@ export function computeHints(model, opts = {}) {
           push({ type: "conflict", personId: p.id, key: `spouse-gap:${sp}`, base: 40, title: `${Math.abs(sy - by)}-year age gap between ${p.name} and ${model.people[sp].name}`, why: "Spouse age gap above 40 years usually means a mis-linked spouse or wrong birth year.", suggestedRecords: ["Confirm the marriage record ages"], searchLinks: [], suggestionConfidence: "medium", rule: "plausibility" });
         }
       }
-      if (by) {
-        for (const ch of f.children) {
-          const cy = vitals(model, ch.id).birthLike?.date?.year;
-          if (!cy) continue;
+      for (const ch of f.children) {
+        const childV = vitals(model, ch.id);
+        const cy = childV.birthLike?.date?.year;
+        if (by && cy) {
           const age = cy - by;
           const [lo, hi] = role === "mother" ? [14, 55] : [14, 75];
           if (age < lo || age > hi) {
@@ -564,6 +593,23 @@ export function computeHints(model, opts = {}) {
           }
           if (dy && role === "father" && cy > dy + 1) {
             push({ type: "conflict", personId: p.id, key: `posthumous:${ch.id}`, base: 55, title: `${model.people[ch.id].name} born ${cy - dy} years after ${p.name} died`, why: "A child born more than a year after the father's death points to a mis-linked family.", suggestedRecords: ["Check the child's parents in a primary record"], searchLinks: [], suggestionConfidence: "high", rule: "plausibility" });
+          }
+        }
+        if (role === "mother") {
+          const childBirth = childV.birthLike;
+          const motherDeath = v.deathLike;
+          const childSort = childBirth?.date?.sort;
+          const deathSort = motherDeath?.date?.sort;
+          const motherDiedFirst = (childSort && deathSort && deathSort < childSort)
+            || (((!childSort || !deathSort) && dy && cy && dy < cy));
+          if (motherDiedFirst) {
+            push({
+              type: "conflict", personId: p.id, key: `mother-died-before:${ch.id}`, base: 58,
+              title: `${p.name} is recorded as dying before the birth of ${model.people[ch.id]?.name || ch.id}`,
+              why: "A mother cannot die before her child is born. Re-check both dates and the family link; this hint does not change either record.",
+              suggestedRecords: ["Re-check the mother's death record and the child's birth or baptism"],
+              searchLinks: [], suggestionConfidence: "high", rule: "plausibility",
+            });
           }
         }
       }
@@ -617,7 +663,8 @@ export function computeHints(model, opts = {}) {
       // Skip if one is the other's parent/child (same-name generations)
       const related = a.parentFamilies.some((fid) => [model.families[fid]?.father, model.families[fid]?.mother].includes(b.id)) || b.parentFamilies.some((fid) => [model.families[fid]?.father, model.families[fid]?.mother].includes(a.id));
       if (related) continue;
-      push({ type: "duplicate", personId: a.id, key: `dup:${b.id}`, base: 28, title: `Possible duplicate: ${a.name}${ay ? ` (${ay})` : ""} and ${b.name}${byy ? ` (${byy})` : ""}`, why: ay && byy ? "Same name, birth years within 2." : "Same name and no dates to separate them.", suggestedRecords: ["Compare events and sources; merge in Gramps if identical"], searchLinks: [], suggestionConfidence: ay && byy ? "medium" : "low", rule: "duplicate", otherId: b.id });
+      if (distinctSet.has(pair)) continue;
+      push({ type: "duplicate", personId: a.id, key: `dup:${b.id}`, base: 28, title: `Possible duplicate: ${a.name}${ay ? ` (${ay})` : ""} and ${b.name}${byy ? ` (${byy})` : ""}`, why: ay && byy ? "Same name, birth years within 2." : "Same name and no dates to separate them.", suggestedRecords: ["Compare the two records. If they are the same person, keep one ID."], searchLinks: [], suggestionConfidence: ay && byy ? "medium" : "low", rule: "duplicate", otherId: b.id });
     }
   }
 

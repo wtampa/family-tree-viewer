@@ -24,6 +24,7 @@ export class TreeModel {
     this.lines = payload.lines || {};
     this.links = payload.links || {};
     this.census = payload.census || {};
+    this.distinctPairs = payload.distinctPairs || [];
     this.homeId = payload.settings?.homeId;
     this.hideLiving = Boolean(payload.settings?.hideLiving);
     this.livingCount = payload.settings?.livingCount ?? 0;

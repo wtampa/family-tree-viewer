@@ -49,7 +49,7 @@ A pack folder contains `index.html`, `tree.json`, portraits of deceased people, 
 4. A preview opens at `http://127.0.0.1:5180/share/`. Click Tree, Fan, Hive, and a few people. Confirm living rows say Living.
 5. The new folder is named `share-YYYYMMDD-HHMMSS` under your research `data/exports/` directory.
 
-Do **not** upload `share-20260920-172913`. That older folder was built before a path-leak fix. Always use a **new** Share view export after a rebuild.
+Do **not** upload older share packs exported before rebuilding to the current version. Always use a **new** Share view export after a rebuild.
 
 When the tree changes: Share view again, then upload the **new** folder to the same website. Old folders can stay on disk.
 

@@ -76,6 +76,26 @@
       "source": "",
       "homeHints": ["Harry Potter"],
       "mediaRoots": ["sample/harry-potter/media"]
+    },
+    {
+      "id": "animalia",
+      "title": "Animal kingdom",
+      "blurb": "Teaching subset of kingdom Animalia. Open Descendants and set the slider to 6 to see species. Ranks are from NCBI Taxonomy, not a full species list. Photos are fetched locally.",
+      "file": "sample/animalia/Animalia.ged",
+      "license": "Taxon names and parent links from NCBI Taxonomy (U.S. government work). Local teaching subset, not a complete classification. Photos are English Wikipedia lead images from Wikimedia Commons, fetched onto your machine, and are not in this repository.",
+      "source": "https://www.ncbi.nlm.nih.gov/taxonomy",
+      "homeHints": ["Animalia"],
+      "mediaRoots": ["sample/animalia/media"]
+    },
+    {
+      "id": "colognes",
+      "title": "Men's cologne map",
+      "blurb": "Popular men's fragrances grouped by smell. Open Descendants and set the slider to 4. A parent link is a scent relationship, not a blood relationship.",
+      "file": "sample/colognes/Colognes.ged",
+      "license": "Bottle names and launch years are public product facts. A local smell map, not a pedigree and not a house advertisement. Bottle photos are fetched from Wikimedia Commons onto your machine and are not in this repository.",
+      "source": "",
+      "homeHints": ["Cologne map"],
+      "mediaRoots": ["sample/colognes/media"]
     }
   ]
 }

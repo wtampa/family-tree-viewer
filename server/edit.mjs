@@ -155,16 +155,93 @@ function linkChildFamily(ctx, personId, familyId) {
   bump(p);
 }
 
+function parentsOf(model, pid) {
+  const out = [];
+  for (const fid of model.people[pid]?.parentFamilies || []) {
+    const f = model.families[fid];
+    if (f?.father) out.push(f.father);
+    if (f?.mother) out.push(f.mother);
+  }
+  return out;
+}
+
+export function isAncestorOf(model, ancestorId, descendantId) {
+  if (!ancestorId || !descendantId || ancestorId === descendantId) return false;
+  const seen = new Set();
+  const stack = [descendantId];
+  while (stack.length) {
+    const id = stack.pop();
+    for (const par of parentsOf(model, id)) {
+      if (par === ancestorId) return true;
+      if (!seen.has(par)) {
+        seen.add(par);
+        stack.push(par);
+      }
+    }
+  }
+  return false;
+}
+
+export function areSpouses(model, a, b) {
+  if (!a || !b || a === b) return false;
+  for (const fid of model.people[a]?.families || []) {
+    const f = model.families[fid];
+    if (!f) continue;
+    if ((f.father === a && f.mother === b) || (f.father === b && f.mother === a)) return true;
+  }
+  return false;
+}
+
+export function refuseIllegalLink(model, personId, otherId, role) {
+  if (!otherId) throw new Error("existing person required");
+  if (!model.people[otherId]) throw new Error(`person not found: ${otherId}`);
+  if (personId === otherId) throw new Error("A person cannot be their own parent, spouse, or child");
+  if (role === "father" || role === "mother" || role === "child" || role === "spouse") {
+    if (isAncestorOf(model, personId, otherId) || isAncestorOf(model, otherId, personId)) {
+      throw new Error("That link would make someone their own parent or descendant");
+    }
+  }
+  if (role === "spouse" && areSpouses(model, personId, otherId)) {
+    throw new Error("Those two records are already spouses");
+  }
+}
+
+function alreadyLinked(model, personId, otherId, role, familyId) {
+  const p = model.people[personId];
+  if (!p) return false;
+  if (role === "father" || role === "mother") {
+    return p.parentFamilies.some((fid) => model.families[fid]?.[role] === otherId);
+  }
+  if (role === "spouse") return areSpouses(model, personId, otherId);
+  if (role === "child") {
+    const fams = familyId ? [model.families[familyId]] : p.families.map((fid) => model.families[fid]);
+    return fams.some((f) => f?.children?.some((c) => c.id === otherId));
+  }
+  return false;
+}
+
 export function addRelative(ctx, body) {
   const p = requirePerson(ctx.model, body.personId);
   const role = body.role;
   if (!["father", "mother", "spouse", "child"].includes(role)) throw new Error("role must be father, mother, spouse, or child");
-  const created = createPerson(ctx, {
-    first: body.first || "",
-    surname: body.surname || "",
-    suffix: body.suffix || "",
-    gender: body.gender || (role === "father" ? "M" : role === "mother" ? "F" : "U"),
-  });
+
+  let relative;
+  const linked = Boolean(body.existingId);
+  if (linked) {
+    refuseIllegalLink(ctx.model, p.id, body.existingId, role);
+    if (alreadyLinked(ctx.model, p.id, body.existingId, role, body.familyId)) {
+      throw new Error("That person is already linked in this role");
+    }
+    relative = requirePerson(ctx.model, body.existingId);
+    ctx.touch("person", relative.id);
+  } else {
+    relative = createPerson(ctx, {
+      first: body.first || "",
+      surname: body.surname || "",
+      suffix: body.suffix || "",
+      gender: body.gender || (role === "father" ? "M" : role === "mother" ? "F" : "U"),
+    });
+  }
 
   if (role === "father" || role === "mother") {
     let fam = body.familyId ? ctx.model.families[body.familyId] : ctx.model.families[p.parentFamilies[0]];
@@ -176,32 +253,159 @@ export function addRelative(ctx, body) {
       p.parentFamilies.push(fam.id);
       bump(p);
     } else ctx.touch("family", fam.id);
-    fam[slot] = created.id;
+    fam[slot] = relative.id;
     bump(fam);
-    created.families.push(fam.id);
-    bump(created);
+    if (!relative.families.includes(fam.id)) relative.families.push(fam.id);
+    bump(relative);
   } else if (role === "spouse") {
     const relType = body.relType || "Married";
     let father = null;
     let mother = null;
-    if (p.gender === "F") { mother = p.id; father = created.id; }
-    else { father = p.id; mother = created.id; }
+    if (p.gender === "F") { mother = p.id; father = relative.id; }
+    else { father = p.id; mother = relative.id; }
     const fam = createFamily(ctx, { father, mother, relType });
     linkSpouseFamily(ctx, p.id, fam.id);
-    created.families.push(fam.id);
-    bump(created);
+    if (!relative.families.includes(fam.id)) relative.families.push(fam.id);
+    bump(relative);
   } else {
     let fam = body.familyId ? ctx.model.families[body.familyId] : ctx.model.families[p.families[0]];
     if (!fam) {
       fam = createFamily(ctx, p.gender === "F" ? { mother: p.id, relType: "Unknown" } : { father: p.id, relType: "Unknown" });
       linkSpouseFamily(ctx, p.id, fam.id);
     } else ctx.touch("family", fam.id);
-    fam.children.push({ id: created.id, frel: "Birth", mrel: "Birth" });
+    if (!fam.children.some((c) => c.id === relative.id)) {
+      fam.children.push({ id: relative.id, frel: "Birth", mrel: "Birth" });
+    }
     bump(fam);
-    created.parentFamilies.push(fam.id);
-    bump(created);
+    if (!relative.parentFamilies.includes(fam.id)) relative.parentFamilies.push(fam.id);
+    bump(relative);
   }
-  return { id: created.id, familyId: created.families[0] || created.parentFamilies[0] || "" };
+  return { id: relative.id, familyId: relative.families[0] || relative.parentFamilies[0] || "", linked };
+}
+
+const VITAL_TYPES = {
+  birth: ["Birth"],
+  baptism: ["Baptism", "Christening"],
+  death: ["Death"],
+  burial: ["Burial", "Cremation"],
+};
+
+function eventIdsOfType(model, person, types) {
+  return (person.events || [])
+    .map((e) => model.events[e.id])
+    .filter((e) => e && types.includes(e.type))
+    .map((e) => e.id);
+}
+
+function attachEvent(ctx, person, eventId) {
+  if (!eventId || !ctx.model.events[eventId]) return;
+  ctx.touch("person", person.id);
+  if (!person.events.some((e) => e.id === eventId)) person.events.push({ id: eventId, role: "Primary" });
+  bump(person);
+}
+
+function detachEventsOfType(ctx, person, types, keepId) {
+  const drop = new Set(eventIdsOfType(ctx.model, person, types).filter((id) => id !== keepId));
+  if (!drop.size) return;
+  ctx.touch("person", person.id);
+  person.events = person.events.filter((e) => !drop.has(e.id));
+  bump(person);
+}
+
+function uniqPush(arr, id) {
+  if (id && !arr.includes(id)) arr.push(id);
+}
+
+function rewriteFamilyPerson(ctx, fromId, toId) {
+  for (const f of Object.values(ctx.model.families)) {
+    const fatherHit = f.father === fromId;
+    const motherHit = f.mother === fromId;
+    const kids = f.children || [];
+    const childHit = kids.some((c) => c.id === fromId) || new Set(kids.map((c) => (c.id === fromId ? toId : c.id))).size !== kids.length;
+    if (!fatherHit && !motherHit && !childHit) continue;
+    ctx.touch("family", f.id);
+    if (fatherHit) f.father = toId;
+    if (motherHit) f.mother = toId;
+    const nextKids = [];
+    const seen = new Set();
+    for (const c of kids) {
+      const id = c.id === fromId ? toId : c.id;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      nextKids.push({ ...c, id });
+    }
+    f.children = nextKids;
+    bump(f);
+  }
+}
+
+export function absorbPerson(ctx, body) {
+  const keepId = body.keepId;
+  const absorbId = body.absorbId;
+  if (!keepId || !absorbId) throw new Error("keepId and absorbId required");
+  if (keepId === absorbId) throw new Error("Pick two different records");
+  const keep = requirePerson(ctx.model, keepId);
+  const absorb = requirePerson(ctx.model, absorbId);
+  if (areSpouses(ctx.model, keepId, absorbId)) throw new Error("Those two records are spouses — they are not the same person");
+  if (isAncestorOf(ctx.model, keepId, absorbId) || isAncestorOf(ctx.model, absorbId, keepId)) {
+    throw new Error("One record is the other's ancestor — they are not the same person");
+  }
+
+  ctx.touch("person", keep.id);
+  ctx.touch("person", absorb.id);
+
+  if (body.namesFrom === absorbId && Array.isArray(absorb.names)) {
+    keep.names = JSON.parse(JSON.stringify(absorb.names));
+    applyPersonDisplayName(keep);
+  }
+  if (body.genderFrom === absorbId && absorb.gender) keep.gender = absorb.gender;
+
+  const vitals = body.vitals || {};
+  for (const [key, types] of Object.entries(VITAL_TYPES)) {
+    const chosen = vitals[key] || null;
+    detachEventsOfType(ctx, keep, types, chosen);
+    if (chosen) attachEvent(ctx, keep, chosen);
+  }
+
+  for (const eid of body.eventIds || []) attachEvent(ctx, keep, eid);
+  for (const cid of body.citationIds || []) uniqPush(keep.citations, cid);
+  for (const nid of body.noteIds || []) uniqPush(keep.notes, nid);
+  keep.media = keep.media || [];
+  for (const mid of body.mediaIds || []) {
+    if (!keep.media.some((m) => (m.id || m.ref) === mid)) keep.media.push({ id: mid });
+  }
+
+  rewriteFamilyPerson(ctx, absorbId, keepId);
+  for (const fid of absorb.parentFamilies || []) uniqPush(keep.parentFamilies, fid);
+  for (const fid of absorb.families || []) uniqPush(keep.families, fid);
+  keep.parentFamilies = (keep.parentFamilies || []).filter((fid) => ctx.model.families[fid]);
+  keep.families = (keep.families || []).filter((fid) => ctx.model.families[fid]);
+
+  for (const p of Object.values(ctx.model.people)) {
+    if (!p.associations?.length) continue;
+    const needs = p.associations.some((a) => a.id === absorbId || a.id === p.id);
+    if (!needs && p.id !== keepId) continue;
+    const next = [];
+    const seen = new Set();
+    let changed = false;
+    for (const a of p.associations) {
+      const id = a.id === absorbId ? keepId : a.id;
+      const key = `${id}|${a.rel || ""}`;
+      if (id === p.id || seen.has(key)) { changed = true; continue; }
+      seen.add(key);
+      if (id !== a.id) changed = true;
+      next.push({ ...a, id });
+    }
+    if (!changed) continue;
+    ctx.touch("person", p.id);
+    p.associations = next;
+    bump(p);
+  }
+
+  bump(keep);
+  if (absorb.handle && ctx.model.handleToId) delete ctx.model.handleToId[absorb.handle];
+  delete ctx.model.people[absorbId];
+  return { id: keepId, keepId, absorbId, absorbed: true };
 }
 
 function findOrCreatePlace(ctx, placeId, placeName) {
@@ -416,6 +620,7 @@ export function dispatchEdit(kind, body, ctx) {
     return { id: createPerson(ctx, body).id };
   }
   if (kind === "relative") return addRelative(ctx, body);
+  if (kind === "same-person") return absorbPerson(ctx, body);
   if (kind === "family") {
     if (body.id && ctx.model.families[body.id]) {
       const f = ctx.model.families[body.id];

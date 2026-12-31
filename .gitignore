@@ -8,6 +8,7 @@ dist/
 settings.json
 links.json
 hints-state.json
+distinct-pairs.json
 media-map.json
 *.tmp
 *.db
@@ -30,6 +31,8 @@ sample/**/*.gedcom
 !sample/simpsons/Simpsons.ged
 !sample/ducktales/DuckTales.ged
 !sample/harry-potter/HarryPotter.ged
+!sample/animalia/Animalia.ged
+!sample/colognes/Colognes.ged
 !sample/fixtures/
 !sample/fixtures/*.ged
 sample/**/media/
